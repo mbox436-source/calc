@@ -1880,7 +1880,7 @@ if (elCopartToggle) elCopartToggle.addEventListener('change', () => {
   recalc();
 });
 
-// Share calculation text
+// Share calculation text & cross-platform share (iPhone / macOS Safari WebApp / Desktop)
 function showToast(msg) {
   const toast = document.getElementById('toastNotify');
   if (!toast) return;
@@ -1889,16 +1889,52 @@ function showToast(msg) {
   setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
+function copyTextFallback(text, silent = false) {
+  const done = () => { if (!silent) showToast('📋 Розрахунок скопійовано!'); };
+  const fb = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand('copy');
+      done();
+    } catch (e) {
+      if (!silent) showToast('Не вдалося скопіювати');
+    }
+    ta.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fb);
+  } else {
+    fb();
+  }
+}
+
+const modalShare = document.getElementById('modalShare');
+const btnCloseShare = document.getElementById('btnCloseShare');
+if (btnCloseShare && modalShare) {
+  btnCloseShare.addEventListener('click', () => modalShare.classList.remove('open'));
+  modalShare.addEventListener('click', (e) => {
+    if (e.target === modalShare) modalShare.classList.remove('open');
+  });
+}
+
 const btnShare = document.getElementById('btnShare');
 if (btnShare) {
-  btnShare.addEventListener('click', () => {
+  btnShare.addEventListener('click', async () => {
     const d = window.currentCalcData;
     if (!d || !d.totalUsd) {
       showToast('Спочатку введіть вартість авто');
       return;
     }
+    const carTitle = d.make === '__MANUAL__' ? 'Своє авто' : `${d.make} ${d.model}`.trim();
     const capUnit = d.fuel === 'електро' ? 'кВт·год' : 'см³';
-    let text = `🚗 Розрахунок авто: ${d.make} ${d.model} (${d.year} р.)\n`;
+    let text = `🚗 Розрахунок авто: ${carTitle} (${d.year} р.)\n`;
     text += `⛽ Двигун: ${d.fuel}, ${d.cap} ${capUnit}\n`;
     if (d.hasActual && d.actualCostUsd > 0) {
       text += `🏷 Фактична ціна: ${d.actualCostUsd.toLocaleString('uk-UA')} $\n`;
@@ -1913,14 +1949,36 @@ if (btnShare) {
     text += `🔥 ${d.hasActual ? 'РАЗОМ ПІД КЛЮЧ' : 'ФІНАЛЬНА ВАРТІСТЬ'}: ${d.totalUsd.toLocaleString('uk-UA')} $\n`;
     text += `(Курс EUR/USD: ${d.rate})`;
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('📋 Розрахунок скопійовано для клієнта!');
-      }).catch(() => {
-        prompt('Скопіюйте текст розрахунку:', text);
-      });
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: carTitle, text: text });
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+
+    // Fallback modal sheet (works in Safari WebApp / Desktop without blocking prompt())
+    if (modalShare) {
+      const q = encodeURIComponent(text);
+      const shPreview = document.getElementById('sharePreviewText');
+      const aTg = document.getElementById('shareTg');
+      const aVb = document.getElementById('shareVb');
+      const aWa = document.getElementById('shareWa');
+      const btnCopy = document.getElementById('shareCopyBtn');
+      if (shPreview) shPreview.textContent = text;
+      if (aTg) { aTg.href = 'https://t.me/share/url?url=%20&text=' + q; aTg.onclick = () => copyTextFallback(text, true); }
+      if (aVb) { aVb.href = 'viber://forward?text=' + q; aVb.onclick = () => copyTextFallback(text, true); }
+      if (aWa) { aWa.href = 'https://wa.me/?text=' + q; aWa.onclick = () => copyTextFallback(text, true); }
+      if (btnCopy) {
+        btnCopy.onclick = () => {
+          copyTextFallback(text, false);
+          modalShare.classList.remove('open');
+        };
+      }
+      modalShare.classList.add('open');
     } else {
-      prompt('Скопіюйте текст розрахунку:', text);
+      copyTextFallback(text, false);
     }
   });
 }
@@ -2033,3 +2091,24 @@ renderGarage();
 syncModels();
 fetchOnlineCrossRate();
 </script>
+
+  <!-- Share Modal Sheet -->
+  <div class="modal-backdrop" id="modalShare">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>📤 Поділитися розрахунком</h3>
+        <button class="btn-close" id="btnCloseShare">✕</button>
+      </div>
+      <pre id="sharePreviewText" style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:10px; font-size:0.78rem; white-space:pre-wrap; font-family:inherit; color:var(--text); margin-bottom:12px; max-height:220px; overflow-y:auto;"></pre>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <a id="shareTg" target="_blank" style="text-decoration:none; text-align:center; background:#0088cc; color:#fff; padding:9px; border-radius:8px; font-weight:600; font-size:0.82rem;">Telegram</a>
+        <a id="shareVb" target="_blank" style="text-decoration:none; text-align:center; background:#7360f2; color:#fff; padding:9px; border-radius:8px; font-weight:600; font-size:0.82rem;">Viber</a>
+        <a id="shareWa" target="_blank" style="text-decoration:none; text-align:center; background:#25D366; color:#fff; padding:9px; border-radius:8px; font-weight:600; font-size:0.82rem;">WhatsApp</a>
+        <button type="button" id="shareCopyBtn" style="border:none; background:var(--accent); color:#fff; padding:9px; border-radius:8px; font-weight:600; font-size:0.82rem; cursor:pointer;">Скопіювати</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastNotify" class="toast">Розрахунок скопійовано!</div>
+</body>
+</html>
