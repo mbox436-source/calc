@@ -388,13 +388,6 @@
       }
     }
   </style>
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Розмитнення">
 </head>
 <body>
 
@@ -403,13 +396,20 @@
     <button class="btn-settings" id="btnOpenSettings">⚙️ Налаштування</button>
   </header>
 
-  <!-- Auto Online Cross-rate (Minfin Lviv) -->
+  <!-- Cross-rate bar with selectable source + fallbacks + manual input -->
   <div class="cross-rate-bar">
-    <div style="display:flex; align-items:center; gap:5px;">
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
       <span class="status-dot" id="liveDot" title="Перевірка курсу онлайн..."></span>
-      <span style="font-weight:600;">Курс €/$ (Мінфін Львів):</span>
+      <label for="rateSource" style="font-weight:600; color:var(--text); margin:0;">Курс €/$:</label>
+      <select id="rateSource" style="width:auto; height:26px !important; font-size:0.76rem !important; font-weight:600; padding:0 6px;">
+        <option value="auto" selected>Авто (Мінфін Львів → НБУ → ЄЦБ)</option>
+        <option value="minfin_lviv">Мінфін · Львів (аукціон)</option>
+        <option value="nbu">НБУ (офіційний)</option>
+        <option value="ecb">Ринковий EUR/USD (ER-API / Frankfurter)</option>
+      </select>
       <input type="number" id="crossRate" value="1.08" step="0.001">
       <span>$</span>
+      <button type="button" id="btnRefreshRate" title="Оновити курс" style="height:26px; padding:0 7px; border:1px solid var(--border); border-radius:6px; background:#fff; color:var(--text); font-size:0.75rem; font-weight:600; cursor:pointer;">↻</button>
     </div>
     <span class="rate-status-text" id="rateStatusText">завантаження курсу...</span>
   </div>
@@ -1207,71 +1207,170 @@ modalSettings.addEventListener('click', (e) => {
 });
 
 const RATE_CACHE_KEY = 'ua_customs_minfin_lviv_rate';
+const RATE_SRC_KEY = 'ua_customs_rate_source';
 let rateManuallyEdited = false;
-elCross.addEventListener('input', () => { rateManuallyEdited = true; });
+const elRateSource = document.getElementById('rateSource');
+const btnRefreshRate = document.getElementById('btnRefreshRate');
 
-// Auto-fetch Minfin Lviv EUR/USD auction sell rate on launch
-async function fetchOnlineCrossRate() {
+try {
+  const savedSrc = localStorage.getItem(RATE_SRC_KEY);
+  if (savedSrc && elRateSource && [...elRateSource.options].some(o => o.value === savedSrc)) {
+    elRateSource.value = savedSrc;
+  }
+} catch (e) {}
+
+elCross.addEventListener('input', () => {
+  rateManuallyEdited = true;
+  elDot.classList.remove('online');
   const elStatus = document.getElementById('rateStatusText');
-  try {
-    const cached = JSON.parse(localStorage.getItem(RATE_CACHE_KEY));
-    if (cached && cached.rate > 0) {
-      setOnlineRate(cached.rate, 'збережений · ' + new Date(cached.ts).toLocaleDateString('uk-UA'), false);
-    } else if (elStatus) {
-      elStatus.textContent = 'завантаження курсу Мінфін (Львів)...';
-    }
-  } catch (e) {}
+  if (elStatus) elStatus.textContent = 'вручну';
+});
 
+async function fetchWithTimeout(url, ms = 4500) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
   try {
-    const targetUrl = 'https://minfin.com.ua/ua/currency/auction/usd-eur/sell/lvov/?order=course_best';
-    const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent(targetUrl);
-    const res = await fetch(proxyUrl, { cache: 'no-store' });
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.contents) {
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(data.contents, 'text/html');
-        const rateEl = doc.querySelector('.au-i-q');
-        if (rateEl) {
-          const val = parseFloat(rateEl.textContent.trim().replace(',', '.'));
-          if (val > 0) {
-            setOnlineRate(val, 'Мінфін · Львів (аукціон)', true);
-            return;
-          }
+    return await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchMinfinLvivRate() {
+  const targetUrl = 'https://minfin.com.ua/ua/currency/auction/usd-eur/sell/lvov/?order=course_best';
+  const proxies = [
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl),
+    'https://api.allorigins.win/get?url=' + encodeURIComponent(targetUrl),
+    'https://corsproxy.io/?' + encodeURIComponent(targetUrl)
+  ];
+
+  for (const pUrl of proxies) {
+    try {
+      const res = await fetchWithTimeout(pUrl, 4500);
+      if (!res || !res.ok) continue;
+      let html = '';
+      if (pUrl.includes('/get?')) {
+        const data = await res.json();
+        html = (data && data.contents) || '';
+      } else {
+        html = await res.text();
+      }
+      if (!html) continue;
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const rateEl = doc.querySelector('.au-i-q');
+      if (rateEl) {
+        const val = parseFloat(rateEl.textContent.trim().replace(',', '.').replace(/[^0-9.]/g, ''));
+        if (val > 0.5 && val < 3.0) {
+          return { rate: val, label: 'Мінфін · Львів (аукціон)' };
         }
       }
-    }
-  } catch (e) {}
-
-  try {
-    const nbuRes = await fetch('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json', { cache: 'no-store' });
-    if (nbuRes.ok) {
-      const data = await nbuRes.json();
-      const usdItem = data.find(i => i.cc === 'USD');
-      const eurItem = data.find(i => i.cc === 'EUR');
-      if (usdItem && eurItem && usdItem.rate > 0) {
-        const rate = (eurItem.rate / usdItem.rate);
-        setOnlineRate(rate, 'НБУ · онлайн', true);
-        return;
-      }
-    }
-  } catch (e) {}
-
-  try {
-    const altRes = await fetch('https://open.er-api.com/v6/latest/EUR', { cache: 'no-store' });
-    if (altRes.ok) {
-      const data = await altRes.json();
-      if (data && data.rates && data.rates.USD) {
-        setOnlineRate(data.rates.USD, 'ЄЦБ · онлайн', true);
-        return;
-      }
-    }
-  } catch (e) {}
-
-  elDot.title = 'Офлайн режим (базовий курс)';
-  if (elStatus && !elDot.classList.contains('online')) {
-    elStatus.textContent = 'офлайн (базовий курс)';
+    } catch (e) {}
   }
+  return null;
+}
+
+async function fetchNbuCrossRate() {
+  const res = await fetchWithTimeout('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json', 4500);
+  if (!res || !res.ok) return null;
+  const data = await res.json();
+  const usdItem = data.find(i => i.cc === 'USD');
+  const eurItem = data.find(i => i.cc === 'EUR');
+  if (usdItem && eurItem && usdItem.rate > 0) {
+    const rate = eurItem.rate / usdItem.rate;
+    if (rate > 0.5 && rate < 3.0) {
+      return { rate, label: 'НБУ · онлайн' };
+    }
+  }
+  return null;
+}
+
+async function fetchMarketEurUsdRate() {
+  try {
+    const res = await fetchWithTimeout('https://open.er-api.com/v6/latest/EUR', 4500);
+    if (res && res.ok) {
+      const data = await res.json();
+      if (data && data.rates && data.rates.USD > 0.5 && data.rates.USD < 3.0) {
+        return { rate: data.rates.USD, label: 'ER-API · EUR/USD' };
+      }
+    }
+  } catch (e) {}
+
+  try {
+    const res = await fetchWithTimeout('https://api.frankfurter.app/latest?from=EUR&to=USD', 4500);
+    if (res && res.ok) {
+      const data = await res.json();
+      if (data && data.rates && data.rates.USD > 0.5 && data.rates.USD < 3.0) {
+        return { rate: data.rates.USD, label: 'Frankfurter · EUR/USD' };
+      }
+    }
+  } catch (e) {}
+
+  return null;
+}
+
+// Fetch cross rate according to selected source with automatic fallbacks
+async function fetchOnlineCrossRate(force = false) {
+  if (force) rateManuallyEdited = false;
+  const elStatus = document.getElementById('rateStatusText');
+  const mode = (elRateSource && elRateSource.value) || 'auto';
+
+  try {
+    const cached = JSON.parse(localStorage.getItem(RATE_CACHE_KEY));
+    if (!rateManuallyEdited && cached && cached.rate > 0) {
+      setOnlineRate(cached.rate, 'кеш · ' + new Date(cached.ts).toLocaleDateString('uk-UA'), false);
+    }
+  } catch (e) {}
+
+  if (elStatus && !rateManuallyEdited) {
+    elStatus.textContent = 'оновлення курсу...';
+  }
+
+  let found = null;
+  if (mode === 'minfin_lviv') {
+    found = await fetchMinfinLvivRate();
+    if (!found) found = await fetchNbuCrossRate();
+    if (!found) found = await fetchMarketEurUsdRate();
+  } else if (mode === 'nbu') {
+    found = await fetchNbuCrossRate();
+    if (!found) found = await fetchMarketEurUsdRate();
+  } else if (mode === 'ecb') {
+    found = await fetchMarketEurUsdRate();
+    if (!found) found = await fetchNbuCrossRate();
+  } else {
+    // 'auto': try NBU & ER-API in parallel + Minfin Lviv
+    const [mfRes, nbuRes, mktRes] = await Promise.allSettled([
+      fetchMinfinLvivRate(),
+      fetchNbuCrossRate(),
+      fetchMarketEurUsdRate()
+    ]);
+    if (mfRes.status === 'fulfilled' && mfRes.value) found = mfRes.value;
+    else if (nbuRes.status === 'fulfilled' && nbuRes.value) found = nbuRes.value;
+    else if (mktRes.status === 'fulfilled' && mktRes.value) found = mktRes.value;
+  }
+
+  if (found && found.rate > 0) {
+    setOnlineRate(found.rate, found.label, true);
+    return;
+  }
+
+  elDot.classList.remove('online');
+  elDot.title = 'Не вдалося отримати онлайн-курс (можна ввести вручну)';
+  if (elStatus && !rateManuallyEdited) {
+    elStatus.textContent = 'не вдалося · введіть вручну';
+  }
+}
+
+if (elRateSource) {
+  elRateSource.addEventListener('change', () => {
+    try { localStorage.setItem(RATE_SRC_KEY, elRateSource.value); } catch (e) {}
+    fetchOnlineCrossRate(true);
+  });
+}
+if (btnRefreshRate) {
+  btnRefreshRate.addEventListener('click', () => {
+    fetchOnlineCrossRate(true);
+  });
 }
 
 function setOnlineRate(rate, source, isLive = true) {
@@ -1913,12 +2012,4 @@ renderGarage();
 // Initialize
 syncModels();
 fetchOnlineCrossRate();
-</script>
-
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
 </script>
