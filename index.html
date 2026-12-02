@@ -1553,7 +1553,8 @@ function getSelectedCapacity() {
 
 function syncPrice() {
   const selMake = elMake.value;
-  if (selMake === MANUAL_KEY) {
+  const isCopartActive = !!(document.getElementById('actualToggle')?.checked && document.getElementById('copartToggle')?.checked);
+  if (selMake === MANUAL_KEY || isCopartActive) {
     recalc();
     return;
   }
@@ -1573,6 +1574,42 @@ function syncPrice() {
 
 function recalc() {
   const eurToUsd = parseFloat(elCross.value) || 1.08;
+
+  const elActualToggle = document.getElementById('actualToggle');
+  const elActualWrapper = document.getElementById('actualCostWrapper');
+  const elActualVal = document.getElementById('carActualVal');
+  const elActualCur = document.getElementById('carActualCur');
+  const elTransferToggle = document.getElementById('transferToggle');
+  const elTransferFeeVal = document.getElementById('transferFeeVal');
+  const elAuto1Toggle = document.getElementById('auto1Toggle');
+  const elAuto1FeeVal = document.getElementById('auto1FeeVal');
+  const elAuto1Sub = document.getElementById('auto1FormulaSub');
+  const elCopartToggle = document.getElementById('copartToggle');
+  const elCopartFeeVal = document.getElementById('copartFeeVal');
+  const elCopartSub = document.getElementById('copartFormulaSub');
+  const elActualLbl = document.querySelector('label[for="carActualVal"]');
+  const elCustomsLbl = document.querySelector('label[for="carVal"]');
+
+  const useActual = !!(elActualToggle && elActualToggle.checked);
+  const useTransfer = !!(useActual && elTransferToggle && elTransferToggle.checked);
+  const useAuto1 = !!(useActual && elAuto1Toggle && elAuto1Toggle.checked);
+  const useCopart = !!(useActual && elCopartToggle && elCopartToggle.checked);
+
+  const rawActualInput = Math.max(0, parseFloat(elActualVal && elActualVal.value) || 0);
+  const curActualInput = (elActualCur && elActualCur.value) || 'EUR';
+
+  // Якщо активовано Copart.de — митна вартість береться від фактичної вартості (лише з Copart)
+  if (useCopart) {
+    elVal.value = rawActualInput;
+    elCur.value = curActualInput;
+    elVal.readOnly = true;
+    elVal.style.background = '#f1f5f9';
+    if (elCustomsLbl) elCustomsLbl.textContent = 'Митна вартість (= фактична Copart.de)';
+  } else {
+    elVal.readOnly = false;
+    elVal.style.background = '#fff';
+    if (elCustomsLbl) elCustomsLbl.textContent = 'Митна вартість';
+  }
 
   const fuel = elFuel.value;
   const year = parseInt(elYear.value) || 2020;
@@ -1634,24 +1671,7 @@ function recalc() {
   const roadEur = elRoad.checked ? customRoad : 0;
   const roadUsd = roadEur * eurToUsd;
 
-  const elActualToggle = document.getElementById('actualToggle');
-  const elActualWrapper = document.getElementById('actualCostWrapper');
-  const elActualVal = document.getElementById('carActualVal');
-  const elActualCur = document.getElementById('carActualCur');
-  const elTransferToggle = document.getElementById('transferToggle');
-  const elTransferFeeVal = document.getElementById('transferFeeVal');
-  const elAuto1Toggle = document.getElementById('auto1Toggle');
-  const elAuto1FeeVal = document.getElementById('auto1FeeVal');
-  const elAuto1Sub = document.getElementById('auto1FormulaSub');
-  const elCopartToggle = document.getElementById('copartToggle');
-  const elCopartFeeVal = document.getElementById('copartFeeVal');
-  const elCopartSub = document.getElementById('copartFormulaSub');
-  const elActualLbl = document.querySelector('label[for="carActualVal"]');
 
-  const useActual = !!(elActualToggle && elActualToggle.checked);
-  const useTransfer = !!(useActual && elTransferToggle && elTransferToggle.checked);
-  const useAuto1 = !!(useActual && elAuto1Toggle && elAuto1Toggle.checked);
-  const useCopart = !!(useActual && elCopartToggle && elCopartToggle.checked);
 
   let actualCostUsd = 0;
   let transferFeeUsd = 0;
