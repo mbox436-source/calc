@@ -500,6 +500,20 @@
           </label>
         </div>
       </div>
+
+      <div class="actual-sub-row">
+        <div style="padding-right: 8px;">
+          <span style="font-weight: 700; color: var(--text); display: block;">Copart.de</span>
+          <span id="copartFormulaSub" class="auto1-details">Комісія покупця + 45€ видача + 25€ док. + онлайн-ставка + 1% + 100$ + 350$</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+          <span id="copartFeeVal" style="font-weight: 700; color: var(--accent); display: none;">0 $</span>
+          <label class="switch">
+            <input type="checkbox" id="copartToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1530,23 +1544,29 @@ function recalc() {
   const elAuto1Toggle = document.getElementById('auto1Toggle');
   const elAuto1FeeVal = document.getElementById('auto1FeeVal');
   const elAuto1Sub = document.getElementById('auto1FormulaSub');
+  const elCopartToggle = document.getElementById('copartToggle');
+  const elCopartFeeVal = document.getElementById('copartFeeVal');
+  const elCopartSub = document.getElementById('copartFormulaSub');
   const elActualLbl = document.querySelector('label[for="carActualVal"]');
 
   const useActual = !!(elActualToggle && elActualToggle.checked);
   const useTransfer = !!(useActual && elTransferToggle && elTransferToggle.checked);
   const useAuto1 = !!(useActual && elAuto1Toggle && elAuto1Toggle.checked);
+  const useCopart = !!(useActual && elCopartToggle && elCopartToggle.checked);
 
   let actualCostUsd = 0;
   let transferFeeUsd = 0;
   let auto1HandlingEur = 0;
   let auto1TotalUsd = 0;
+  let copartFeesEur = 0;
+  let copartTotalUsd = 0;
 
   if (useActual) {
     if (elActualWrapper) elActualWrapper.style.display = 'block';
     if (elActualLbl) {
-      elActualLbl.textContent = useAuto1
-        ? 'Фактична вартість (фінальна ставка AUTO1)'
-        : 'Реальна ціна покупки (фактична)';
+      if (useAuto1) elActualLbl.textContent = 'Фактична вартість (фінальна ставка AUTO1)';
+      else if (useCopart) elActualLbl.textContent = 'Фактична вартість (ставка на Copart.de)';
+      else elActualLbl.textContent = 'Реальна ціна покупки (фактична)';
     }
 
     const rawActual = Math.max(0, parseFloat(elActualVal.value) || 0);
@@ -1562,11 +1582,10 @@ function recalc() {
       elTransferFeeVal.textContent = Math.round(transferFeeOrig).toLocaleString('uk-UA') + ' ' + (curActual === 'EUR' ? '€' : '$');
     }
 
-    // Логіка Auto1 за останнім аналізом проформ:
+    // Логіка Auto1:
     // Коли галочка Auto1 увімкнена: фактична вартість = фінальна ставка на AUTO1 (аукціонний збір уже в ставці).
     // Поверх фінальної ставки додаються збори за обробку з проформи (159€ документи + 299€ авто = 458€)
     // та додаткові витрати (1% + 100$ + 350$).
-    // Коли галочка Auto1 вимкнена: логіка аукціону не включається в фактичну вартість.
     auto1HandlingEur = (useAuto1 && actualEur > 0) ? (159 + 299) : 0;
     const auto1HandlingUsd = auto1HandlingEur * eurToUsd;
     auto1TotalUsd = useAuto1 ? (auto1HandlingUsd + actualCostUsd * 0.01 + 100 + 350) : 0;
@@ -1580,6 +1599,73 @@ function recalc() {
       elAuto1FeeVal.style.display = useAuto1 ? 'inline' : 'none';
       elAuto1FeeVal.textContent = Math.round(auto1TotalUsd).toLocaleString('uk-UA') + ' $';
     }
+
+    // Логіка Copart.de (перевірена за реальними покупками: Käufergebühr + 45€ видача + 25€ док. + онлайн-ставка):
+    if (useCopart && actualEur > 0) {
+      let buyerFeeEur = 0;
+      if (actualEur < 100) buyerFeeEur = 1;
+      else if (actualEur < 200) buyerFeeEur = 25;
+      else if (actualEur < 300) buyerFeeEur = 50;
+      else if (actualEur < 350) buyerFeeEur = 75;
+      else if (actualEur < 400) buyerFeeEur = 100;
+      else if (actualEur < 450) buyerFeeEur = 110;
+      else if (actualEur < 500) buyerFeeEur = 120;
+      else if (actualEur < 550) buyerFeeEur = 130;
+      else if (actualEur < 600) buyerFeeEur = 140;
+      else if (actualEur < 700) buyerFeeEur = 150;
+      else if (actualEur < 800) buyerFeeEur = 160;
+      else if (actualEur < 900) buyerFeeEur = 170;
+      else if (actualEur < 1000) buyerFeeEur = 180;
+      else if (actualEur < 1200) buyerFeeEur = 200;
+      else if (actualEur < 1300) buyerFeeEur = 210;
+      else if (actualEur < 1400) buyerFeeEur = 220;
+      else if (actualEur < 1500) buyerFeeEur = 230;
+      else if (actualEur < 1600) buyerFeeEur = 240;
+      else if (actualEur < 1700) buyerFeeEur = 250;
+      else if (actualEur < 1800) buyerFeeEur = 260;
+      else if (actualEur < 2000) buyerFeeEur = 270;
+      else if (actualEur < 2400) buyerFeeEur = 280;
+      else if (actualEur < 2500) buyerFeeEur = 290;
+      else if (actualEur < 3000) buyerFeeEur = 310;
+      else if (actualEur < 3500) buyerFeeEur = 350;
+      else if (actualEur < 3600) buyerFeeEur = 382;
+      else if (actualEur < 4000) buyerFeeEur = 400;
+      else if (actualEur < 4500) buyerFeeEur = 440;
+      else if (actualEur < 5000) buyerFeeEur = 480;
+      else if (actualEur < 5400) buyerFeeEur = 500;
+      else if (actualEur < 6000) buyerFeeEur = 540;
+      else if (actualEur < 6500) buyerFeeEur = 580;
+      else if (actualEur < 7000) buyerFeeEur = 600;
+      else if (actualEur < 7500) buyerFeeEur = 620;
+      else if (actualEur < 8000) buyerFeeEur = 640;
+      else if (actualEur < 8500) buyerFeeEur = 650;
+      else if (actualEur < 9000) buyerFeeEur = 660;
+      else if (actualEur < 10000) buyerFeeEur = 670;
+      else if (actualEur < 10500) buyerFeeEur = 680;
+      else if (actualEur < 11000) buyerFeeEur = 690;
+      else if (actualEur < 11500) buyerFeeEur = 700;
+      else if (actualEur < 12000) buyerFeeEur = 720;
+      else if (actualEur < 12500) buyerFeeEur = 740;
+      else if (actualEur < 15000) buyerFeeEur = 760;
+      else buyerFeeEur = actualEur * 0.05;
+
+      const virtualBidEur = actualEur <= 6750.99 ? 18 : (actualEur <= 13500.99 ? 25 : 31);
+      const retrievalEur = 45;
+      const docHandlingEur = 25;
+      copartFeesEur = buyerFeeEur + virtualBidEur + retrievalEur + docHandlingEur;
+      const copartFeesUsd = copartFeesEur * eurToUsd;
+      copartTotalUsd = copartFeesUsd + actualCostUsd * 0.01 + 100 + 350;
+    }
+
+    if (elCopartSub) {
+      elCopartSub.textContent = useCopart
+        ? `Збори Copart.de ~${Math.round(copartFeesEur)}€ (аукц.+45€+25€+онлайн) + 1% + 100$ + 350$`
+        : `Вимкнено — логіка Copart.de не застосовується`;
+    }
+    if (elCopartFeeVal) {
+      elCopartFeeVal.style.display = useCopart ? 'inline' : 'none';
+      elCopartFeeVal.textContent = Math.round(copartTotalUsd).toLocaleString('uk-UA') + ' $';
+    }
   } else {
     if (elActualWrapper) elActualWrapper.style.display = 'none';
     if (elTransferFeeVal) {
@@ -1587,11 +1673,12 @@ function recalc() {
       elTransferFeeVal.textContent = '0 €';
     }
     if (elAuto1FeeVal) elAuto1FeeVal.style.display = 'none';
+    if (elCopartFeeVal) elCopartFeeVal.style.display = 'none';
   }
 
   let totalFinalUsd = customsTaxUsd + brokerUsd + roadUsd;
   if (useActual) {
-    totalFinalUsd = actualCostUsd + transferFeeUsd + auto1TotalUsd + customsTaxUsd + brokerUsd + roadUsd;
+    totalFinalUsd = actualCostUsd + transferFeeUsd + auto1TotalUsd + copartTotalUsd + customsTaxUsd + brokerUsd + roadUsd;
   }
 
   document.getElementById('totalUsdVal').textContent = Math.round(totalFinalUsd).toLocaleString('uk-UA') + ' $';
@@ -1612,8 +1699,11 @@ function recalc() {
     transferFeeUsd: Math.round(transferFeeUsd),
     auto1HandlingEur: Math.round(auto1HandlingEur),
     auto1TotalUsd: Math.round(auto1TotalUsd),
+    copartFeesEur: Math.round(copartFeesEur),
+    copartTotalUsd: Math.round(copartTotalUsd),
     hasActual: useActual,
     hasAuto1: useAuto1,
+    hasCopart: useCopart,
     customsTotalUsd: Math.round(customsTaxUsd),
     brokerUsd: Math.round(brokerUsd),
     roadUsd: Math.round(roadUsd),
@@ -1657,11 +1747,19 @@ const elActualCur = document.getElementById('carActualCur');
 
 const elTransferToggle = document.getElementById('transferToggle');
 const elAuto1Toggle = document.getElementById('auto1Toggle');
+const elCopartToggle = document.getElementById('copartToggle');
 if (elActualToggle) elActualToggle.addEventListener('change', recalc);
 if (elActualVal) elActualVal.addEventListener('input', recalc);
 if (elActualCur) elActualCur.addEventListener('change', recalc);
 if (elTransferToggle) elTransferToggle.addEventListener('change', recalc);
-if (elAuto1Toggle) elAuto1Toggle.addEventListener('change', recalc);
+if (elAuto1Toggle) elAuto1Toggle.addEventListener('change', () => {
+  if (elAuto1Toggle.checked && elCopartToggle) elCopartToggle.checked = false;
+  recalc();
+});
+if (elCopartToggle) elCopartToggle.addEventListener('change', () => {
+  if (elCopartToggle.checked && elAuto1Toggle) elAuto1Toggle.checked = false;
+  recalc();
+});
 
 // Share calculation text
 function showToast(msg) {
@@ -1686,7 +1784,8 @@ if (btnShare) {
     if (d.hasActual && d.actualCostUsd > 0) {
       text += `🏷 Фактична ціна: ${d.actualCostUsd.toLocaleString('uk-UA')} $\n`;
       if (d.transferFeeUsd > 0) text += `💳 Переказ коштів (2%): ${d.transferFeeUsd.toLocaleString('uk-UA')} $\n`;
-      if (d.hasAuto1 && d.auto1TotalUsd > 0) text += `🏢 Комісія Auto1 (~${d.auto1PlatformEur} € + 1% + 100$ + 350$): ${d.auto1TotalUsd.toLocaleString('uk-UA')} $\n`;
+      if (d.hasAuto1 && d.auto1TotalUsd > 0) text += `🏢 Комісія Auto1 (${d.auto1HandlingEur}€ збори + 1% + 100$ + 350$): ${d.auto1TotalUsd.toLocaleString('uk-UA')} $\n`;
+      if (d.hasCopart && d.copartTotalUsd > 0) text += `🔨 Комісія Copart.de (~${d.copartFeesEur}€ збори + 1% + 100$ + 350$): ${d.copartTotalUsd.toLocaleString('uk-UA')} $\n`;
     }
     text += `🏛 Розмитнення: ${d.customsTotalUsd.toLocaleString('uk-UA')} $\n`;
     text += `💼 Брокер: ${d.brokerUsd} $\n`;
@@ -1823,5 +1922,3 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-</body>
-</html>
