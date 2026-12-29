@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#f8fafc">
-  <title>Калькулятор розмитнення</title>
+  <title>Калькулятор розмитнення · 2027</title>
 <style>
 
     :root {
@@ -387,12 +387,31 @@
         overflow: visible;
       }
     }
+  
+    .seg-group { display: inline-flex; background: #f1f5f9; border: 1px solid var(--border); border-radius: 7px; padding: 2px; gap: 2px; }
+    .seg-btn { border: none; background: transparent; padding: 3px 10px; border-radius: 5px; font-size: 0.74rem; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .seg-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .breakdown-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.78rem; text-align: left; }
+    .breakdown-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #e2e8f0; }
+    .breakdown-row.refund { color: #4ade80; font-weight: 700; }
+    .breakdown-row strong { font-weight: 700; }
+
   </style>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 40l4-12h28l4 12v8h-6v-4H20v4h-6v-8z' fill='%2338bdf8'/%3E%3Ccircle cx='22' cy='40' r='3' fill='%230f172a'/%3E%3Ccircle cx='42' cy='40' r='3' fill='%230f172a'/%3E%3C/svg%3E">
 </head>
 <body>
 
   <header>
-    <h1>Калькулятор розмитнення</h1>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#0f172a"/>
+        <path d="M14 40l4-12h28l4 12v8h-6v-4H20v4h-6v-8z" fill="#38bdf8"/>
+        <circle cx="22" cy="40" r="3" fill="#0f172a"/>
+        <circle cx="42" cy="40" r="3" fill="#0f172a"/>
+      </svg>
+      <h1>Калькулятор розмитнення · 2027</h1>
+    </div>
     <button class="btn-settings" id="btnOpenSettings">⚙️ Налаштування</button>
   </header>
 
@@ -465,6 +484,14 @@
     </div>
     <!-- ACTUAL COST WRAPPER (Hidden by default, shown when actualToggle is checked) -->
     <div id="actualCostWrapper" class="actual-sub-card" style="display: none;">
+      <div class="actual-sub-row" style="padding-top:0; border-top:none; margin-bottom:4px;">
+        <span style="font-weight:700; color:var(--text);">Режим ціни за кордоном</span>
+        <div class="seg-group" role="group" aria-label="Нетто або Брутто">
+          <button type="button" class="seg-btn active" id="btnTaxNet" data-mode="net">Нетто</button>
+          <button type="button" class="seg-btn" id="btnTaxGross" data-mode="gross">Брутто</button>
+        </div>
+      </div>
+
       <div class="form-group" style="margin-bottom: 4px !important;">
         <label for="carActualVal">Реальна ціна покупки (фактична)</label>
         <div class="price-input-row">
@@ -476,7 +503,9 @@
         </div>
       </div>
 
-      <div class="actual-sub-row">
+
+
+<div class="actual-sub-row">
         <span>Переказ коштів (2% від фактичної)</span>
         <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
           <span id="transferFeeVal" style="font-weight: 700; color: var(--text); display: none;">0 €</span>
@@ -554,6 +583,7 @@
           <div class="amount" id="totalUsdVal">0 $</div>
           <div class="cur-name" id="heroSub">Розмитнення + витрати (у Доларах США)</div>
         </div>
+        <div class="breakdown-list" id="breakdownList"></div>
       </div>
       <!-- Action Buttons -->
       <div class="action-btn-row">
@@ -598,7 +628,17 @@
         </div>
       </div>
 
-      <div class="form-group" style="margin-bottom: 8px;">
+            <div class="form-group" style="margin-bottom: 8px;">
+        <label for="cfgVatRate">Ставка ПДВ для повернення (%)</label>
+        <select id="cfgVatRate">
+          <option value="19" selected>19% (Німеччина)</option>
+          <option value="20">20%</option>
+          <option value="21">21%</option>
+          <option value="22">22% (Італія)</option>
+          <option value="23">23% (Польща)</option>
+        </select>
+      </div>
+<div class="form-group" style="margin-bottom: 8px;">
         <label for="cfgHybridType">Тип Гібридної Системи</label>
         <select id="cfgHybridType">
           <option value="hev">Паралельний гібрид (HEV / MHEV / PHEV — акциз як ДВЗ)</option>
@@ -1425,7 +1465,7 @@ function syncModels() {
 }
 
 function setupManualYears() {
-  const currentYear = 2026;
+  const currentYear = 2027;
   elYear.innerHTML = '';
   for (let y = currentYear; y >= 2000; y--) {
     const opt = document.createElement('option');
@@ -1613,7 +1653,7 @@ function recalc() {
 
   const fuel = elFuel.value;
   const year = parseInt(elYear.value) || 2020;
-  const currentYear = 2026;
+  const currentYear = 2027;
   const cap = getSelectedCapacity();
   const rawVal = parseFloat(elVal.value) || 0;
   const cur = elCur.value;
@@ -2090,6 +2130,82 @@ renderGarage();
 // Initialize
 syncModels();
 fetchOnlineCrossRate();
+
+
+// === VAT (Netto / Brutto) & Breakdown Enhancement (2027) ===
+let taxMode = 'net';
+const elBtnTaxNet = document.getElementById('btnTaxNet');
+const elBtnTaxGross = document.getElementById('btnTaxGross');
+const elCfgVatRate = document.getElementById('cfgVatRate');
+const elBreakdownList = document.getElementById('breakdownList');
+
+// Стандартні збори AUTO1 (без разового купона Gutschein -150€):
+// Handling Fahrzeugdokumente (159€) + Fahrzeug Handling (299€) + Auktionsgebühr (1681€) + Handling 2nd Radsatz (29€) = 2168€
+const AUTO1_STD_FEES_EUR = 159 + 299 + 1681 + 29; // 2168 €
+
+function setTaxMode(mode) {
+  taxMode = mode;
+  if (elBtnTaxNet) elBtnTaxNet.classList.toggle('active', mode === 'net');
+  if (elBtnTaxGross) elBtnTaxGross.classList.toggle('active', mode === 'gross');
+  recalc();
+}
+if (elBtnTaxNet) elBtnTaxNet.addEventListener('click', () => setTaxMode('net'));
+if (elBtnTaxGross) elBtnTaxGross.addEventListener('click', () => setTaxMode('gross'));
+if (elCfgVatRate) elCfgVatRate.addEventListener('change', recalc);
+
+const _origRecalc = recalc;
+recalc = function() {
+  _origRecalc();
+  const d = window.currentCalcData;
+  if (!d) return;
+  const eurToUsd = d.rate || 1.08;
+  const vatRate = (parseFloat(elCfgVatRate && elCfgVatRate.value) || 19) / 100;
+  const useActual = !!d.hasActual;
+  const useAuto1 = !!d.hasAuto1;
+
+  let vatRefundEur = 0;
+  if (useActual && taxMode === 'gross') {
+    const rawActual = Math.max(0, parseFloat(document.getElementById('carActualVal')?.value) || 0);
+    const curActual = document.getElementById('carActualCur')?.value || 'EUR';
+    const actualEur = curActual === 'EUR' ? rawActual : rawActual / eurToUsd;
+    if (useAuto1) {
+      // Внутрішній авторозрахунок ціни лота без комісій (купон -150€ не враховується)
+      const internalLotGrossEur = Math.max(0, actualEur - AUTO1_STD_FEES_EUR);
+      vatRefundEur = internalLotGrossEur - (internalLotGrossEur / (1 + vatRate));
+    } else {
+      vatRefundEur = actualEur - (actualEur / (1 + vatRate));
+    }
+  }
+  const vatRefundUsd = vatRefundEur * eurToUsd;
+
+  const finalAdjTotalUsd = Math.max(0, d.totalUsd - vatRefundUsd);
+  const elTotal = document.getElementById('totalUsdVal');
+  if (elTotal) elTotal.textContent = Math.round(finalAdjTotalUsd).toLocaleString('uk-UA') + ' $';
+  d.vatRefundEur = Math.round(vatRefundEur * 100) / 100;
+  d.vatRefundUsd = Math.round(vatRefundUsd);
+  d.totalUsd = Math.round(finalAdjTotalUsd);
+
+  if (elBreakdownList) {
+    const rows = [];
+    if (useActual && d.actualCostUsd > 0) {
+      rows.push({ label: `Авто (${taxMode === 'gross' ? 'брутто' : 'нетто'})`, val: d.actualCostUsd });
+      if (d.transferFeeUsd > 0) rows.push({ label: 'Переказ коштів (2%)', val: d.transferFeeUsd });
+      if (d.hasAuto1 && d.auto1TotalUsd > 0) rows.push({ label: 'Комісія AUTO1', val: d.auto1TotalUsd });
+      if (d.hasCopart && d.copartTotalUsd > 0) rows.push({ label: 'Комісія Copart.de', val: d.copartTotalUsd });
+      if (vatRefundUsd > 0) rows.push({ label: `Повернення ПДВ (${Math.round(vatRate * 100)}%)`, val: -vatRefundUsd, refund: true });
+    }
+    rows.push({ label: 'Розмитнення з брокером', val: d.customsTotalUsd + d.brokerUsd });
+    if (d.roadUsd > 0) rows.push({ label: 'Доставка (дорога)', val: d.roadUsd });
+
+    elBreakdownList.innerHTML = rows.map(r => {
+      const sign = r.val < 0 ? '−' : '';
+      const cls = r.refund ? 'breakdown-row refund' : 'breakdown-row';
+      return `<div class="${cls}"><span>${r.label}</span><strong>${sign}${Math.round(Math.abs(r.val)).toLocaleString('uk-UA')} $</strong></div>`;
+    }).join('');
+  }
+};
+recalc();
+
 </script>
 
   <!-- Share Modal Sheet -->
