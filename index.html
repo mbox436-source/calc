@@ -168,8 +168,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
       padding: 2px 0 10px 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 0;
+      min-width: 0;
     }
 
     .brand {
@@ -177,19 +185,20 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex-shrink: 0;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       flex-shrink: 0;
-      border-radius: 9px;
+      border-radius: 10px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25), 0 0 0 1px var(--hero-border);
       display: block;
     }
 
     .brand-title-wrap {
-      display: flex;
+      display: none;
       align-items: center;
       gap: 7px;
       min-width: 0;
@@ -202,8 +211,6 @@
       color: var(--text);
       letter-spacing: -0.025em;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .year-pill {
@@ -216,6 +223,73 @@
       color: var(--accent-text);
       border: 1px solid var(--accent-soft-border);
       flex-shrink: 0;
+    }
+
+    /* Compact Header Rate Pills */
+    .header-rates {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6px;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .rate-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 36px;
+      width: 100%;
+      min-width: 0;
+      padding: 0 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      font-size: clamp(0.64rem, 2.9vw, 0.74rem);
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .rate-pill:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .rate-pill:active {
+      transform: scale(0.97);
+    }
+
+    .rate-pair {
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .rate-val {
+      color: var(--text);
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rate-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+    }
+
+    .rate-pill.active .rate-pair {
+      color: var(--accent-text);
+      opacity: 0.85;
+    }
+
+    .rate-pill.active .rate-val {
+      color: var(--accent-text);
     }
 
     .header-actions {
@@ -274,164 +348,34 @@
       display: inline;
     }
 
-    @media (max-width: 480px) {
-      header h1 { font-size: 0.98rem; }
+    @media (max-width: 860px) {
       .btn-label-desktop { display: none; }
       .btn-settings { width: 36px; padding: 0; }
     }
 
-    /* Cross-rate bar */
-    .cross-rate-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 8px 12px;
-      margin-bottom: 12px;
-      font-size: 0.8rem;
-      box-shadow: var(--shadow-card);
-    }
 
-    .rate-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-
-    .rate-label-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 650;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #94a3b8;
-      flex-shrink: 0;
-      transition: background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .status-dot.online {
-      background: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.20);
-    }
-
-    .rate-meta-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
-
-    .chf-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 3px 8px;
-      font-size: 0.72rem;
-      font-weight: 650;
-      cursor: pointer;
-      font-variant-numeric: tabular-nums;
-      transition: all 0.15s ease;
-    }
-
-    .chf-pill.active {
-      background: var(--accent-soft);
-      border-color: var(--accent-soft-border);
-      color: var(--accent-text);
-    }
-
-    .rate-status-text {
-      font-size: 0.72rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .cross-rate-bar select {
-      width: auto;
-      height: 30px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0 26px 0 8px;
-      border-radius: 8px;
-      background-color: var(--surface-2);
-      max-width: 240px;
-    }
-
-    .cross-rate-bar input {
-      width: 74px;
-      height: 30px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 0 6px;
-      border-radius: 8px;
-      background-color: var(--surface-2);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .btn-refresh {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface-2);
-      color: var(--text-2);
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn-refresh:hover {
-      color: var(--accent);
-      border-color: var(--accent-soft-border);
-      background: var(--accent-soft);
-    }
-
-    .btn-refresh.spinning svg {
-      animation: spin 0.75s linear infinite;
-    }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
 
     /* Layout Grid */
     .app-layout {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       flex: 1;
       min-height: 0;
     }
 
+    /* Mobile: flatten wrappers so Options stay right under Car Form */
     .col-main,
     .col-sticky {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-width: 0;
+      display: contents;
     }
+
+    .card-car { order: 1; }
+    .card-options { order: 2; }
+    #heroTotalCard { order: 3; }
+    .customs-card { order: 4; }
+    .action-btn-row { order: 5; }
+    #garageCard { order: 6; }
 
     @media (min-width: 768px) {
       body {
@@ -440,15 +384,54 @@
         padding-left: 20px;
         padding-right: 20px;
       }
+      header {
+        gap: 12px;
+        padding: 2px 0 14px 0;
+      }
+      .header-left {
+        gap: 12px;
+        flex: 1 1 auto;
+      }
+      .brand-title-wrap {
+        display: flex;
+      }
+      .header-rates {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex: 0 0 auto;
+      }
+      .rate-pill {
+        width: auto;
+        height: 34px;
+        padding: 0 12px;
+        font-size: 0.76rem;
+        gap: 5px;
+      }
       .app-layout {
         display: grid;
         grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
         gap: 16px;
         align-items: start;
       }
+      .col-main,
+      .col-sticky {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+      }
       .col-sticky {
         position: sticky;
         top: 16px;
+      }
+      .card-car,
+      .card-options,
+      #heroTotalCard,
+      .customs-card,
+      .action-btn-row,
+      #garageCard {
+        order: initial;
       }
     }
 
@@ -550,20 +533,30 @@
       opacity: 0.9;
     }
 
-    /* Prevent iOS Safari zoom on input focus */
+    /* Prevent iOS Safari zoom on input focus & refine mobile scale */
     @media (max-width: 767px) {
+      body {
+        padding-top: max(10px, env(safe-area-inset-top, 10px));
+      }
+      .card {
+        padding: 13px 14px;
+      }
+      .card-head {
+        margin-bottom: 10px;
+      }
+      .form-group {
+        margin-bottom: 9px;
+      }
       select, input[type="number"], input[type="text"] {
         font-size: 16px;
         height: 42px;
       }
-      .cross-rate-bar select,
-      .cross-rate-bar input {
-        font-size: 14px;
-        height: 34px;
-      }
-      .btn-refresh {
-        width: 34px;
-        height: 34px;
+    }
+
+    @media (min-width: 390px) and (max-width: 767px) {
+      .rate-pill {
+        padding: 0 9px;
+        gap: 4px;
       }
     }
 
@@ -1502,6 +1495,10 @@
       max-width: calc(100vw - 24px);
     }
 
+    body.float-bar-up .toast {
+      bottom: max(68px, calc(env(safe-area-inset-bottom, 12px) + 58px));
+    }
+
     .toast.show {
       transform: translateX(-50%) translateY(0);
       opacity: 1;
@@ -1516,16 +1513,28 @@
 <body>
 
   <header>
-    <div class="brand">
-      <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#0f172a"/>
-        <path d="M14 40l4-12h28l4 12v8h-6v-4H20v4h-6v-8z" fill="#38bdf8"/>
-        <circle cx="22" cy="40" r="3" fill="#0f172a"/>
-        <circle cx="42" cy="40" r="3" fill="#0f172a"/>
-      </svg>
-      <div class="brand-title-wrap">
-        <h1>Калькулятор розмитнення</h1>
-        <span class="year-pill">2027</span>
+    <div class="header-left">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0f172a"/>
+          <path d="M14 40l4-12h28l4 12v8h-6v-4H20v4h-6v-8z" fill="#38bdf8"/>
+          <circle cx="22" cy="40" r="3" fill="#0f172a"/>
+          <circle cx="42" cy="40" r="3" fill="#0f172a"/>
+        </svg>
+        <div class="brand-title-wrap">
+          <h1>Калькулятор розмитнення</h1>
+          <span class="year-pill">2027</span>
+        </div>
+      </div>
+      <div class="header-rates" role="group" aria-label="Курси валют">
+        <button type="button" class="rate-pill" id="eurUsdRatePill" title="Курс EUR/USD — натисніть для зміни">
+          <span class="rate-pair">EUR/USD</span>
+          <span class="rate-val" id="eurUsdRateVal">1.080</span>
+        </button>
+        <button type="button" class="rate-pill" id="chfRatePill" title="Курс CHF/EUR — натисніть для зміни">
+          <span class="rate-pair">CHF/EUR</span>
+          <span class="rate-val" id="chfRateVal">1.060</span>
+        </button>
       </div>
     </div>
     <div class="header-actions">
@@ -1542,38 +1551,10 @@
     </div>
   </header>
 
-  <!-- Cross-rate bar -->
-  <div class="cross-rate-bar">
-    <div class="rate-controls">
-      <span class="rate-label-group">
-        <span class="status-dot" id="liveDot" title="Перевірка курсу онлайн..."></span>
-        <label for="rateSource" style="margin:0; cursor:pointer;">€/$:</label>
-      </span>
-      <select id="rateSource">
-        <option value="auto" selected>Авто (Львів → НБУ → ЄЦБ)</option>
-        <option value="minfin_lviv">Мінфін · Львів (аукціон)</option>
-        <option value="nbu">НБУ (офіційний)</option>
-        <option value="ecb">Ринковий EUR/USD</option>
-      </select>
-      <input type="number" id="crossRate" value="1.08" min="0.1" step="any" inputmode="decimal" aria-label="Курс EUR до USD">
-      <span style="color:var(--muted); font-weight:600;">$</span>
-      <button type="button" class="btn-refresh" id="btnRefreshRate" aria-label="Оновити курс" title="Оновити курс">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
-          <polyline points="21 3 21 9 15 9"></polyline>
-        </svg>
-      </button>
-    </div>
-    <div class="rate-meta-group">
-      <button type="button" class="chf-pill" id="chfRatePill" title="Змінити курс CHF → EUR">CHF/€ 1.060</button>
-      <span class="rate-status-text" id="rateStatusText">завантаження курсу...</span>
-    </div>
-  </div>
-
   <div class="app-layout">
     <div class="col-main">
       <!-- Car Form -->
-      <div class="card">
+      <div class="card card-car">
         <div class="card-head">
           <span class="section-eyebrow">Автомобіль</span>
           <span class="spec-badge" id="ageBadge">k = 1</span>
@@ -1693,37 +1674,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Options Card -->
-      <div class="card">
-        <div class="option-row">
-          <div class="option-label-wrap">
-            <span class="option-label">Брокер</span>
-            <span class="option-hint">Змінюється в налаштуваннях</span>
-          </div>
-          <button type="button" class="badge-fixed" id="badgeBroker" title="Змінити в налаштуваннях">+350 $</button>
-        </div>
-        <div class="option-row">
-          <div class="option-label-wrap">
-            <span class="option-label" id="lblRoad">Дорога (+850 €)</span>
-            <span class="option-hint">Доставка авто в Україну</span>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="roadToggle">
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="option-row">
-          <div class="option-label-wrap">
-            <span class="option-label">Фактична вартість (ціна за кордоном)</span>
-            <span class="option-hint">Нетто/Брутто, повернення ПДВ, AUTO1 / Copart.de</span>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="actualToggle">
-            <span class="slider"></span>
-          </label>
-        </div>
-      </div>
     </div>
 
     <div class="col-sticky">
@@ -1818,6 +1768,37 @@
         </div>
         <div id="garageList" class="garage-list"></div>
       </div>
+
+      <!-- Options Card -->
+      <div class="card card-options" id="optionsCard">
+        <div class="option-row">
+          <div class="option-label-wrap">
+            <span class="option-label">Брокер</span>
+            <span class="option-hint">Змінюється в налаштуваннях</span>
+          </div>
+          <button type="button" class="badge-fixed" id="badgeBroker" title="Змінити в налаштуваннях">+350 $</button>
+        </div>
+        <div class="option-row">
+          <div class="option-label-wrap">
+            <span class="option-label" id="lblRoad">Дорога (+850 €)</span>
+            <span class="option-hint">Доставка авто в Україну</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="roadToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="option-row">
+          <div class="option-label-wrap">
+            <span class="option-label">Фактична вартість (ціна за кордоном)</span>
+            <span class="option-hint">Нетто/Брутто, повернення ПДВ, AUTO1 / Copart.de</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="actualToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1857,18 +1838,22 @@
       </div>
 
       <div class="form-group">
-        <label for="cfgChfEur">Курс CHF → EUR (автооновлення)</label>
+        <label for="crossRate">Курс EUR → USD</label>
+        <div class="inline-input-row">
+          <input type="number" id="crossRate" value="1.080" min="0.1" step="any" inputmode="decimal">
+          <button type="button" class="btn-mini" id="btnResetEurUsd">Авто</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="cfgChfEur">Курс CHF → EUR</label>
         <div class="inline-input-row">
           <input type="number" id="cfgChfEur" value="1.060" min="0.1" step="any" inputmode="decimal">
           <button type="button" class="btn-mini" id="btnResetChf">Авто</button>
         </div>
       </div>
 
-      <div class="form-group">
-        <label for="cfgAuto1StdFees">Збори AUTO1 для розрахунку ПДВ (€)</label>
-        <input type="number" id="cfgAuto1StdFees" value="2168" min="0" step="1" inputmode="decimal">
-        <div class="field-hint">За замовчуванням 2 168 € (159 + 299 + 1 681 + 29) — вкажіть точну суму з проформи</div>
-      </div>
+      <input type="hidden" id="cfgAuto1StdFees" value="2168">
 
       <div class="form-group">
         <label for="cfgVatRate">Ставка ПДВ для повернення (%)</label>
@@ -1889,7 +1874,7 @@
         </select>
       </div>
 
-      <div class="settings-footer">Калькулятор розмитнення · v9 · 2027 · База: 236 позицій</div>
+      <div class="settings-footer">Калькулятор розмитнення · v10 · 2027 · База: 236 позицій</div>
     </div>
   </div>
 
@@ -2581,9 +2566,12 @@ const elVal = document.getElementById('carVal');
 const elCur = document.getElementById('carCur');
 const elRoad = document.getElementById('roadToggle');
 const elCross = document.getElementById('crossRate');
-const elDot = document.getElementById('liveDot');
 const elAgeBadge = document.getElementById('ageBadge');
+const elEurUsdPill = document.getElementById('eurUsdRatePill');
+const elEurUsdVal = document.getElementById('eurUsdRateVal');
 const elChfPill = document.getElementById('chfRatePill');
+const elChfVal = document.getElementById('chfRateVal');
+const btnResetEurUsd = document.getElementById('btnResetEurUsd');
 
 const elBadgeBroker = document.getElementById('badgeBroker');
 const elLblRoad = document.getElementById('lblRoad');
@@ -2666,14 +2654,10 @@ function readRate(el, fallback) {
 // Persistent Settings & Rates (keeps v8 keys so saved settings & garage stay intact!)
 const RATE_CACHE_KEY = 'ua_customs_minfin_lviv_rate';
 const RATE_CHF_CACHE_KEY = 'ua_customs_chf_eur_rate';
-const RATE_SRC_KEY = 'ua_customs_rate_source';
 const SETTINGS_KEY = 'ua_customs_settings_v8';
 let rateManuallyEdited = false;
 let chfManuallyEdited = false;
 let rateFetchSeq = 0;
-
-const elRateSource = document.getElementById('rateSource');
-const btnRefreshRate = document.getElementById('btnRefreshRate');
 
 function loadSettings() {
   try {
@@ -2696,6 +2680,13 @@ function loadSettings() {
     if (elCfgHybridType && s.hybridType !== undefined && [...elCfgHybridType.options].some(o => o.value === String(s.hybridType))) {
       elCfgHybridType.value = String(s.hybridType);
     }
+    if (elCross && s.eurUsd !== undefined && s.eurUsdManual === true) {
+      const eu = Number(s.eurUsd);
+      if (Number.isFinite(eu) && eu >= 0.05 && eu <= 10) {
+        elCross.value = eu.toFixed(3);
+        rateManuallyEdited = true;
+      }
+    }
     if (elCfgChfEur && s.chfEur !== undefined) {
       const chf = Number(s.chfEur);
       if (Number.isFinite(chf) && chf >= 0.05 && chf <= 10) {
@@ -2716,6 +2707,8 @@ function saveSettings() {
       auto1StdFees: readNonNeg(elCfgAuto1StdFees, DEFAULT_AUTO1_STD_FEES_EUR),
       vatRate: elCfgVatRate ? elCfgVatRate.value : '19',
       hybridType: elCfgHybridType ? elCfgHybridType.value : 'hev',
+      eurUsd: readRate(elCross, 1.08),
+      eurUsdManual: rateManuallyEdited,
       chfEur: readRate(elCfgChfEur, 1.06),
       chfManual: chfManuallyEdited
     };
@@ -2723,13 +2716,16 @@ function saveSettings() {
   } catch (e) {}
 }
 
-// Restore saved settings & rate source
+// Restore saved settings
 loadSettings();
 
+// Restore cached EUR/USD if user hasn't manually overridden it
 try {
-  const savedSrc = localStorage.getItem(RATE_SRC_KEY);
-  if (savedSrc && elRateSource && [...elRateSource.options].some(o => o.value === savedSrc)) {
-    elRateSource.value = savedSrc;
+  if (!rateManuallyEdited && elCross) {
+    const cachedEur = JSON.parse(localStorage.getItem(RATE_CACHE_KEY));
+    if (cachedEur && Number.isFinite(cachedEur.rate) && cachedEur.rate >= 0.05 && cachedEur.rate <= 10) {
+      elCross.value = (Math.round(cachedEur.rate * 1000) / 1000).toFixed(3);
+    }
   }
 } catch (e) {}
 
@@ -2747,7 +2743,7 @@ try {
 function syncBodyModalLock() {
   const anyOpen = document.querySelectorAll('.modal-backdrop.open').length > 0;
   document.body.classList.toggle('modal-open', anyOpen);
-  if (anyOpen && elFloatBar) elFloatBar.classList.remove('visible');
+  if (anyOpen && elFloatBar) { elFloatBar.classList.remove('visible'); document.body.classList.remove('float-bar-up'); }
   else if (!anyOpen) updateFloatBarVisibility();
 }
 
@@ -2768,6 +2764,12 @@ const btnCloseShare = document.getElementById('btnCloseShare');
 
 if (btnOpenSettings) btnOpenSettings.addEventListener('click', () => openModal(modalSettings));
 if (elBadgeBroker) elBadgeBroker.addEventListener('click', () => openModal(modalSettings));
+if (elEurUsdPill) {
+  elEurUsdPill.addEventListener('click', () => {
+    openModal(modalSettings);
+    if (elCross) setTimeout(() => elCross.focus(), 220);
+  });
+}
 if (elChfPill) {
   elChfPill.addEventListener('click', () => {
     openModal(modalSettings);
@@ -2802,22 +2804,33 @@ if (elCfgChfEur) {
   });
 }
 
+if (btnResetEurUsd) {
+  btnResetEurUsd.addEventListener('click', () => {
+    rateManuallyEdited = false;
+    saveSettings();
+    fetchOnlineCrossRate();
+    showToast('Курс EUR → USD повернуто в авторежим');
+  });
+}
+
 if (btnResetChf) {
   btnResetChf.addEventListener('click', () => {
     chfManuallyEdited = false;
     saveSettings();
-    fetchOnlineCrossRate(true);
+    fetchOnlineCrossRate();
     showToast('Курс CHF → EUR повернуто в авторежим');
   });
 }
 
-elCross.addEventListener('input', () => {
-  rateManuallyEdited = true;
-  elDot.classList.remove('online');
-  const elStatus = document.getElementById('rateStatusText');
-  if (elStatus) elStatus.textContent = 'вручну';
-  recalc();
-});
+if (elCross) {
+  elCross.addEventListener('input', () => {
+    const raw = String(elCross.value || '').trim();
+    rateManuallyEdited = raw !== '';
+    if (elEurUsdPill) elEurUsdPill.title = rateManuallyEdited ? 'EUR/USD: вручну · натисніть для зміни' : 'Курс EUR/USD — натисніть для зміни';
+    saveSettings();
+    recalc();
+  });
+}
 
 function setAutoChfRate(chfToEur) {
   if (chfManuallyEdited || !elCfgChfEur) return;
@@ -2827,6 +2840,7 @@ function setAutoChfRate(chfToEur) {
   try {
     localStorage.setItem(RATE_CHF_CACHE_KEY, JSON.stringify({ rate: rounded, ts: Date.now() }));
   } catch (e) {}
+  if (elChfPill) elChfPill.title = `CHF/EUR: ${rounded.toFixed(3)} (авто) · натисніть для зміни`;
   saveSettings();
   recalc();
 }
@@ -2925,131 +2939,58 @@ async function fetchMarketEurUsdRate(allowChfUpdate = true) {
   return null;
 }
 
-async function fetchOnlineCrossRate(force = false) {
+async function fetchOnlineCrossRate() {
   const seq = ++rateFetchSeq;
-  if (force) {
-    rateManuallyEdited = false;
-    if (elCfgChfEur && String(elCfgChfEur.value || '').trim() === '') {
-      chfManuallyEdited = false;
+
+  const nbuPromise = fetchNbuCrossRate(!chfManuallyEdited);
+  const mktPromise = fetchMarketEurUsdRate(!chfManuallyEdited);
+  const mfPromise = fetchMinfinLvivRate();
+
+  let gotAny = false;
+  let gotMinfin = false;
+
+  const handleResult = (res, isMinfin) => {
+    if (seq !== rateFetchSeq || rateManuallyEdited || !res || !(res.rate > 0)) return;
+    if (isMinfin) {
+      gotMinfin = true;
+      gotAny = true;
+      setOnlineRate(res.rate, res.label, true);
+    } else if (!gotMinfin && !gotAny) {
+      gotAny = true;
+      setOnlineRate(res.rate, res.label, true);
     }
-  }
-  const elStatus = document.getElementById('rateStatusText');
-  const mode = (elRateSource && elRateSource.value) || 'auto';
-
-  if (btnRefreshRate) btnRefreshRate.classList.add('spinning');
-
-  try {
-    const cached = JSON.parse(localStorage.getItem(RATE_CACHE_KEY));
-    if (!rateManuallyEdited && cached && cached.rate > 0) {
-      setOnlineRate(cached.rate, 'кеш · ' + new Date(cached.ts).toLocaleDateString('uk-UA'), false);
-    }
-  } catch (e) {}
-
-  if (elStatus && !rateManuallyEdited) {
-    elStatus.textContent = 'оновлення курсу...';
-  }
-
-  const finishSpin = () => {
-    if (seq === rateFetchSeq && btnRefreshRate) btnRefreshRate.classList.remove('spinning');
   };
 
-  let found = null;
-  try {
-    if (mode === 'minfin_lviv') {
-      found = await fetchMinfinLvivRate();
-      if (!found) found = await fetchNbuCrossRate(!force || !chfManuallyEdited);
-      if (!found) found = await fetchMarketEurUsdRate(!force || !chfManuallyEdited);
-    } else if (mode === 'nbu') {
-      found = await fetchNbuCrossRate(!force || !chfManuallyEdited);
-      if (!found) found = await fetchMarketEurUsdRate(!force || !chfManuallyEdited);
-    } else if (mode === 'ecb') {
-      found = await fetchMarketEurUsdRate(!force || !chfManuallyEdited);
-      if (!found) found = await fetchNbuCrossRate(!force || !chfManuallyEdited);
-    } else {
-      const nbuPromise = fetchNbuCrossRate(true);
-      const mktPromise = fetchMarketEurUsdRate(true);
-      const mfPromise = fetchMinfinLvivRate();
+  nbuPromise.then(r => handleResult(r, false));
+  mktPromise.then(r => handleResult(r, false));
+  mfPromise.then(r => handleResult(r, true));
 
-      let gotAny = false;
-      let gotMinfin = false;
+  await Promise.allSettled([nbuPromise, mktPromise]);
+  if (gotAny || seq !== rateFetchSeq) return;
 
-      const handleResult = (res, isMinfin) => {
-        if (seq !== rateFetchSeq || rateManuallyEdited || !res || !(res.rate > 0)) return;
-        if (isMinfin) {
-          gotMinfin = true;
-          gotAny = true;
-          setOnlineRate(res.rate, res.label, true);
-        } else if (!gotMinfin && !gotAny) {
-          gotAny = true;
-          setOnlineRate(res.rate, res.label, true);
-        }
-      };
-
-      nbuPromise.then(r => handleResult(r, false));
-      mktPromise.then(r => handleResult(r, false));
-      mfPromise.then(r => handleResult(r, true));
-
-      await Promise.allSettled([nbuPromise, mktPromise]);
-      if (gotAny || seq !== rateFetchSeq) {
-        finishSpin();
-        return;
-      }
-      const mfFinal = await mfPromise;
-      if (mfFinal && seq === rateFetchSeq && !rateManuallyEdited) {
-        setOnlineRate(mfFinal.rate, mfFinal.label, true);
-        finishSpin();
-        return;
-      }
-      if (seq === rateFetchSeq && !rateManuallyEdited) {
-        elDot.classList.remove('online');
-        elDot.title = 'Не вдалося отримати онлайн-курс (можна ввести вручну)';
-        if (elStatus) elStatus.textContent = 'не вдалося · введіть вручну';
-      }
-      finishSpin();
-      return;
-    }
-
-    if (seq !== rateFetchSeq) return;
-    if (found && found.rate > 0) {
-      setOnlineRate(found.rate, found.label, true);
-      return;
-    }
-
-    elDot.classList.remove('online');
-    elDot.title = 'Не вдалося отримати онлайн-курс (можна ввести вручну)';
-    if (elStatus && !rateManuallyEdited) {
-      elStatus.textContent = 'не вдалося · введіть вручну';
-    }
-  } finally {
-    finishSpin();
+  const mfFinal = await mfPromise;
+  if (mfFinal && seq === rateFetchSeq && !rateManuallyEdited) {
+    setOnlineRate(mfFinal.rate, mfFinal.label, true);
+    return;
   }
-}
 
-if (elRateSource) {
-  elRateSource.addEventListener('change', () => {
-    try { localStorage.setItem(RATE_SRC_KEY, elRateSource.value); } catch (e) {}
-    fetchOnlineCrossRate(true);
-  });
-}
-if (btnRefreshRate) {
-  btnRefreshRate.addEventListener('click', () => {
-    fetchOnlineCrossRate(true);
-  });
+  if (seq === rateFetchSeq && !rateManuallyEdited && elEurUsdPill) {
+    elEurUsdPill.title = 'EUR/USD: не вдалося оновити онлайн · натисніть для ручного вводу';
+  }
 }
 
 function setOnlineRate(rate, source, isLive = true) {
   if (rateManuallyEdited) return;
   const rounded = Math.round(rate * 1000) / 1000;
-  elCross.value = rounded.toFixed(3);
+  if (elCross) elCross.value = rounded.toFixed(3);
   if (isLive) {
-    elDot.classList.add('online');
     try {
       localStorage.setItem(RATE_CACHE_KEY, JSON.stringify({ rate: rounded, ts: Date.now() }));
     } catch (e) {}
   }
-  elDot.title = `Курс: ${source}`;
-  const elStatus = document.getElementById('rateStatusText');
-  if (elStatus) elStatus.textContent = source;
+  if (elEurUsdPill) {
+    elEurUsdPill.title = `EUR/USD: ${rounded.toFixed(3)} (${source}) · натисніть для зміни`;
+  }
   recalc();
 }
 
@@ -3333,9 +3274,14 @@ function recalc() {
   const rawVal = readNonNeg(elVal, 0);
   const cur = elCur.value;
 
-  // Highlight CHF pill when CHF is selected in either currency selector
+  // Update header currency pills & highlight whichever currency is currently active
+  if (elEurUsdVal) elEurUsdVal.textContent = eurToUsd.toFixed(3);
+  if (elEurUsdPill) {
+    const usdUsed = cur === 'USD' || (useActual && curActualInput === 'USD');
+    elEurUsdPill.classList.toggle('active', usdUsed);
+  }
+  if (elChfVal) elChfVal.textContent = chfToEur.toFixed(3);
   if (elChfPill) {
-    elChfPill.textContent = `CHF/€ ${chfToEur.toFixed(3)}`;
     const chfUsed = cur === 'CHF' || (useActual && curActualInput === 'CHF');
     elChfPill.classList.toggle('active', chfUsed);
   }
@@ -3659,7 +3605,9 @@ function updateFloatBarVisibility() {
   if (!elFloatBar) return;
   const anyModal = document.querySelectorAll('.modal-backdrop.open').length > 0;
   const isMobile = window.innerWidth < 768;
-  elFloatBar.classList.toggle('visible', isMobile && !heroIsVisible && !anyModal);
+  const showFloat = isMobile && !heroIsVisible && !anyModal;
+  elFloatBar.classList.toggle('visible', showFloat);
+  document.body.classList.toggle('float-bar-up', showFloat);
 }
 
 if (elHeroCard && 'IntersectionObserver' in window) {
