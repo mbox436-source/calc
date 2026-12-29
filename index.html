@@ -1840,7 +1840,6 @@ function recalc() {
     totalFinalUsd = actualCostUsd + transferFeeUsd + auto1TotalUsd + copartTotalUsd + customsTaxUsd + brokerUsd + roadUsd;
   }
 
-  document.getElementById('totalUsdVal').textContent = Math.round(totalFinalUsd).toLocaleString('uk-UA') + ' $';
   const elHeroSub = document.getElementById('heroSub');
   if (elHeroSub) {
     elHeroSub.textContent = useActual ? 'Разом під ключ (у Доларах США)' : 'Розмитнення + витрати (у Доларах США)';
@@ -1869,6 +1868,9 @@ function recalc() {
     totalUsd: Math.round(totalFinalUsd),
     rate: eurToUsd
   };
+  if (typeof updateBreakdownAndTotal === 'function') {
+    updateBreakdownAndTotal();
+  }
 }
 
 // Events
@@ -2153,9 +2155,7 @@ if (elBtnTaxNet) elBtnTaxNet.addEventListener('click', () => setTaxMode('net'));
 if (elBtnTaxGross) elBtnTaxGross.addEventListener('click', () => setTaxMode('gross'));
 if (elCfgVatRate) elCfgVatRate.addEventListener('change', () => recalc());
 
-const _origRecalc = recalc;
-recalc = function() {
-  _origRecalc();
+function updateBreakdownAndTotal() {
   const d = window.currentCalcData;
   if (!d) return;
   const eurToUsd = d.rate || 1.08;
@@ -2163,8 +2163,11 @@ recalc = function() {
   const useActual = !!d.hasActual;
   const useAuto1 = !!d.hasAuto1;
 
+  // Єдине джерело правди для режиму Нетто/Брутто
+  const currentTaxMode = (elBtnTaxGross && elBtnTaxGross.classList.contains('active')) ? 'gross' : taxMode;
+
   let vatRefundEur = 0;
-  if (useActual && taxMode === 'gross') {
+  if (useActual && currentTaxMode === 'gross') {
     const rawActual = Math.max(0, parseFloat(document.getElementById('carActualVal')?.value) || 0);
     const curActual = document.getElementById('carActualCur')?.value || 'EUR';
     const actualEur = curActual === 'EUR' ? rawActual : rawActual / eurToUsd;
@@ -2177,11 +2180,11 @@ recalc = function() {
     }
   }
   const vatRefundUsd = vatRefundEur * eurToUsd;
-
   const vatRefundUsdRounded = Math.round(vatRefundUsd);
+
   const rows = [];
   if (useActual && d.actualCostUsd > 0) {
-    rows.push({ label: `Авто (${taxMode === 'gross' ? 'брутто' : 'нетто'})`, val: d.actualCostUsd });
+    rows.push({ label: `Авто (${currentTaxMode === 'gross' ? 'брутто' : 'нетто'})`, val: d.actualCostUsd });
     if (d.transferFeeUsd > 0) rows.push({ label: 'Переказ коштів (2%)', val: d.transferFeeUsd });
     if (d.hasAuto1 && d.auto1TotalUsd > 0) rows.push({ label: 'Комісія AUTO1', val: d.auto1TotalUsd });
     if (d.hasCopart && d.copartTotalUsd > 0) rows.push({ label: 'Комісія Copart.de', val: d.copartTotalUsd });
@@ -2204,7 +2207,7 @@ recalc = function() {
       return `<div class="${cls}"><span>${r.label}</span><strong>${sign}${Math.abs(r.val).toLocaleString('uk-UA')} $</strong></div>`;
     }).join('');
   }
-};
+}
 recalc();
 
 </script>
