@@ -3,26 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f8fafc">
+  <meta name="theme-color" content="#f1f5f9" id="metaThemeColor">
+  <meta name="color-scheme" content="light dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaAppleBar">
   <meta name="apple-mobile-web-app-title" content="Розмитнення">
   <title>Калькулятор розмитнення · 2027</title>
-<style>
-
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ua_customs_theme') || 'auto';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = saved === 'auto' ? (prefersDark ? 'dark' : 'light') : saved;
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-pref', saved);
+        var mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', resolved === 'dark' ? '#080d18' : '#f1f5f9');
+        var ma = document.getElementById('metaAppleBar');
+        if (ma) ma.setAttribute('content', resolved === 'dark' ? 'black-translucent' : 'default');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
     :root {
-      --primary: #0f172a;
-      --accent: #2563eb;
-      --bg: #f8fafc;
+      color-scheme: light;
+      --bg: #f1f5f9;
+      --bg-glow: radial-gradient(ellipse 85% 42% at 50% -8%, rgba(56, 189, 248, 0.16), transparent 72%);
       --card: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #e8eef5;
+      --input-bg: #ffffff;
+      --input-disabled: #eef2f7;
+      --primary: #0f172a;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-teal: #0d9488;
+      --accent-soft: #e0f2fe;
+      --accent-soft-border: #bae6fd;
+      --accent-text: #0369a1;
+      --accent-ring: rgba(14, 165, 233, 0.26);
+      --on-accent: #ffffff;
       --text: #0f172a;
+      --text-2: #334155;
       --muted: #64748b;
       --border: #e2e8f0;
-      --success: #16a34a;
+      --border-strong: #cbd5e1;
+      --switch-off: #cbd5e1;
+      --switch-knob: #ffffff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.08);
+      --hero-bg: linear-gradient(145deg, #0b1220 0%, #0f172a 46%, #0c3547 100%);
+      --hero-accent: #38bdf8;
+      --hero-border: rgba(56, 189, 248, 0.22);
+      --hero-muted: #94a3b8;
+      --hero-text: #e2e8f0;
+      --hero-divider: rgba(148, 163, 184, 0.18);
+      --hero-refund: #34d399;
+      --hero-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.42), 0 4px 12px -4px rgba(14, 165, 233, 0.18);
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -10px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --chevron-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      --toast-bg: #0f172a;
+      --toast-text: #f8fafc;
+      --backdrop: rgba(15, 23, 42, 0.48);
+      --radius-card: 14px;
+      --radius-input: 10px;
+      --radius-btn: 10px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #080d18;
+      --bg-glow: radial-gradient(ellipse 85% 42% at 50% -8%, rgba(56, 189, 248, 0.14), transparent 72%);
+      --card: #0f172a;
+      --surface-2: #141f33;
+      --surface-3: #1e293b;
+      --input-bg: #141f33;
+      --input-disabled: #0b1220;
+      --primary: #f8fafc;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-teal: #2dd4bf;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-soft-border: rgba(56, 189, 248, 0.30);
+      --accent-text: #7dd3fc;
+      --accent-ring: rgba(56, 189, 248, 0.32);
+      --on-accent: #082f49;
+      --text: #f1f5f9;
+      --text-2: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --switch-off: #334155;
+      --switch-knob: #ffffff;
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.12);
+      --success-border: rgba(52, 211, 153, 0.30);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --hero-bg: linear-gradient(145deg, #0d1b31 0%, #0b2539 50%, #0a3642 100%);
+      --hero-accent: #38bdf8;
+      --hero-border: rgba(56, 189, 248, 0.30);
+      --hero-muted: #94a3b8;
+      --hero-text: #e2e8f0;
+      --hero-divider: rgba(148, 163, 184, 0.16);
+      --hero-refund: #34d399;
+      --hero-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(56, 189, 248, 0.08);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+      --chevron-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      --toast-bg: #1e293b;
+      --toast-text: #f8fafc;
+      --backdrop: rgba(2, 6, 23, 0.70);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
       min-height: 100vh;
       min-height: 100dvh;
@@ -30,371 +136,1378 @@
       overflow-y: auto;
       background-color: var(--bg);
       color: var(--text);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     body {
-      padding-top: max(28px, env(safe-area-inset-top, 28px));
-      padding-bottom: max(20px, env(safe-area-inset-bottom, 20px));
+      background-image: var(--bg-glow);
+      background-repeat: no-repeat;
+      background-size: 100% 340px;
+      padding-top: max(14px, env(safe-area-inset-top, 14px));
+      padding-bottom: max(28px, calc(env(safe-area-inset-bottom, 16px) + 18px));
       padding-left: max(12px, env(safe-area-inset-left, 12px));
       padding-right: max(12px, env(safe-area-inset-right, 12px));
       margin: 0 auto;
-      max-width: 960px;
-      font-size: 0.84rem;
+      max-width: 1060px;
+      font-size: 0.875rem;
+      line-height: 1.4;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
     }
-    
-    .app-layout {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-      min-height: 0;
+
+    body.modal-open {
+      overflow: hidden;
     }
-    
-    @media (min-width: 768px) {
-      .app-layout {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        align-items: start;
-      }
-      .col-sticky {
-        position: sticky;
-        top: 10px;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
+
+    .num {
+      font-variant-numeric: tabular-nums;
     }
-    
+
+    /* Header */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 2px 0 4px 0;
+      gap: 10px;
+      padding: 2px 0 10px 0;
     }
-    header h1 { font-size: 1.05rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
-    
-    .btn-settings {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      color: var(--text);
-    }
-    
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px !important;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-      margin-bottom: 6px !important;
-    }
-    
-    .form-group {
-      margin-bottom: 6px !important;
-    }
-    .form-group label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-    
-    select, input {
-      width: 100%;
-      height: 32px !important;
-      padding: 0 8px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.85rem !important;
-      background: #fff;
-      color: var(--text);
-      outline: none;
-    }
-    
-    .price-input-row {
-      display: grid;
-      grid-template-columns: 1fr 90px;
-      gap: 6px;
-    }
-    
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-    
-    .option-row {
+
+    .brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 2px 0;
-      font-size: 0.8rem;
+      gap: 10px;
+      min-width: 0;
     }
-    
-    .badge-fixed {
-      background: #eff6ff;
-      color: var(--accent);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
-    
-    /* Switch */
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 36px;
-      height: 20px;
-    }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
-      background-color: #cbd5e1; transition: .2s; border-radius: 20px;
-    }
-    .slider:before {
-      position: absolute; content: ""; height: 16px; width: 16px; left: 2px; bottom: 2px;
-      background-color: white; transition: .2s; border-radius: 50%;
-    }
-    input:checked + .slider { background-color: var(--accent); }
-    input:checked + .slider:before { transform: translateX(16px); }
 
-    .hero-total {
-      background: linear-gradient(135deg, var(--primary), #1e293b);
-      color: #fff;
-      border-radius: 10px;
-      padding: 10px 12px;
-      text-align: center;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.15);
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25), 0 0 0 1px var(--hero-border);
+      display: block;
     }
-    .hero-title {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #94a3b8;
-      margin-bottom: 2px;
-    }
-    .price-box-single .amount {
-      font-size: 2.3rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      color: #38bdf8;
-    }
-    .price-box-single .cur-name {
-      font-size: 0.75rem;
-      color: #94a3b8;
-      margin-top: 2px;
-    }
-    
-    .action-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: 4px;
-    }
-    .btn-action {
+
+    .brand-title-wrap {
       display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex-wrap: nowrap;
+    }
+
+    header h1 {
+      font-size: 1.08rem;
+      font-weight: 750;
+      color: var(--text);
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .year-pill {
+      font-size: 0.68rem;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-soft-border);
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      height: 32px !important;
-      border-radius: 7px !important;
-      font-size: 0.78rem !important;
-      font-weight: 600;
-      cursor: pointer;
+      gap: 6px;
+      height: 36px;
+      padding: 0 10px;
+      min-width: 36px;
+      background: var(--card);
       border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-    }
-    .btn-share {
-      border-color: #93c5fd;
-      background: #eff6ff;
-      color: #1d4ed8;
-    }
-    .btn-garage {
-      border-color: #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-    }
-
-    /* Garage List */
-    .garage-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-    .garage-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 0.78rem;
-    }
-    .garage-item-info strong {
-      display: block;
-      color: var(--text);
+      border-radius: var(--radius-btn);
       font-size: 0.8rem;
-    }
-    .garage-item-info span {
-      color: var(--muted);
-      font-size: 0.7rem;
-    }
-    .garage-item-price strong {
-      color: var(--accent);
-      font-size: 0.88rem;
-    }
-    .btn-del-item {
-      background: none;
-      border: none;
-      color: #94a3b8;
+      font-weight: 600;
+      color: var(--text-2);
       cursor: pointer;
-      margin-left: 6px;
-      font-size: 0.85rem;
-      padding: 2px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
-    /* Modal sheet */
-    .modal-backdrop {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(15, 23, 42, 0.5); display: flex; align-items: flex-end;
-      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 1000;
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-2);
     }
-    .modal-backdrop.show, .modal-backdrop.open { opacity: 1; pointer-events: auto; }
-    .modal-sheet {
-      background: #fff; width: 100%; max-width: 520px; margin: 0 auto;
-      border-radius: 14px 14px 0 0; padding: 14px 16px; max-height: 90dvh; overflow-y: auto;
-      transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+    .icon-btn:active {
+      transform: scale(0.97);
     }
-    .modal-backdrop.show .modal-sheet, .modal-backdrop.open .modal-sheet { transform: translateY(0); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .modal-header h3 { font-size: 0.98rem; font-weight: 700; }
-    .btn-close { background: none; border: none; font-size: 1rem; cursor: pointer; color: var(--muted); padding: 4px; }
-    select:disabled, input[readonly] { background: #f1f5f9 !important; color: var(--muted); cursor: not-allowed; }
 
-    /* Toast notification */
-    .toast {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(40px);
-      background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 18px;
-      font-size: 0.78rem; font-weight: 500; z-index: 9999; opacity: 0; transition: all 0.2s; pointer-events: none;
+    .icon-btn:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--accent-ring);
+      border-color: var(--accent);
     }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
+    .icon-btn.square {
+      width: 36px;
+      padding: 0;
+    }
 
-    /* Cross-rate bar & status */
+    .btn-label-desktop {
+      display: inline;
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 0.98rem; }
+      .btn-label-desktop { display: none; }
+      .btn-settings { width: 36px; padding: 0; }
+    }
+
+    /* Cross-rate bar */
     .cross-rate-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 10px;
-      margin-bottom: 6px;
-      font-size: 0.78rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      border-radius: var(--radius-card);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      box-shadow: var(--shadow-card);
     }
-    .cross-rate-bar input {
-      width: 72px !important;
-      height: 26px !important;
-      text-align: center;
-      font-weight: 700;
-      padding: 0 4px;
+
+    .rate-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
     }
+
+    .rate-label-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 650;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
     .status-dot {
       display: inline-block;
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: #94a3b8;
-      margin-left: 4px;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .status-dot.online { background: var(--success); }
-    .rate-status-text {
-      font-size: 0.7rem;
-      color: var(--muted);
+
+    .status-dot.online {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.20);
+    }
+
+    .rate-meta-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
       margin-left: auto;
     }
 
-    /* Actual cost sub-details */
-    .actual-sub-card {
-      background: #f8fafc;
+    .chf-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 650;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.15s ease;
+    }
+
+    .chf-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft-border);
+      color: var(--accent-text);
+    }
+
+    .rate-status-text {
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cross-rate-bar select {
+      width: auto;
+      height: 30px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0 26px 0 8px;
+      border-radius: 8px;
+      background-color: var(--surface-2);
+      max-width: 240px;
+    }
+
+    .cross-rate-bar input {
+      width: 74px;
+      height: 30px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0 6px;
+      border-radius: 8px;
+      background-color: var(--surface-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
-      margin-top: 8px;
-    }
-    .actual-sub-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 0;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .actual-sub-row + .actual-sub-row {
-      border-top: 1px solid var(--border);
-      margin-top: 4px;
-      padding-top: 6px;
-    }
-    .auto1-details {
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-top: 2px;
-      line-height: 1.25;
+      background: var(--surface-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    /* Customs only summary box */
-    .customs-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 12px;
+    .btn-refresh:hover {
+      color: var(--accent);
+      border-color: var(--accent-soft-border);
+      background: var(--accent-soft);
+    }
+
+    .btn-refresh.spinning svg {
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Layout Grid */
+    .app-layout {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-      margin-bottom: 6px;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
     }
-    .customs-box-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
+
+    .col-main,
+    .col-sticky {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
     }
-    .customs-box-val {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-    @media (max-width: 767px) {
+
+    @media (min-width: 768px) {
+      body {
+        padding-top: 20px;
+        padding-bottom: 36px;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
       .app-layout {
-        overflow: visible;
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .col-sticky {
+        position: sticky;
+        top: 16px;
       }
     }
-  
-    .seg-group { display: inline-flex; background: #f1f5f9; border: 1px solid var(--border); border-radius: 7px; padding: 2px; gap: 2px; }
-    .seg-btn { border: none; background: transparent; padding: 3px 10px; border-radius: 5px; font-size: 0.74rem; font-weight: 700; color: var(--muted); cursor: pointer; }
-    .seg-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
-    .breakdown-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.78rem; text-align: left; }
-    .breakdown-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #e2e8f0; }
-    .breakdown-row.refund { color: #4ade80; font-weight: 700; }
-    .breakdown-row strong { font-weight: 700; }
 
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .spec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-soft-border);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .spec-badge.ev {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    select, input[type="number"], input[type="text"] {
+      width: 100%;
+      height: 38px;
+      padding: 0 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-input);
+      font-size: 0.9rem;
+      font-weight: 500;
+      background-color: var(--input-bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: var(--chevron-svg);
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      background-size: 15px 15px;
+      padding-right: 30px;
+      cursor: pointer;
+    }
+
+    select:disabled,
+    input[readonly],
+    input:disabled {
+      background-color: var(--input-disabled);
+      color: var(--muted);
+      border-color: var(--border);
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    /* Prevent iOS Safari zoom on input focus */
+    @media (max-width: 767px) {
+      select, input[type="number"], input[type="text"] {
+        font-size: 16px;
+        height: 42px;
+      }
+      .cross-rate-bar select,
+      .cross-rate-bar input {
+        font-size: 14px;
+        height: 34px;
+      }
+      .btn-refresh {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    .price-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 106px;
+      gap: 8px;
+    }
+
+    .price-input-row input {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    /* Option Rows */
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 0.85rem;
+    }
+
+    .option-row + .option-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .option-row:first-child { padding-top: 2px; }
+    .option-row:last-child { padding-bottom: 2px; }
+
+    .option-label-wrap {
+      min-width: 0;
+    }
+
+    .option-label {
+      display: block;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .option-hint {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .badge-fixed {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-soft-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--switch-off);
+      transition: background-color 0.2s ease;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--switch-knob);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      border-radius: 50%;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--accent);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+
+    .switch input:focus-visible + .slider {
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    /* Actual Cost Nested Panel */
+    .actual-sub-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .actual-mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .actual-mode-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--accent-text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .actual-sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .actual-sub-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .actual-sub-item.is-active {
+      border-color: var(--accent-soft-border);
+      background: var(--accent-soft);
+    }
+
+    .actual-sub-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
+
+    .auto1-details {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 1px;
+      line-height: 1.3;
+      display: block;
+    }
+
+    .actual-sub-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .fee-chip {
+      font-size: 0.76rem;
+      font-weight: 750;
+      color: var(--accent-text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .fee-chip.neutral {
+      color: var(--text);
+    }
+
+    /* Hero Total Card */
+    .hero-total {
+      position: relative;
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 1px solid var(--hero-border);
+      box-shadow: var(--hero-shadow);
+      overflow: hidden;
+    }
+
+    .hero-total::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.20), transparent 48%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--hero-muted);
+    }
+
+    .hero-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hero-chip {
+      font-size: 0.65rem;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.30);
+    }
+
+    .hero-chip.vat {
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.30);
+    }
+
+    .price-box-single {
+      position: relative;
+      text-align: left;
+      margin-top: 2px;
+    }
+
+    .price-box-single .amount {
+      font-size: clamp(2.05rem, 6vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--hero-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .price-box-single .cur-name {
+      font-size: 0.76rem;
+      color: var(--hero-muted);
+    }
+
+    .hero-eur-equiv {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .breakdown-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--hero-divider);
+      font-size: 0.8rem;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--hero-text);
+    }
+
+    .breakdown-row strong {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .breakdown-row.refund {
+      color: var(--hero-refund);
+      font-weight: 700;
+    }
+
+    /* Customs Summary Collapsible Box */
+    .customs-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .customs-details summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .customs-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .customs-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 650;
+      color: var(--text-2);
+    }
+
+    .customs-summary-left svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .customs-summary-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .customs-box-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .customs-chevron {
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .customs-details[open] .customs-chevron {
+      transform: rotate(180deg);
+    }
+
+    .customs-tax-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 0 12px 12px 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .tax-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 8px;
+      text-align: center;
+    }
+
+    .tax-tile-lbl {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 650;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .tax-tile-val {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 750;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* Action Buttons */
+    .action-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 42px;
+      border-radius: var(--radius-btn);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .btn-share {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .btn-share:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-garage {
+      border-color: var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .btn-garage:hover {
+      background: var(--surface-2);
+      border-color: var(--accent-soft-border);
+      color: var(--accent-text);
+    }
+
+    /* Garage */
+    .garage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .garage-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 750;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .garage-title svg {
+      color: var(--accent-teal);
+    }
+
+    .garage-count-pill {
+      font-size: 0.7rem;
+      font-weight: 750;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-clear-garage {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 0.75rem;
+      font-weight: 650;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .btn-clear-garage:hover {
+      background: var(--danger-soft);
+    }
+
+    .garage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .garage-empty {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 14px 8px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+    }
+
+    .garage-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+
+    .garage-item.best {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+
+    .garage-item-info {
+      min-width: 0;
+    }
+
+    .garage-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .garage-item-info strong {
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .best-tag {
+      font-size: 0.62rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .best-tag {
+      color: #052e16;
+    }
+
+    .garage-item-info span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.71rem;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .garage-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .garage-item-price strong {
+      color: var(--accent-text);
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .btn-del-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: none;
+      border: none;
+      border-radius: 7px;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-del-item:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Mobile Floating Total Pill */
+    .mobile-float-bar {
+      position: fixed;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom, 12px));
+      transform: translateX(-50%) translateY(90px);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      border: 1px solid var(--hero-border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+      max-width: calc(100vw - 24px);
+    }
+
+    .mobile-float-bar.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .float-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--hero-accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .float-hint {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-float-bar {
+        display: none !important;
+      }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      background: var(--card);
+      color: var(--text);
+      width: 100%;
+      max-width: 500px;
+      border-radius: 18px 18px 0 0;
+      padding: 10px 18px max(18px, env(safe-area-inset-bottom, 18px)) 18px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.28);
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .modal-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 12px auto;
+    }
+
+    @media (min-width: 768px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+      .modal-sheet {
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        padding: 18px 20px;
+        transform: translateY(14px) scale(0.98);
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      }
+      .modal-backdrop.open .modal-sheet {
+        transform: translateY(0) scale(1);
+      }
+      .modal-handle {
+        display: none;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+      font-weight: 750;
+      color: var(--text);
+    }
+
+    .btn-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .btn-close:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .theme-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+    }
+
+    .theme-seg .seg-btn {
+      text-align: center;
+      padding: 7px 6px;
+    }
+
+    .inline-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-mini {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-input);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 0.78rem;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-mini:hover {
+      color: var(--accent-text);
+      border-color: var(--accent-soft-border);
+      background: var(--accent-soft);
+    }
+
+    @media (max-width: 767px) {
+      .btn-mini { height: 42px; }
+    }
+
+    .field-hint {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    .settings-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.71rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Share Preview & Buttons */
+    .share-preview {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      font-family: inherit;
+      color: var(--text);
+      margin-bottom: 12px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .share-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      border: none;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .share-link-btn:hover { filter: brightness(1.06); }
+    .share-link-btn:active { transform: scale(0.98); }
+
+    .share-tg { background: #0088cc; }
+    .share-vb { background: #7360f2; }
+    .share-wa { background: #16a34a; }
+    .share-copy { background: var(--accent); color: var(--on-accent); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: max(18px, calc(env(safe-area-inset-bottom, 12px) + 8px));
+      left: 50%;
+      transform: translateX(-50%) translateY(40px);
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      border: 1px solid var(--hero-border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 9999;
+      opacity: 0;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+      pointer-events: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .hidden-el { display: none !important; }
   </style>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -403,244 +1516,361 @@
 <body>
 
   <header>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
         <rect width="64" height="64" rx="14" fill="#0f172a"/>
         <path d="M14 40l4-12h28l4 12v8h-6v-4H20v4h-6v-8z" fill="#38bdf8"/>
         <circle cx="22" cy="40" r="3" fill="#0f172a"/>
         <circle cx="42" cy="40" r="3" fill="#0f172a"/>
       </svg>
-      <h1>Калькулятор розмитнення · 2027</h1>
+      <div class="brand-title-wrap">
+        <h1>Калькулятор розмитнення</h1>
+        <span class="year-pill">2027</span>
+      </div>
     </div>
-    <button class="btn-settings" id="btnOpenSettings">⚙️ Налаштування</button>
+    <div class="header-actions">
+      <button type="button" class="icon-btn square" id="btnThemeToggle" aria-label="Змінити тему" title="Тема: Авто">
+        <span id="themeToggleIcon" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="icon-btn btn-settings" id="btnOpenSettings" aria-label="Налаштування">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span class="btn-label-desktop">Налаштування</span>
+      </button>
+    </div>
   </header>
 
-  <!-- Cross-rate bar with selectable source + fallbacks + manual input -->
+  <!-- Cross-rate bar -->
   <div class="cross-rate-bar">
-    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-      <span class="status-dot" id="liveDot" title="Перевірка курсу онлайн..."></span>
-      <label for="rateSource" style="font-weight:600; color:var(--text); margin:0;">Курс €/$:</label>
-      <select id="rateSource" style="width:auto; height:26px !important; font-size:0.76rem !important; font-weight:600; padding:0 6px;">
-        <option value="auto" selected>Авто (Мінфін Львів → НБУ → ЄЦБ)</option>
+    <div class="rate-controls">
+      <span class="rate-label-group">
+        <span class="status-dot" id="liveDot" title="Перевірка курсу онлайн..."></span>
+        <label for="rateSource" style="margin:0; cursor:pointer;">€/$:</label>
+      </span>
+      <select id="rateSource">
+        <option value="auto" selected>Авто (Львів → НБУ → ЄЦБ)</option>
         <option value="minfin_lviv">Мінфін · Львів (аукціон)</option>
         <option value="nbu">НБУ (офіційний)</option>
-        <option value="ecb">Ринковий EUR/USD (ER-API / Frankfurter)</option>
+        <option value="ecb">Ринковий EUR/USD</option>
       </select>
-      <input type="number" id="crossRate" value="1.08" min="0.1" step="0.001" inputmode="decimal">
-      <span>$</span>
-      <button type="button" id="btnRefreshRate" title="Оновити курс" style="height:26px; padding:0 7px; border:1px solid var(--border); border-radius:6px; background:#fff; color:var(--text); font-size:0.75rem; font-weight:600; cursor:pointer;">↻</button>
+      <input type="number" id="crossRate" value="1.08" min="0.1" step="any" inputmode="decimal" aria-label="Курс EUR до USD">
+      <span style="color:var(--muted); font-weight:600;">$</span>
+      <button type="button" class="btn-refresh" id="btnRefreshRate" aria-label="Оновити курс" title="Оновити курс">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+          <polyline points="21 3 21 9 15 9"></polyline>
+        </svg>
+      </button>
     </div>
-    <span class="rate-status-text" id="rateStatusText">завантаження курсу...</span>
+    <div class="rate-meta-group">
+      <button type="button" class="chf-pill" id="chfRatePill" title="Змінити курс CHF → EUR">CHF/€ 1.060</button>
+      <span class="rate-status-text" id="rateStatusText">завантаження курсу...</span>
+    </div>
   </div>
 
   <div class="app-layout">
     <div class="col-main">
-      <!-- Form inputs -->
+      <!-- Car Form -->
       <div class="card">
-    <div class="form-group">
-      <label for="carMake">Марка</label>
-      <select id="carMake"></select>
-    </div>
+        <div class="card-head">
+          <span class="section-eyebrow">Автомобіль</span>
+          <span class="spec-badge" id="ageBadge">k = 1</span>
+        </div>
 
-    <div class="form-group">
-      <label for="carModel">Модель</label>
-      <select id="carModel"></select>
-    </div>
+        <div class="form-group">
+          <label for="carMake">Марка</label>
+          <select id="carMake"></select>
+        </div>
 
-    <div class="grid-2">
-      <div class="form-group">
-        <label for="carFuel">Пальне</label>
-        <select id="carFuel">
-          <option value="бензин">Бензин</option>
-          <option value="дизель">Дизель</option>
-          <option value="електро">Електро</option>
-          <option value="гібрид">Гібрид</option>
-          <option value="дизель/електро">Дизель-гібрид</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="carYear">Рік</label>
-        <select id="carYear"></select>
-      </div>
-    </div>
+        <div class="form-group">
+          <label for="carModel">Модель</label>
+          <select id="carModel"></select>
+        </div>
 
-    <!-- POPUP SELECT FOR ENGINE OR BATTERY CAPACITY -->
-    <div class="form-group">
-      <label id="lblCap" for="engineCapSelect">Об'єм двигуна</label>
-      <select id="engineCapSelect"></select>
-      <div id="customCapWrapper" style="display: none; margin-top: 6px;">
-        <input type="number" id="engineCapCustom" min="0" step="1" inputmode="decimal" placeholder="Введіть число..." style="height: 40px; font-size: 0.9rem;">
-      </div>
-    </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="carFuel">Пальне</label>
+            <select id="carFuel">
+              <option value="бензин">Бензин</option>
+              <option value="дизель">Дизель</option>
+              <option value="електро">Електро</option>
+              <option value="гібрид">Гібрид</option>
+              <option value="дизель/електро">Дизель-гібрид</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="carYear">Рік випуску</label>
+            <select id="carYear"></select>
+          </div>
+        </div>
 
-    <div class="form-group" style="margin-bottom: 2px;">
-      <label for="carVal">Митна вартість</label>
-      <div class="price-input-row">
-        <input type="number" id="carVal" value="0" min="0" step="any" inputmode="decimal">
-        <select id="carCur">
-          <option value="EUR" selected>€ EUR</option>
-          <option value="USD">$ USD</option>
-          <option value="CHF">₣ CHF</option>
-        </select>
-      </div>
-    </div>
-    <!-- ACTUAL COST WRAPPER (Hidden by default, shown when actualToggle is checked) -->
-    <div id="actualCostWrapper" class="actual-sub-card" style="display: none;">
-      <div class="actual-sub-row" style="padding-top:0; border-top:none; margin-bottom:4px;">
-        <span style="font-weight:700; color:var(--text);">Режим ціни за кордоном</span>
-        <div class="seg-group" role="group" aria-label="Нетто або Брутто">
-          <button type="button" class="seg-btn active" id="btnTaxNet" data-mode="net">Нетто</button>
-          <button type="button" class="seg-btn" id="btnTaxGross" data-mode="gross">Брутто</button>
+        <div class="form-group">
+          <label id="lblCap" for="engineCapSelect">Об'єм двигуна</label>
+          <select id="engineCapSelect"></select>
+          <div id="customCapWrapper" style="display: none; margin-top: 8px;">
+            <input type="number" id="engineCapCustom" min="0" step="1" inputmode="decimal" placeholder="Введіть число...">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="carVal">Митна вартість</label>
+          <div class="price-input-row">
+            <input type="number" id="carVal" value="0" min="0" step="any" inputmode="decimal">
+            <select id="carCur" aria-label="Валюта митної вартості">
+              <option value="EUR" selected>€ EUR</option>
+              <option value="USD">$ USD</option>
+              <option value="CHF">₣ CHF</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Actual Cost Nested Panel -->
+        <div id="actualCostWrapper" class="actual-sub-card" style="display: none;">
+          <div class="actual-mode-row">
+            <span class="actual-mode-label">Режим ціни за кордоном</span>
+            <div class="seg-group" role="group" aria-label="Нетто або Брутто">
+              <button type="button" class="seg-btn active" id="btnTaxNet" data-mode="net" aria-pressed="true">Нетто</button>
+              <button type="button" class="seg-btn" id="btnTaxGross" data-mode="gross" aria-pressed="false">Брутто</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="carActualVal">Реальна ціна покупки (фактична)</label>
+            <div class="price-input-row">
+              <input type="number" id="carActualVal" value="0" min="0" step="any" inputmode="decimal" placeholder="Ціна інвойсу...">
+              <select id="carActualCur" aria-label="Валюта фактичної вартості">
+                <option value="EUR" selected>€ EUR</option>
+                <option value="USD">$ USD</option>
+                <option value="CHF">₣ CHF</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actual-sub-list">
+            <div class="actual-sub-item" id="rowTransfer">
+              <div style="min-width:0;">
+                <span class="actual-sub-title">Переказ коштів (2%)</span>
+                <span class="auto1-details">Від фактичної ціни покупки</span>
+              </div>
+              <div class="actual-sub-right">
+                <span id="transferFeeVal" class="fee-chip neutral" style="display: none;">0 €</span>
+                <label class="switch">
+                  <input type="checkbox" id="transferToggle">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="actual-sub-item" id="rowAuto1">
+              <div style="min-width:0;">
+                <span class="actual-sub-title">AUTO1</span>
+                <span id="auto1FormulaSub" class="auto1-details">Збори 458€ (159+299) + 1% + 100$ + 350$</span>
+              </div>
+              <div class="actual-sub-right">
+                <span id="auto1FeeVal" class="fee-chip" style="display: none;">0 $</span>
+                <label class="switch">
+                  <input type="checkbox" id="auto1Toggle">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="actual-sub-item" id="rowCopart">
+              <div style="min-width:0;">
+                <span class="actual-sub-title">Copart.de</span>
+                <span id="copartFormulaSub" class="auto1-details">Комісія покупця + 45€ + 25€ + онлайн + 1% + 100$ + 350$</span>
+              </div>
+              <div class="actual-sub-right">
+                <span id="copartFeeVal" class="fee-chip" style="display: none;">0 $</span>
+                <label class="switch">
+                  <input type="checkbox" id="copartToggle">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="form-group" style="margin-bottom: 4px !important;">
-        <label for="carActualVal">Реальна ціна покупки (фактична)</label>
-        <div class="price-input-row">
-          <input type="number" id="carActualVal" value="0" min="0" step="any" inputmode="decimal" placeholder="Ціна інвойсу...">
-          <select id="carActualCur">
-            <option value="EUR" selected>€ EUR</option>
-            <option value="USD">$ USD</option>
-            <option value="CHF">₣ CHF</option>
-          </select>
+      <!-- Options Card -->
+      <div class="card">
+        <div class="option-row">
+          <div class="option-label-wrap">
+            <span class="option-label">Брокер</span>
+            <span class="option-hint">Змінюється в налаштуваннях</span>
+          </div>
+          <button type="button" class="badge-fixed" id="badgeBroker" title="Змінити в налаштуваннях">+350 $</button>
         </div>
-      </div>
-
-
-
-<div class="actual-sub-row">
-        <span>Переказ коштів (2% від фактичної)</span>
-        <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
-          <span id="transferFeeVal" style="font-weight: 700; color: var(--text); display: none;">0 €</span>
+        <div class="option-row">
+          <div class="option-label-wrap">
+            <span class="option-label" id="lblRoad">Дорога (+850 €)</span>
+            <span class="option-hint">Доставка авто в Україну</span>
+          </div>
           <label class="switch">
-            <input type="checkbox" id="transferToggle">
+            <input type="checkbox" id="roadToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="option-row">
+          <div class="option-label-wrap">
+            <span class="option-label">Фактична вартість (ціна за кордоном)</span>
+            <span class="option-hint">Нетто/Брутто, повернення ПДВ, AUTO1 / Copart.de</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="actualToggle">
             <span class="slider"></span>
           </label>
         </div>
       </div>
+    </div>
 
-      <div class="actual-sub-row">
-        <div style="padding-right: 8px;">
-          <span style="font-weight: 700; color: var(--text); display: block;">Auto1</span>
-          <span id="auto1FormulaSub" class="auto1-details">Комісія аукціону + 1% + 100$ + 350$</span>
-        </div>
-        <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
-          <span id="auto1FeeVal" style="font-weight: 700; color: var(--accent); display: none;">0 $</span>
-          <label class="switch">
-            <input type="checkbox" id="auto1Toggle">
-            <span class="slider"></span>
-          </label>
-        </div>
-      </div>
-
-      <div class="actual-sub-row">
-        <div style="padding-right: 8px;">
-          <span style="font-weight: 700; color: var(--text); display: block;">Copart.de</span>
-          <span id="copartFormulaSub" class="auto1-details">Комісія покупця + 45€ видача + 25€ док. + онлайн-ставка + 1% + 100$ + 350$</span>
-        </div>
-        <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
-          <span id="copartFeeVal" style="font-weight: 700; color: var(--accent); display: none;">0 $</span>
-          <label class="switch">
-            <input type="checkbox" id="copartToggle">
-            <span class="slider"></span>
-          </label>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Additional options on main screen -->
-  <div class="card" style="padding: 10px 16px;">
-    <div class="option-row">
-      <span class="option-label">Брокер</span>
-      <span class="badge-fixed" id="badgeBroker">+350 $</span>
-    </div>
-    <div class="option-row">
-      <span class="option-label" id="lblRoad">Дорога (+850 €)</span>
-      <label class="switch">
-        <input type="checkbox" id="roadToggle">
-        <span class="slider"></span>
-      </label>
-    </div>
-    <div class="option-row">
-      <span class="option-label">Фактична вартість (ціна за кордоном)</span>
-      <label class="switch">
-        <input type="checkbox" id="actualToggle">
-        <span class="slider"></span>
-      </label>
-    </div>
-  </div>
-
-    </div>
     <div class="col-sticky">
-      <!-- Customs Only Summary Box -->
-      <div class="customs-box">
-        <span class="customs-box-title">🏛 Сума розмитнення</span>
-        <span class="customs-box-val" id="customsOnlyVal">0 $</span>
-      </div>
-
-      <!-- Final Total Result ($ only) with enlarged prominent fonts -->
-      <div class="hero-total">
-        <div class="hero-title" id="heroTitle">Фінальна вартість</div>
+      <!-- Hero Total Card -->
+      <div class="hero-total" id="heroTotalCard">
+        <div class="hero-top">
+          <span class="hero-title" id="heroTitle">Фінальна вартість</span>
+          <div class="hero-pills" id="heroPills"></div>
+        </div>
         <div class="price-box-single">
           <div class="amount" id="totalUsdVal">0 $</div>
-          <div class="cur-name" id="heroSub">Розмитнення + витрати (у Доларах США)</div>
+          <div class="hero-sub-row">
+            <div class="cur-name" id="heroSub">Розмитнення + витрати (USD)</div>
+            <div class="hero-eur-equiv" id="totalEurEquiv">≈ 0 €</div>
+          </div>
         </div>
         <div class="breakdown-list" id="breakdownList"></div>
       </div>
+
+      <!-- Customs Breakdown Card (Collapsible) -->
+      <div class="customs-card">
+        <details class="customs-details" id="customsDetails">
+          <summary>
+            <span class="customs-summary-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="22" x2="21" y2="22"></line>
+                <line x1="6" y1="18" x2="6" y2="11"></line>
+                <line x1="10" y1="18" x2="10" y2="11"></line>
+                <line x1="14" y1="18" x2="14" y2="11"></line>
+                <line x1="18" y1="18" x2="18" y2="11"></line>
+                <polygon points="12 2 20 7 4 7"></polygon>
+              </svg>
+              Сума розмитнення
+            </span>
+            <span class="customs-summary-right">
+              <span class="customs-box-val" id="customsOnlyVal">0 $</span>
+              <svg class="customs-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </summary>
+          <div class="customs-tax-grid">
+            <div class="tax-tile">
+              <span class="tax-tile-lbl" id="lblDutyTile">Мито</span>
+              <span class="tax-tile-val" id="valDutyEur">0 €</span>
+            </div>
+            <div class="tax-tile">
+              <span class="tax-tile-lbl" id="lblExciseTile">Акциз</span>
+              <span class="tax-tile-val" id="valExciseEur">0 €</span>
+            </div>
+            <div class="tax-tile">
+              <span class="tax-tile-lbl">ПДВ 20%</span>
+              <span class="tax-tile-val" id="valVatEur">0 €</span>
+            </div>
+          </div>
+        </details>
+      </div>
+
       <!-- Action Buttons -->
       <div class="action-btn-row">
         <button type="button" class="btn-action btn-share" id="btnShare">
-          <span>📤</span> Поділитися
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+          Поділитися
         </button>
         <button type="button" class="btn-action btn-garage" id="btnSaveGarage">
-          <span>💾</span> В Гараж
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          В Гараж
         </button>
       </div>
 
-      <!-- Garage / Saved cars -->
-      <div class="card" id="garageCard" style="padding: 14px 16px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <div style="font-weight: 700; font-size: 0.95rem; color: var(--text);">🚗 Гараж порівнянь (<span id="garageCount">0</span>)</div>
-          <button type="button" id="btnClearGarage" style="background:none; border:none; color:#ef4444; font-size:0.75rem; cursor:pointer;">Очистити</button>
+      <!-- Garage Card -->
+      <div class="card" id="garageCard">
+        <div class="garage-header">
+          <div class="garage-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path>
+              <circle cx="6.5" cy="16.5" r="2.5"></circle>
+              <circle cx="16.5" cy="16.5" r="2.5"></circle>
+            </svg>
+            Гараж порівнянь
+            <span class="garage-count-pill" id="garageCount">0</span>
+          </div>
+          <button type="button" class="btn-clear-garage" id="btnClearGarage">Очистити</button>
         </div>
-        <div id="garageList" class="garage-list">
-          <div id="garageEmptyMsg" style="color:var(--muted); font-size:0.85rem; text-align:center; padding:10px 0;">Немає збережених розрахунків</div>
-        </div>
+        <div id="garageList" class="garage-list"></div>
       </div>
-
     </div>
   </div>
 
-  <!-- Hidden Bottom Sheet Modal for Expenses & Taxes Settings -->
+  <!-- Mobile floating mini-total pill (shown only when hero card scrolled out of view) -->
+  <button type="button" class="mobile-float-bar" id="mobileFloatBar" aria-label="Перейти до підсумку">
+    <span class="float-val" id="floatTotalVal">0 $</span>
+    <span class="float-hint">Підсумок ↓</span>
+  </button>
+
+  <!-- Settings Modal -->
   <div class="modal-backdrop" id="modalSettings" role="dialog" aria-modal="true" aria-label="Додаткові налаштування">
     <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
       <div class="modal-header">
-        <h3>Додаткові налаштування</h3>
-        <button class="btn-close" id="btnCloseSettings">✕</button>
+        <h3>Налаштування</h3>
+        <button type="button" class="btn-close" id="btnCloseSettings" aria-label="Закрити">✕</button>
       </div>
 
-      <div class="grid-2" style="margin-bottom: 14px;">
-        <div class="form-group">
+      <div class="form-group">
+        <label>Тема оформлення</label>
+        <div class="seg-group theme-seg" role="group" aria-label="Вибір теми">
+          <button type="button" class="seg-btn" data-theme-opt="auto" aria-pressed="false">Системна</button>
+          <button type="button" class="seg-btn" data-theme-opt="light" aria-pressed="false">Світла</button>
+          <button type="button" class="seg-btn" data-theme-opt="dark" aria-pressed="false">Темна</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px; margin-bottom: 10px;">
+        <div class="form-group" style="margin-bottom:0;">
           <label for="cfgBroker">Брокер ($)</label>
           <input type="number" id="cfgBroker" value="350" min="0" step="10" inputmode="decimal">
         </div>
-        <div class="form-group">
+        <div class="form-group" style="margin-bottom:0;">
           <label for="cfgRoad">Дорога (€)</label>
           <input type="number" id="cfgRoad" value="850" min="0" step="10" inputmode="decimal">
         </div>
       </div>
 
-      <div class="form-group" style="margin-bottom: 8px;">
+      <div class="form-group">
         <label for="cfgChfEur">Курс CHF → EUR (автооновлення)</label>
-        <input type="number" id="cfgChfEur" value="1.06" min="0.1" step="0.001" inputmode="decimal">
+        <div class="inline-input-row">
+          <input type="number" id="cfgChfEur" value="1.060" min="0.1" step="any" inputmode="decimal">
+          <button type="button" class="btn-mini" id="btnResetChf">Авто</button>
+        </div>
       </div>
-      <div class="form-group" style="margin-bottom: 8px;">
+
+      <div class="form-group">
         <label for="cfgAuto1StdFees">Збори AUTO1 для розрахунку ПДВ (€)</label>
         <input type="number" id="cfgAuto1StdFees" value="2168" min="0" step="1" inputmode="decimal">
-        <div style="font-size:0.68rem; color:var(--muted); margin-top:2px;">За замовчуванням 2168€ (159+299+1681+29) — вкажіть точну суму з проформи</div>
+        <div class="field-hint">За замовчуванням 2 168 € (159 + 299 + 1 681 + 29) — вкажіть точну суму з проформи</div>
       </div>
-      <div class="form-group" style="margin-bottom: 8px;">
+
+      <div class="form-group">
         <label for="cfgVatRate">Ставка ПДВ для повернення (%)</label>
         <select id="cfgVatRate">
           <option value="19" selected>19% (Німеччина)</option>
@@ -650,42 +1880,42 @@
           <option value="23">23% (Польща)</option>
         </select>
       </div>
-<div class="form-group" style="margin-bottom: 8px;">
-        <label for="cfgHybridType">Тип Гібридної Системи</label>
+
+      <div class="form-group">
+        <label for="cfgHybridType">Тип гібридної системи</label>
         <select id="cfgHybridType">
           <option value="hev">Паралельний гібрид (HEV / MHEV / PHEV — акциз як ДВЗ)</option>
           <option value="series">Послідовний гібрид (Serial / Range Extender — акциз 100€)</option>
         </select>
       </div>
+
+      <div class="settings-footer">Калькулятор розмитнення · v9 · 2027 · База: 236 позицій</div>
     </div>
   </div>
 
-
-
-
-  <!-- Share Modal Sheet -->
+  <!-- Share Modal -->
   <div class="modal-backdrop" id="modalShare" role="dialog" aria-modal="true" aria-label="Поділитися розрахунком">
     <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
       <div class="modal-header">
-        <h3>📤 Поділитися розрахунком</h3>
-        <button class="btn-close" id="btnCloseShare">✕</button>
+        <h3>Поділитися розрахунком</h3>
+        <button type="button" class="btn-close" id="btnCloseShare" aria-label="Закрити">✕</button>
       </div>
-      <pre id="sharePreviewText" style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:10px; font-size:0.78rem; white-space:pre-wrap; font-family:inherit; color:var(--text); margin-bottom:12px; max-height:220px; overflow-y:auto;"></pre>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <a id="shareTg" target="_blank" style="text-decoration:none; text-align:center; background:#0088cc; color:#fff; padding:9px; border-radius:8px; font-weight:600; font-size:0.82rem;">Telegram</a>
-        <a id="shareVb" target="_blank" style="text-decoration:none; text-align:center; background:#7360f2; color:#fff; padding:9px; border-radius:8px; font-weight:600; font-size:0.82rem;">Viber</a>
-        <a id="shareWa" target="_blank" style="text-decoration:none; text-align:center; background:#25D366; color:#fff; padding:9px; border-radius:8px; font-weight:600; font-size:0.82rem;">WhatsApp</a>
-        <button type="button" id="shareCopyBtn" style="border:none; background:var(--accent); color:#fff; padding:9px; border-radius:8px; font-weight:600; font-size:0.82rem; cursor:pointer;">Скопіювати</button>
+      <pre id="sharePreviewText" class="share-preview"></pre>
+      <div class="share-grid">
+        <a id="shareTg" target="_blank" rel="noopener noreferrer" class="share-link-btn share-tg">Telegram</a>
+        <a id="shareVb" target="_blank" rel="noopener noreferrer" class="share-link-btn share-vb">Viber</a>
+        <a id="shareWa" target="_blank" rel="noopener noreferrer" class="share-link-btn share-wa">WhatsApp</a>
+        <button type="button" id="shareCopyBtn" class="share-link-btn share-copy">Скопіювати</button>
       </div>
     </div>
   </div>
 
-  <div id="toastNotify" class="toast">Розрахунок скопійовано!</div>
+  <div id="toastNotify" class="toast" role="status" aria-live="polite">Розрахунок скопійовано!</div>
 
 <script>
 const CARS_DB = [{"make": "AUDI", "model": "A3", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 1500, "2008": 1800, "2009": 2000, "2010": 2500, "2011": 3000, "2012": 3400, "2013": 3800, "2014": 4500, "2015": 5700.0, "2016": 7000.0, "2017": 7700, "2018": 8000.0, "2019": 8500.0, "2020": 9500, "2021": 10800.0, "2022": 14000.0, "2023": 17000, "2024": 18500}}, {"make": "AUDI", "model": "A3", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 1300, "2008": 1300, "2009": 1800, "2010": 2000, "2011": 2900.0, "2012": 3300.0, "2013": 3600.0, "2014": 4500.0, "2015": 6000.0, "2016": 7000, "2017": 7500, "2018": 8000, "2019": 8500.0, "2020": 9500, "2021": 10800.0, "2022": 14000.0, "2023": 17000, "2024": 19500}}, {"make": "CITROEN", "model": "C3", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 600, "2008": 600, "2009": 700, "2010": 900, "2011": 1300.0, "2012": 1900, "2013": 2200.0, "2014": 2700, "2015": 3100.0, "2016": 3500.0, "2017": 4200.0, "2018": 5000, "2019": 6000.0, "2020": 6700.0, "2021": 7200.0, "2022": 8000, "2023": 9000, "2024": 10500}}, {"make": "CITROEN", "model": "C3", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 600, "2008": 600, "2009": 700, "2010": 900, "2011": 1300.0, "2012": 1700, "2013": 2000.0, "2014": 2500.0, "2015": 3000.0, "2016": 3500.0, "2017": 4000.0, "2018": 4500.0, "2019": 5500, "2020": 6000, "2021": 6800, "2022": 8000, "2023": 9000, "2024": 11500}}, {"make": "CITROEN", "model": "C4", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 700, "2008": 700, "2009": 800, "2010": 1100, "2011": 1700, "2012": 2100.0, "2013": 2600.0, "2014": 3000.0, "2015": 3500.0, "2016": 4200.0, "2017": 5500.0, "2018": 6500.0, "2019": 7300, "2020": 8500, "2021": 10800.0, "2022": 11700.0, "2023": 12500, "2024": 13000}}, {"make": "CITROEN", "model": "C4", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 700, "2008": 700, "2009": 800, "2010": 1000, "2011": 1700, "2012": 2000.0, "2013": 2400.0, "2014": 2800.0, "2015": 3350, "2016": 3800, "2017": 4200.0, "2018": 5000.0, "2019": 6000.0, "2020": 7500.0, "2021": 10500, "2022": 11300.0, "2023": 13000, "2024": 15500}}, {"make": "CITROEN", "model": "C5", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 800, "2008": 800, "2009": 1000, "2010": 1400, "2011": 2100, "2012": 2600.0, "2013": 3000.0, "2014": 3500.0, "2015": 4300.0, "2016": 6000, "2017": 8000, "2018": 9000, "2019": 11500, "2020": 14000.0, "2021": 16000, "2022": 18000, "2023": 19000, "2024": 25000}}, {"make": "CITROEN", "model": "C5", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 700, "2008": 800, "2009": 1000, "2010": 1400, "2011": 2000.0, "2012": 2200, "2013": 2500.0, "2014": 3000, "2015": 3700, "2016": 4200, "2017": 6600, "2018": 7500, "2019": 10000, "2020": 13000, "2021": 15500, "2022": 16200, "2023": 19000, "2024": 25000}}, {"make": "DACIA", "model": "DUSTER", "fuel": "бензин", "currency": "EUR", "prices": {"2010": 2200, "2011": 2500, "2012": 3000, "2013": 3500, "2014": 4000, "2015": 4700, "2016": 5300, "2017": 5800, "2018": 6500.0, "2019": 7500, "2020": 8500, "2021": 9500.0, "2022": 11000.0, "2023": 12500, "2024": 14000}}, {"make": "DACIA", "model": "DUSTER", "fuel": "дизель", "currency": "EUR", "prices": {"2010": 2200, "2011": 2500.0, "2012": 3000.0, "2013": 3500.0, "2014": 4000, "2015": 4700, "2016": 5300, "2017": 5800, "2018": 6500.0, "2019": 7700, "2020": 9300.0, "2021": 10500.0, "2022": 11500.0, "2023": 12700, "2024": 14000}}, {"make": "DACIA", "model": "LOGAN", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 500, "2008": 600, "2009": 700, "2010": 800, "2011": 900.0, "2012": 1200.0, "2013": 1500.0, "2014": 1900, "2015": 2300.0, "2016": 2700.0, "2017": 3300.0, "2018": 4500.0, "2019": 5200.0, "2020": 5700.0, "2021": 6500.0, "2022": 7500.0, "2023": 12500}}, {"make": "DACIA", "model": "LOGAN", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 600, "2008": 700, "2009": 800, "2010": 900, "2011": 1000, "2012": 1300, "2013": 1700, "2014": 2200, "2015": 3000, "2016": 3500, "2017": 4200, "2018": 5500, "2019": 6000, "2020": 6500, "2021": 8500, "2022": 10500}}, {"make": "DACIA", "model": "SANDERO", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 500, "2008": 600.0, "2009": 700, "2010": 800, "2011": 1000, "2012": 1200.0, "2013": 1400.0, "2014": 1800.0, "2015": 2200, "2016": 2800.0, "2017": 3200, "2018": 4200, "2019": 5000.0, "2020": 5500.0, "2021": 6000.0, "2022": 7500, "2023": 9000, "2024": 9500}}, {"make": "DACIA", "model": "SANDERO", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 700, "2008": 800, "2009": 900, "2010": 1100, "2011": 1300, "2012": 1600, "2013": 2000, "2014": 2500, "2015": 3300, "2016": 3700, "2017": 4500, "2018": 5500, "2019": 6500, "2020": 7500, "2021": 8500, "2022": 9000}}, {"make": "FORD", "model": "C-MAX", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 700, "2008": 800, "2009": 900, "2010": 1300, "2011": 2000.0, "2012": 2400.0, "2013": 2900.0, "2014": 3300, "2015": 3900, "2016": 4200.0, "2017": 5200, "2018": 7300, "2019": 8000, "2020": 9000, "2021": 10000, "2022": 11000}}, {"make": "FORD", "model": "C-MAX", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 600, "2008": 700, "2009": 800, "2010": 1000, "2011": 1700.0, "2012": 2000.0, "2013": 2600.0, "2014": 3000.0, "2015": 3500, "2016": 4000.0, "2017": 4700.0, "2018": 6300, "2019": 7000.0, "2020": 7500.0, "2021": 8200.0, "2022": 10000}}, {"make": "FORD", "model": "FOCUS", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 600, "2008": 700, "2009": 800, "2010": 1000, "2011": 1300.0, "2012": 1700, "2013": 2100.0, "2014": 2500.0, "2015": 2700, "2016": 3000.0, "2017": 3800.0, "2018": 4500.0, "2019": 5500.0, "2020": 6500.0, "2021": 7500, "2022": 8500, "2023": 9500, "2024": 12500}}, {"make": "FORD", "model": "FOCUS", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 600, "2008": 600.0, "2009": 700.0, "2010": 900.0, "2011": 1200.0, "2012": 1500.0, "2013": 1900, "2014": 2300.0, "2015": 2500.0, "2016": 3000.0, "2017": 3800.0, "2018": 4500.0, "2019": 5500.0, "2020": 6000.0, "2021": 7000.0, "2022": 8000, "2023": 9200, "2024": 11500}}, {"make": "FORD", "model": "MONDEO", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 700, "2008": 800, "2009": 900, "2010": 1500, "2011": 1800, "2012": 2500.0, "2013": 2900.0, "2014": 3700, "2015": 5200, "2016": 6000.0, "2017": 7200, "2018": 8000, "2019": 9200, "2020": 10500, "2021": 12700.0, "2022": 15200, "2023": 16500, "2024": 17300}}, {"make": "FORD", "model": "MONDEO", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 700, "2008": 800, "2009": 900, "2010": 1300, "2011": 1600, "2012": 2100.0, "2013": 2500.0, "2014": 3000, "2015": 4000.0, "2016": 4500.0, "2017": 6000.0, "2018": 6000, "2019": 7000.0, "2020": 7500.0, "2021": 8500.0, "2022": 10000.0, "2023": 13000, "2024": 17500}}, {"make": "NISSAN", "model": "NOTE", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 700, "2008": 700, "2009": 1000, "2010": 1400, "2011": 2000, "2012": 2300.0, "2013": 3000.0, "2014": 3500.0, "2015": 4000.0, "2016": 4500, "2017": 5500.0, "2018": 6800.0, "2019": 7500}}, {"make": "NISSAN", "model": "NOTE", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 600, "2008": 600, "2009": 900, "2010": 1200, "2011": 1900, "2012": 2200, "2013": 2500.0, "2014": 3000.0, "2015": 3700.0, "2016": 4200.0, "2017": 5000.0, "2018": 6000.0, "2019": 7000}}, {"make": "NISSAN", "model": "QASHQAI", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 1300, "2008": 1500.0, "2009": 2300.0, "2010": 2800.0, "2011": 3200, "2012": 3700, "2013": 4500.0, "2014": 5000.0, "2015": 6000.0, "2016": 6500.0, "2017": 7500.0, "2018": 8200.0, "2019": 9000, "2020": 11000, "2021": 12000, "2022": 13000.0, "2023": 14000, "2024": 16000}}, {"make": "NISSAN", "model": "QASHQAI", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 1300, "2008": 1500, "2009": 2300, "2010": 2800, "2011": 3000, "2012": 3500, "2013": 4000, "2014": 4500, "2015": 5000.0, "2016": 6500, "2017": 7500.0, "2018": 8200, "2019": 9000, "2020": 11000.0, "2021": 12000.0, "2022": 13500.0, "2023": 15000, "2024": 16800}}, {"make": "OPEL", "model": "ASTRA", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 500, "2008": 500.0, "2009": 600.0, "2010": 800, "2011": 1100.0, "2012": 1400, "2013": 1700, "2014": 2300.0, "2015": 2800.0, "2016": 3300.0, "2017": 4000.0, "2018": 4500.0, "2019": 5000, "2020": 5500, "2021": 6500.0, "2022": 8000.0, "2023": 9000, "2024": 12000}}, {"make": "OPEL", "model": "ASTRA", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 500, "2008": 500.0, "2009": 600.0, "2010": 800.0, "2011": 1100, "2012": 1400.0, "2013": 1700, "2014": 2100, "2015": 2500.0, "2016": 3000.0, "2017": 3500.0, "2018": 4000.0, "2019": 4500.0, "2020": 5000.0, "2021": 6000.0, "2022": 7000, "2023": 8500, "2024": 10000}}, {"make": "OPEL", "model": "INSIGNIA", "fuel": "бензин", "currency": "EUR", "prices": {"2010": 1500, "2011": 2000.0, "2012": 2500.0, "2013": 3000, "2014": 4000, "2015": 4800.0, "2016": 5500.0, "2017": 6000, "2018": 7000.0, "2019": 8000.0, "2020": 9500.0, "2021": 10500, "2022": 12000.0, "2023": 17500, "2024": 20000}}, {"make": "OPEL", "model": "INSIGNIA", "fuel": "дизель", "currency": "EUR", "prices": {"2010": 1300, "2011": 1500, "2012": 1700, "2013": 2000.0, "2014": 2700, "2015": 3300, "2016": 4200, "2017": 4700, "2018": 5500.0, "2019": 7000, "2020": 7500, "2021": 8000.0, "2022": 9000.0, "2023": 12000, "2024": 15000}}, {"make": "OPEL", "model": "MERIVA", "fuel": "бензин", "currency": "EUR", "prices": {"2010": 1000, "2011": 1300.0, "2012": 2000.0, "2013": 2700, "2014": 3300.0, "2015": 3800.0, "2016": 4200.0, "2017": 5500, "2018": 6500.0, "2019": 7500}}, {"make": "OPEL", "model": "MERIVA", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 500, "2008": 600, "2009": 700, "2010": 900, "2011": 1400, "2012": 1800, "2013": 2400, "2014": 3000, "2015": 3500, "2016": 4000, "2017": 5000, "2018": 5700.0, "2019": 7000}}, {"make": "OPEL", "model": "VIVARO", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 1800, "2008": 2000, "2009": 2500, "2010": 3000, "2011": 3800.0, "2012": 4500.0, "2013": 5000.0, "2014": 5500.0, "2015": 6000.0, "2016": 6500.0, "2017": 7000.0, "2018": 7500.0, "2019": 10000.0, "2020": 11600, "2021": 13500, "2022": 15000, "2023": 17000, "2024": 23500}}, {"make": "OPEL", "model": "ZAFIRA", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 800, "2008": 900.0, "2009": 1100.0, "2010": 1300.0, "2011": 1600.0, "2012": 2000, "2013": 2800.0, "2014": 3500.0, "2015": 4200.0, "2016": 5000.0, "2017": 6000.0, "2018": 7500.0, "2019": 9000.0, "2020": 10000.0, "2021": 13000.0, "2022": 25000.0, "2023": 31000, "2024": 36000}}, {"make": "OPEL", "model": "ZAFIRA", "fuel": "дизель", "currency": "EUR", "prices": {"2010": 1100, "2011": 1400, "2012": 1700.0, "2013": 2000, "2014": 2500.0, "2015": 3300, "2016": 4000, "2017": 4500, "2018": 5500.0, "2019": 6700.0, "2020": 7500, "2021": 13000, "2022": 23500, "2023": 30000, "2024": 32000}}, {"make": "PEUGEOT", "model": "3008", "fuel": "бензин", "currency": "EUR", "prices": {"2010": 2500, "2011": 3000, "2012": 3500, "2013": 4300.0, "2014": 5200.0, "2015": 6000.0, "2016": 7000.0, "2017": 8000, "2018": 9000.0, "2019": 9500.0, "2020": 10000, "2021": 10500.0, "2022": 13500.0, "2023": 14500, "2024": 17000}}, {"make": "PEUGEOT", "model": "3008", "fuel": "дизель", "currency": "EUR", "prices": {"2010": 2000, "2011": 2200, "2012": 2500, "2013": 3000.0, "2014": 3700, "2015": 5000, "2016": 6000.0, "2017": 7000.0, "2018": 7500.0, "2019": 8000, "2020": 8500, "2021": 10500, "2022": 12000.0, "2023": 15000, "2024": 18500}}, {"make": "PEUGEOT", "model": "308", "fuel": "бензин", "currency": "EUR", "prices": {"2010": 1700, "2011": 2000.0, "2012": 2200, "2013": 2500.0, "2014": 3000.0, "2015": 4000, "2016": 4800.0, "2017": 5500, "2018": 6500.0, "2019": 7000.0, "2020": 7700, "2021": 8500, "2022": 10000.0, "2023": 11500, "2024": 15000}}, {"make": "PEUGEOT", "model": "308", "fuel": "дизель", "currency": "EUR", "prices": {"2010": 1500, "2011": 1800, "2012": 2000.0, "2013": 2300.0, "2014": 2700, "2015": 3100, "2016": 3500, "2017": 4500, "2018": 5200.0, "2019": 5500.0, "2020": 6500.0, "2021": 7500.0, "2022": 9000.0, "2023": 10000, "2024": 15000}}, {"make": "PEUGEOT", "model": "5008", "fuel": "бензин", "currency": "EUR", "prices": {"2010": 2000, "2011": 2300, "2012": 3000.0, "2013": 3500.0, "2014": 4600, "2015": 5600, "2016": 7000, "2017": 8600, "2018": 10500, "2019": 11700.0, "2020": 13000.0, "2021": 14500.0, "2022": 16000.0, "2023": 17500, "2024": 20500}}, {"make": "PEUGEOT", "model": "5008", "fuel": "дизель", "currency": "EUR", "prices": {"2010": 2000, "2011": 2300.0, "2012": 2600, "2013": 3100, "2014": 4000, "2015": 5200, "2016": 6200, "2017": 7200, "2018": 8000, "2019": 9500.0, "2020": 11500.0, "2021": 12500.0, "2022": 13500.0, "2023": 17000, "2024": 20500}}, {"make": "PEUGEOT", "model": "508", "fuel": "бензин", "currency": "EUR", "prices": {"2010": 2100, "2011": 2300.0, "2012": 3000, "2013": 3400, "2014": 4500.0, "2015": 5500.0, "2016": 6800.0, "2017": 8500.0, "2018": 10000, "2019": 11500, "2020": 12700.0, "2021": 13500, "2022": 15000.0, "2023": 16000, "2024": 17500}}, {"make": "PEUGEOT", "model": "508", "fuel": "дизель", "currency": "EUR", "prices": {"2010": 1800, "2011": 2000.0, "2012": 2500, "2013": 3000.0, "2014": 3200, "2015": 4000, "2016": 5000, "2017": 6000, "2018": 7000, "2019": 8000, "2020": 9000, "2021": 11000, "2022": 12000.0, "2023": 14000, "2024": 16500}}, {"make": "RENAULT", "model": "CLIO", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 600, "2008": 600.0, "2009": 700.0, "2010": 900.0, "2011": 1300.0, "2012": 1700, "2013": 2200, "2014": 2500.0, "2015": 3200.0, "2016": 3500.0, "2017": 4500.0, "2018": 5000, "2019": 5700.0, "2020": 6200.0, "2021": 7000.0, "2022": 7500, "2023": 9500, "2024": 10500}}, {"make": "RENAULT", "model": "CLIO", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 600, "2008": 600.0, "2009": 700.0, "2010": 900.0, "2011": 1200.0, "2012": 1600.0, "2013": 2000.0, "2014": 2200.0, "2015": 2800, "2016": 3300, "2017": 4000.0, "2018": 4300.0, "2019": 4600, "2020": 5000.0, "2021": 6000, "2022": 8000, "2023": 10000, "2024": 12000}}, {"make": "RENAULT", "model": "KADJAR", "fuel": "бензин", "currency": "EUR", "prices": {"2016": 8100, "2017": 8500.0, "2018": 9000.0, "2019": 10000.0, "2020": 11000, "2021": 12500.0, "2022": 13500.0, "2023": 14500, "2024": 15000}}, {"make": "RENAULT", "model": "KADJAR", "fuel": "дизель", "currency": "EUR", "prices": {"2016": 7700, "2017": 8000.0, "2018": 8700.0, "2019": 9500.0, "2020": 10000.0, "2021": 11000, "2022": 12000.0, "2023": 15000, "2024": 15500}}, {"make": "RENAULT", "model": "KANGOO", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 900, "2008": 1000, "2009": 1500, "2010": 1800.0, "2011": 2200, "2012": 2600.0, "2013": 3000.0, "2014": 4000, "2015": 4500.0, "2016": 5500.0, "2017": 6500, "2018": 7000.0, "2019": 7500.0, "2020": 8700, "2021": 10000.0, "2022": 13000, "2023": 16500, "2024": 17000}}, {"make": "RENAULT", "model": "KANGOO", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 800, "2008": 900, "2009": 1100, "2010": 1300, "2011": 1900.0, "2012": 2300.0, "2013": 2700, "2014": 3400.0, "2015": 4000, "2016": 4700.0, "2017": 5200.0, "2018": 5600.0, "2019": 6700.0, "2020": 7200.0, "2021": 8300, "2022": 10500.0, "2023": 12500, "2024": 16000}}, {"make": "RENAULT", "model": "KOLEOS", "fuel": "дизель", "currency": "EUR", "prices": {"2009": 2500, "2010": 2700, "2011": 3200.0, "2012": 4000, "2013": 5000, "2014": 5800.0, "2015": 6500.0, "2016": 7500.0, "2017": 9500.0, "2018": 11500.0, "2019": 13500.0, "2020": 14500.0, "2021": 15500, "2022": 17500.0, "2023": 20000, "2024": 21500}}, {"make": "RENAULT", "model": "LAGUNA", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 800, "2008": 900, "2009": 1500, "2010": 2000, "2011": 2300.0, "2012": 2800.0, "2013": 3500.0, "2014": 5500.0, "2015": 6500, "2016": 7000, "2017": 7300, "2018": 7500}}, {"make": "RENAULT", "model": "LAGUNA", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 700, "2008": 800, "2009": 900, "2010": 1200, "2011": 2000, "2012": 2300, "2013": 2700, "2014": 3500.0, "2015": 4500.0, "2016": 5500, "2017": 6500, "2018": 7200}}, {"make": "RENAULT", "model": "MEGANE", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 600, "2008": 750, "2009": 900.0, "2010": 1100, "2011": 1300.0, "2012": 1800.0, "2013": 2000.0, "2014": 2500.0, "2015": 3000.0, "2016": 4000.0, "2017": 4800.0, "2018": 5500.0, "2019": 6500.0, "2020": 7500.0, "2021": 8700.0, "2022": 10000, "2023": 13000, "2024": 14000}}, {"make": "RENAULT", "model": "MEGANE", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 600, "2008": 750, "2009": 900, "2010": 1100, "2011": 1300.0, "2012": 1800, "2013": 2000.0, "2014": 2500.0, "2015": 3000, "2016": 4000, "2017": 4800, "2018": 5500, "2019": 6500, "2020": 7500, "2021": 8500.0, "2022": 9500.0, "2023": 12000, "2024": 13500}}, {"make": "RENAULT", "model": "SCENIC", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 800, "2008": 1000, "2009": 1200, "2010": 1800, "2011": 2200, "2012": 2500, "2013": 3000, "2014": 3500, "2015": 4200, "2016": 5000, "2017": 6000.0, "2018": 7000.0, "2019": 8000, "2020": 10500, "2021": 12000.0, "2022": 14000, "2023": 15000, "2024": 17000}}, {"make": "RENAULT", "model": "SCENIC", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 600, "2008": 700, "2009": 900, "2010": 1300, "2011": 1800, "2012": 2300, "2013": 2700, "2014": 3000, "2015": 4000, "2016": 4500, "2017": 5000, "2018": 6000.0, "2019": 7000.0, "2020": 8000.0, "2021": 10000.0, "2022": 12000.0, "2023": 13500, "2024": 14500}}, {"make": "RENAULT", "model": "TRAFIC", "fuel": "дизель", "currency": "EUR", "prices": {"2009": 3200, "2010": 3400, "2011": 3800.0, "2012": 4500.0, "2013": 5000.0, "2014": 5800.0, "2015": 6500.0, "2016": 7000, "2017": 7700, "2018": 8500.0, "2019": 10000.0, "2020": 11000.0, "2021": 14500, "2022": 17000.0, "2023": 19000, "2024": 23000}}, {"make": "SKODA", "model": "FABIA", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 500, "2008": 600.0, "2009": 800, "2010": 900.0, "2011": 1100.0, "2012": 1500.0, "2013": 1800.0, "2014": 2200, "2015": 2900, "2016": 3700, "2017": 4000.0, "2018": 4500.0, "2019": 5500.0, "2020": 6000.0, "2021": 7000.0, "2022": 7500.0, "2023": 8500, "2024": 10000}}, {"make": "SKODA", "model": "FABIA", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 600, "2008": 600.0, "2009": 800.0, "2010": 1000.0, "2011": 1500.0, "2012": 1700, "2013": 2000.0, "2014": 2500, "2015": 3000.0, "2016": 3500.0, "2017": 3800.0, "2018": 4200, "2019": 5000.0, "2020": 5500.0, "2021": 8000.0, "2022": 9000}}, {"make": "SKODA", "model": "OCTAVIA", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 800, "2008": 1000.0, "2009": 1300.0, "2010": 1600.0, "2011": 2000, "2012": 2200, "2013": 2700, "2014": 3000, "2015": 4000, "2016": 4500.0, "2017": 5000.0, "2018": 6000.0, "2019": 6200.0, "2020": 7500, "2021": 9000, "2022": 11000.0, "2023": 13000, "2024": 17000}}, {"make": "SKODA", "model": "OCTAVIA", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 800, "2008": 1000, "2009": 1100, "2010": 1500, "2011": 1800, "2012": 2200.0, "2013": 2700.0, "2014": 3000.0, "2015": 4000, "2016": 4500, "2017": 5000, "2018": 6000, "2019": 6200, "2020": 7500, "2021": 8500, "2022": 10000, "2023": 14000, "2024": 16500}}, {"make": "SKODA", "model": "ROOMSTER", "fuel": "бензин", "currency": "EUR", "prices": {"2008": 1000, "2009": 1200.0, "2010": 1400.0, "2011": 1800, "2012": 2200.0, "2013": 2500.0, "2014": 2700, "2015": 3300.0, "2016": 4500, "2017": 7500, "2018": 8000}}, {"make": "SKODA", "model": "ROOMSTER", "fuel": "дизель", "currency": "EUR", "prices": {"2008": 1000, "2009": 1200.0, "2010": 1400.0, "2011": 1600.0, "2012": 1900, "2013": 2200, "2014": 2500.0, "2015": 3000.0, "2016": 3500.0, "2017": 5500, "2018": 6500}}, {"make": "SKODA", "model": "SUPERB", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 1800, "2008": 1900, "2009": 2300.0, "2010": 2700, "2011": 3200, "2012": 4000, "2013": 4500, "2014": 5500, "2015": 6000.0, "2016": 7500.0, "2017": 9000, "2018": 10000, "2019": 11000, "2020": 12000, "2021": 13000.0, "2022": 15000, "2023": 18000, "2024": 22000}}, {"make": "SKODA", "model": "SUPERB", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 1800, "2008": 1900, "2009": 2100.0, "2010": 2500.0, "2011": 3000.0, "2012": 3500.0, "2013": 4100.0, "2014": 5000.0, "2015": 5700.0, "2016": 6200.0, "2017": 6800.0, "2018": 7600.0, "2019": 8500.0, "2020": 10000.0, "2021": 11500, "2022": 13500.0, "2023": 15000, "2024": 21800}}, {"make": "VOLKSWAGEN", "model": "CADDY", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 1500, "2008": 1600, "2009": 1700.0, "2010": 2000.0, "2011": 2500, "2012": 3000.0, "2013": 3500, "2014": 4200, "2015": 4600, "2016": 5000, "2017": 6000, "2018": 7000.0, "2019": 7800, "2020": 8700.0, "2021": 10000, "2022": 12500.0, "2023": 17500, "2024": 19500}}, {"make": "VOLKSWAGEN", "model": "CADDY", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 1200, "2008": 1300, "2009": 1500.0, "2010": 1800.0, "2011": 2000.0, "2012": 2500, "2013": 3000, "2014": 3800, "2015": 4100, "2016": 4500, "2017": 5000, "2018": 5700, "2019": 6200, "2020": 7500.0, "2021": 8500, "2022": 11000.0, "2023": 15000, "2024": 17000}}, {"make": "VOLKSWAGEN", "model": "GOLF", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 600, "2008": 700, "2009": 1000.0, "2010": 1300.0, "2011": 1700, "2012": 2200, "2013": 2700.0, "2014": 3500.0, "2015": 4000.0, "2016": 4500.0, "2017": 5000.0, "2018": 5500.0, "2019": 6500.0, "2020": 7500, "2021": 8500, "2022": 10500.0, "2023": 14000, "2024": 15000}}, {"make": "VOLKSWAGEN", "model": "GOLF", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 600, "2008": 700, "2009": 1000.0, "2010": 1200.0, "2011": 1500.0, "2012": 2000.0, "2013": 2500, "2014": 3000, "2015": 3500, "2016": 4000, "2017": 4700, "2018": 5200.0, "2019": 6000.0, "2020": 6800, "2021": 8000, "2022": 10000.0, "2023": 13500, "2024": 16000}}, {"make": "VOLKSWAGEN", "model": "JETTA", "fuel": "бензин", "currency": "EUR", "prices": {"2008": 1500, "2009": 1700.0, "2010": 1900.0, "2011": 2300.0, "2012": 3500, "2013": 4500.0, "2014": 6000, "2015": 6500, "2016": 7500, "2017": 8500.0, "2018": 9500.0, "2019": 10500}}, {"make": "VOLKSWAGEN", "model": "JETTA", "fuel": "дизель", "currency": "EUR", "prices": {"2008": 1500, "2009": 1700.0, "2010": 2200.0, "2011": 2800.0, "2012": 3800, "2013": 4500, "2014": 5500, "2015": 5800, "2016": 6300, "2017": 7000, "2018": 8000.0, "2019": 9000}}, {"make": "VOLKSWAGEN", "model": "PASSAT", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 900, "2008": 1000, "2009": 1500.0, "2010": 1800.0, "2011": 2300.0, "2012": 3000.0, "2013": 4000, "2014": 5500, "2015": 6000, "2016": 7000, "2017": 7500.0, "2018": 8000.0, "2019": 9200, "2020": 10500, "2021": 11500.0, "2022": 15000, "2023": 17000, "2024": 18500}}, {"make": "VOLKSWAGEN", "model": "PASSAT", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 800, "2008": 800.0, "2009": 1100, "2010": 1300, "2011": 1800.0, "2012": 2300, "2013": 2800, "2014": 3500, "2015": 4200, "2016": 4800.0, "2017": 5500.0, "2018": 6500.0, "2019": 7200, "2020": 8500.0, "2021": 10000, "2022": 12000, "2023": 13500, "2024": 16000}}, {"make": "VOLKSWAGEN", "model": "TIGUAN", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 3000, "2008": 3200.0, "2009": 3500.0, "2010": 4000, "2011": 4500, "2012": 5000, "2013": 6000, "2014": 7000, "2015": 7500.0, "2016": 8500.0, "2017": 9500.0, "2018": 11000, "2019": 12000.0, "2020": 13500, "2021": 14000.0, "2022": 16000, "2023": 18500, "2024": 20000}}, {"make": "VOLKSWAGEN", "model": "TIGUAN", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 3000, "2008": 3200, "2009": 3500.0, "2010": 4000.0, "2011": 4500, "2012": 5000.0, "2013": 6000, "2014": 7000, "2015": 7500.0, "2016": 8500.0, "2017": 9500.0, "2018": 11000.0, "2019": 12000, "2020": 13500.0, "2021": 14000.0, "2022": 16000.0, "2023": 18500, "2024": 20000}}, {"make": "VOLKSWAGEN", "model": "TOURAN", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 1100, "2008": 1300, "2009": 1500.0, "2010": 2000, "2011": 2500.0, "2012": 2700, "2013": 3500.0, "2014": 4200.0, "2015": 4500.0, "2016": 6500.0, "2017": 7000.0, "2018": 9000, "2019": 10500, "2020": 12700.0, "2021": 14000.0, "2022": 17000, "2023": 18500, "2024": 22000}}, {"make": "VOLKSWAGEN", "model": "TOURAN", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 900, "2008": 1000, "2009": 1500, "2010": 2000.0, "2011": 2500, "2012": 2700, "2013": 2800.0, "2014": 3200.0, "2015": 3700.0, "2016": 4000.0, "2017": 5000.0, "2018": 6000.0, "2019": 6500.0, "2020": 7500.0, "2021": 9500.0, "2022": 13000, "2023": 15000, "2024": 18500}}, {"make": "VOLKSWAGEN", "model": "TOUAREG", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 2900, "2008": 3000, "2009": 3500, "2010": 4200, "2011": 5200, "2012": 7500, "2013": 8500, "2014": 10000.0, "2015": 11500.0, "2016": 13000.0, "2017": 15000.0, "2018": 16500.0, "2019": 18000.0, "2020": 21500.0, "2021": 25000.0, "2022": 29000, "2023": 33500, "2024": 39000}}, {"make": "AUDI", "model": "A4", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 1800, "2008": 1900, "2009": 2200, "2010": 2700, "2011": 3500, "2012": 4000, "2013": 4500, "2014": 5500, "2015": 6500, "2016": 8000, "2017": 9000, "2018": 9600, "2019": 10600, "2020": 11500, "2021": 12500, "2022": 15000, "2023": 20000, "2024": 21500}}, {"make": "AUDI", "model": "A4", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 1300, "2008": 1400, "2009": 2000, "2010": 2200, "2011": 3200, "2012": 3700, "2013": 4200, "2014": 5000, "2015": 6800, "2016": 7800, "2017": 8200, "2018": 8800, "2019": 9500, "2020": 11500, "2021": 12500, "2022": 14800, "2023": 17400, "2024": 20000}}, {"make": "AUDI", "model": "A6", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 1800, "2008": 2000, "2009": 2400, "2010": 3000, "2011": 3800, "2012": 4700, "2013": 5700, "2014": 7000, "2015": 8500, "2016": 10000, "2017": 12000, "2018": 13500, "2019": 15500, "2020": 16500, "2021": 20000, "2022": 23500, "2023": 25500, "2024": 30000}}, {"make": "AUDI", "model": "A6", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 1700, "2008": 1800, "2009": 2200, "2010": 2500, "2011": 3500, "2012": 4000, "2013": 4500, "2014": 5500, "2015": 7000, "2016": 8000, "2017": 10500, "2018": 11500, "2019": 12200, "2020": 13000, "2021": 16000, "2022": 19000, "2023": 22600, "2024": 28000}}, {"make": "AUDI", "model": "A6", "fuel": "дизель/електро", "currency": "EUR", "prices": {"2019": 16400, "2020": 17400, "2021": 20000, "2022": 23500, "2023": 25500, "2024": 31000}}, {"make": "AUDI", "model": "Q5", "fuel": "бензин", "currency": "EUR", "prices": {"2011": 7200, "2012": 8000, "2013": 10000, "2014": 11500, "2015": 13000, "2016": 14000, "2017": 15500, "2018": 16500, "2019": 20000, "2020": 21000, "2021": 22000, "2022": 26000, "2023": 28000, "2024": 31800}}, {"make": "AUDI", "model": "Q5", "fuel": "дизель", "currency": "EUR", "prices": {"2011": 6800, "2012": 7400, "2013": 8900, "2014": 9500, "2015": 10800, "2016": 12500, "2017": 13000, "2018": 14000, "2019": 15500, "2020": 17500, "2021": 19500, "2022": 21000, "2023": 26800, "2024": 31000}}, {"make": "AUDI", "model": "Q7", "fuel": "дизель", "currency": "EUR", "prices": {"2009": 6000, "2010": 6200, "2011": 7000, "2012": 9000, "2013": 11000, "2014": 12500, "2015": 14000, "2016": 16000, "2017": 18500, "2018": 21000, "2019": 23000, "2020": 25000, "2021": 33500, "2022": 39000, "2023": 45000, "2024": 50000}}, {"make": "BMW", "model": "X3", "fuel": "дизель", "currency": "EUR", "prices": {"2009": 3000, "2010": 3500, "2011": 4600, "2012": 5500, "2013": 7000, "2014": 8700, "2015": 9300, "2016": 10000, "2017": 11800, "2018": 13000, "2019": 15000, "2020": 17000, "2021": 18500, "2022": 20000, "2023": 22800, "2024": 32000}}, {"make": "BMW", "model": "X5", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 4000, "2008": 5000, "2009": 5500, "2010": 6500, "2011": 7500, "2012": 8500, "2013": 9500, "2014": 11000, "2015": 13500, "2016": 15500, "2017": 17000, "2018": 18500, "2019": 21000, "2020": 22500, "2021": 33000, "2022": 37500, "2023": 40000, "2024": 45000}}, {"make": "VOLVO", "model": "V50", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 800, "2008": 900, "2009": 1200, "2010": 1600, "2011": 2000, "2012": 2500, "2013": 3000, "2014": 3800}}, {"make": "SKODA", "model": "KODIAQ", "fuel": "дизель", "currency": "EUR", "prices": {"2018": 11000, "2019": 12500, "2020": 14500, "2021": 15500, "2022": 17000, "2023": 19000, "2024": 25000}}, {"make": "MITSUBISHI", "model": "OUTLANDER", "fuel": "дизель", "currency": "EUR", "prices": {"2008": 1600, "2009": 1900, "2010": 2200, "2011": 2500, "2012": 3000, "2013": 4500, "2014": 5500, "2015": 6500, "2016": 8000, "2017": 9000, "2018": 11000, "2019": 12000, "2020": 13500, "2021": 17000}}, {"make": "HONDA", "model": "CR-V", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 1500, "2008": 2200, "2009": 3400, "2010": 4500, "2011": 5500, "2012": 6000, "2013": 6500, "2014": 7000, "2015": 8000, "2016": 9000, "2017": 10000, "2018": 11500, "2019": 12700, "2020": 14500}}, {"make": "TOYOTA", "model": "RAV4", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 1400, "2008": 2000, "2009": 3000, "2010": 4100, "2011": 5000, "2012": 5700, "2013": 6500, "2014": 7000, "2015": 8000, "2016": 9000, "2017": 10000, "2018": 11500, "2019": 12700, "2020": 14500}}, {"make": "MAZDA", "model": "CX5", "fuel": "дизель", "currency": "EUR", "prices": {"2014": 5000, "2015": 6000, "2016": 6500, "2017": 7000, "2018": 8000, "2019": 9500, "2020": 12000, "2021": 13000, "2022": 14500, "2023": 17500, "2024": 23500}}, {"make": "NISSAN", "model": "X-TRAIL", "fuel": "дизель", "currency": "EUR", "prices": {"2007": 1600, "2008": 2000, "2009": 2700, "2010": 4000, "2011": 5000, "2012": 5500, "2013": 6000, "2014": 6500, "2015": 7500, "2016": 8500, "2017": 9000, "2018": 10000, "2019": 11000, "2020": 14000, "2021": 16000, "2022": 17500, "2023": 21500}}, {"make": "FORD", "model": "KUGA", "fuel": "дизель", "currency": "EUR", "prices": {"2009": 3500, "2010": 3800, "2011": 4500, "2012": 5000, "2013": 5500, "2014": 6200, "2015": 7000, "2016": 8000, "2017": 8700, "2018": 9700, "2019": 10500, "2020": 11000, "2021": 12000, "2022": 14000, "2023": 15000, "2024": 17500}}, {"make": "CHEVROLET", "model": "CAPTIVA", "fuel": "дизель", "currency": "USD", "prices": {"2007": 1000, "2008": 1200, "2009": 1500, "2010": 2000, "2011": 2500, "2012": 3000, "2013": 4000, "2014": 5000, "2015": 6000, "2016": 6500}}, {"make": "FORD", "model": "FUSION", "fuel": "бензин", "currency": "EUR", "prices": {"2007": 800, "2008": 1000, "2009": 1400, "2010": 1600, "2011": 2000, "2012": 2500, "2013": 3500, "2014": 4500, "2015": 7000}}, {"make": "MERCEDES-BENZ", "model": "V220", "fuel": "дизель", "currency": "EUR", "prices": {"2018": 16600, "2019": 18200, "2020": 20000, "2021": 25000, "2022": 27000, "2023": 35000, "2024": 37000}}, {"make": "MERCEDES-BENZ", "model": "V250", "fuel": "дизель", "currency": "EUR", "prices": {"2015": 15000, "2016": 16000, "2017": 17000, "2018": 18000, "2019": 19000, "2020": 22000, "2021": 26000, "2022": 28500, "2023": 36000, "2024": 38500}}, {"make": "MERCEDES-BENZ", "model": "V300", "fuel": "дизель", "currency": "EUR", "prices": {"2020": 28500, "2021": 31000, "2022": 34000, "2023": 41000, "2024": 42000}}, {"make": "VOLKSWAGEN", "model": "MULTIVAN", "fuel": "дизель", "currency": "EUR", "prices": {"2009": 6500, "2010": 7000, "2011": 8000, "2012": 10500, "2013": 11500, "2014": 12500, "2015": 14500, "2016": 17000, "2017": 19000, "2018": 20000, "2019": 21500, "2020": 24000, "2021": 27500, "2022": 29000, "2023": 35000, "2024": 38000}}, {"make": "CHEVROLET", "model": "CRUZE", "fuel": "бензин", "currency": "USD", "prices": {"2011": 2300, "2012": 2800, "2013": 3200, "2014": 3600, "2015": 3800, "2016": 4000, "2017": 4600, "2018": 5600, "2019": 6100}}, {"make": "CHEVROLET", "model": "CRUZE", "fuel": "дизель", "currency": "USD", "prices": {"2011": 2300, "2012": 2800, "2013": 3200, "2014": 3600, "2015": 3800, "2016": 4000, "2017": 4600, "2018": 5600, "2019": 6100}}, {"make": "CHEVROLET", "model": "LACETTI", "fuel": "бензин", "currency": "USD", "prices": {"2011": 2700, "2012": 3000, "2013": 3300, "2014": 3600}}, {"make": "CHEVROLET", "model": "LACETTI", "fuel": "дизель", "currency": "USD", "prices": {"2011": 2700, "2012": 3000, "2013": 3300, "2014": 3600}}, {"make": "CHEVROLET", "model": "MALIBU", "fuel": "бензин", "currency": "USD", "prices": {"2013": 3100, "2014": 3500, "2015": 3800, "2016": 4600.0, "2017": 5100.0, "2018": 6100.0, "2019": 7500, "2020": 9000, "2021": 11000, "2022": 14000, "2023": 16000, "2024": 18000}}, {"make": "CHEVROLET", "model": "MALIBU", "fuel": "дизель", "currency": "USD", "prices": {"2013": 3100, "2014": 3500, "2015": 3800, "2016": 4600.0, "2017": 5100.0, "2018": 6100.0, "2019": 7500, "2020": 9000, "2021": 11000, "2022": 14000, "2023": 16000, "2024": 18000}}, {"make": "CHEVROLET", "model": "ORLANDO", "fuel": "бензин", "currency": "USD", "prices": {"2013": 3100, "2014": 3500.0, "2015": 3800.0, "2016": 4300, "2017": 5000.0, "2018": 6500, "2019": 8000.0, "2020": 9500.0, "2021": 11500.0}}, {"make": "CHEVROLET", "model": "ORLANDO", "fuel": "дизель", "currency": "USD", "prices": {"2013": 3100, "2014": 3500.0, "2015": 3800.0, "2016": 4300, "2017": 5000.0, "2018": 6500, "2019": 8000.0, "2020": 9000, "2021": 10500}}, {"make": "CHEVROLET", "model": "SPARK", "fuel": "бензин", "currency": "USD", "prices": {"2013": 2700, "2014": 2900, "2015": 3300, "2016": 3600, "2017": 3800, "2018": 4500, "2019": 4700, "2020": 5000, "2021": 5400, "2022": 5800, "2023": 6300, "2024": 7000}}, {"make": "HYUNDAI", "model": "AVANTE", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3200, "2012": 3500, "2013": 3800, "2014": 4000, "2015": 4600, "2016": 5100, "2017": 5800.0, "2018": 6400.0, "2019": 7000, "2020": 7600, "2021": 8300, "2022": 10500, "2023": 12500, "2024": 13000}}, {"make": "HYUNDAI", "model": "AVANTE", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3200, "2012": 3500, "2013": 3800, "2014": 4000, "2015": 4600, "2016": 5100, "2017": 5800.0, "2018": 6400.0, "2019": 7000, "2020": 7600, "2021": 8300, "2022": 10500, "2023": 12500, "2024": 13000}}, {"make": "HYUNDAI", "model": "ELANTRA", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3300, "2012": 3500, "2013": 3800, "2014": 4000, "2015": 4600, "2016": 5100, "2017": 5800.0, "2018": 6400.0, "2019": 7000, "2020": 8000, "2021": 8500, "2022": 10500, "2023": 12500}}, {"make": "HYUNDAI", "model": "ELANTRA", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3300, "2012": 3500, "2013": 3800, "2014": 4000, "2015": 4600, "2016": 5100, "2017": 5800.0, "2018": 6400.0, "2019": 7000, "2020": 8000, "2021": 8500, "2022": 10500, "2023": 12500}}, {"make": "HYUNDAI", "model": "STAREX", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3300, "2012": 3500, "2013": 3800, "2014": 4000, "2015": 4200, "2016": 4500.0, "2017": 5300, "2018": 6500, "2019": 7500, "2020": 8500.0, "2021": 10600.0, "2022": 12000, "2023": 15000, "2024": 19000}}, {"make": "HYUNDAI", "model": "STAREX", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3300, "2012": 3500, "2013": 3800, "2014": 4000, "2015": 4200, "2016": 4500.0, "2017": 5300, "2018": 6500, "2019": 7500, "2020": 8500.0, "2021": 10600.0, "2022": 12000, "2023": 15000, "2024": 19000}}, {"make": "HYUNDAI", "model": "GRANDEUR", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3400, "2012": 3600, "2013": 3800, "2014": 4000, "2015": 4500, "2016": 4800, "2017": 5300, "2018": 5800, "2019": 6800, "2020": 8700.0, "2021": 10600.0, "2022": 14000, "2023": 17000, "2024": 20000}}, {"make": "HYUNDAI", "model": "GRANDEUR", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3400, "2012": 3600, "2013": 3800, "2014": 4000, "2015": 4500, "2016": 4800, "2017": 5300, "2018": 5800, "2019": 6800, "2020": 8700.0, "2021": 10600.0, "2022": 14000.0, "2023": 19500.0, "2024": 21000}}, {"make": "HYUNDAI", "model": "I30", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3300, "2012": 3500, "2013": 3800, "2014": 4000, "2015": 4600, "2016": 5100, "2017": 5800.0, "2018": 6400.0, "2019": 7000, "2020": 7600, "2021": 8300, "2022": 10500, "2023": 12500, "2024": 13000}}, {"make": "HYUNDAI", "model": "I30", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3300, "2012": 3500, "2013": 3800, "2014": 4000, "2015": 4600, "2016": 5100, "2017": 5800.0, "2018": 6400.0, "2019": 7000, "2020": 7600, "2021": 8300, "2022": 10500, "2023": 12500, "2024": 13000}}, {"make": "HYUNDAI", "model": "I40", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3400, "2012": 3600, "2013": 3800, "2014": 4100, "2015": 4600, "2016": 5100, "2017": 5800, "2018": 6400.0, "2019": 7000, "2020": 8300, "2021": 9000, "2022": 10500, "2023": 13000, "2024": 15000}}, {"make": "HYUNDAI", "model": "I40", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3400, "2012": 3600, "2013": 3800, "2014": 4100, "2015": 4600, "2016": 5100, "2017": 5800, "2018": 6400.0, "2019": 7000, "2020": 8300, "2021": 9000, "2022": 10500, "2023": 13000, "2024": 15000}}, {"make": "HYUNDAI", "model": "I40", "fuel": "гібрид", "currency": "USD", "prices": {"2013": 4200, "2014": 4600, "2015": 5100, "2016": 5600.0, "2017": 6500, "2018": 8500, "2019": 11000, "2020": 13000, "2021": 14500, "2022": 16000, "2023": 18000, "2024": 20000}}, {"make": "HYUNDAI", "model": "IX35", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3600, "2012": 3800, "2013": 4800, "2014": 5500, "2015": 6000.0, "2016": 6500, "2017": 7500, "2018": 8900.0, "2019": 10000, "2020": 10500.0, "2021": 11500.0, "2022": 13000.0, "2023": 16500, "2024": 18000}}, {"make": "HYUNDAI", "model": "IX35", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3600, "2012": 3800, "2013": 4800, "2014": 5500, "2015": 6000.0, "2016": 6500, "2017": 7500, "2018": 8900.0, "2019": 10000, "2020": 10500.0, "2021": 11500.0, "2022": 13000.0, "2023": 16500, "2024": 18000}}, {"make": "HYUNDAI", "model": "KONA", "fuel": "бензин", "currency": "USD", "prices": {"2019": 8500, "2020": 9500.0, "2021": 11000, "2022": 13500, "2023": 16000, "2024": 18000}}, {"make": "HYUNDAI", "model": "KONA", "fuel": "дизель", "currency": "USD", "prices": {"2019": 8500, "2020": 9500.0, "2021": 11000, "2022": 13500, "2023": 16000, "2024": 18000}}, {"make": "HYUNDAI", "model": "SANTA FE", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3600, "2012": 3600, "2013": 5000.0, "2014": 6000, "2015": 7000.0, "2016": 8000.0, "2017": 9000, "2018": 10500.0, "2019": 11700.0, "2020": 13000.0, "2021": 14500, "2022": 17000, "2023": 19500, "2024": 22000}}, {"make": "HYUNDAI", "model": "SANTA FE", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3600, "2012": 3600, "2013": 5000.0, "2014": 6000, "2015": 7000.0, "2016": 8000, "2017": 9000, "2018": 10500.0, "2019": 11000, "2020": 12500, "2021": 14000, "2022": 17000, "2023": 19500, "2024": 22000}}, {"make": "HYUNDAI", "model": "SONATA", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3400, "2012": 3600, "2013": 3800, "2014": 4100, "2015": 4300, "2016": 5100.0, "2017": 5800.0, "2018": 6400, "2019": 7000, "2020": 8300, "2021": 9000, "2022": 10500, "2023": 13000, "2024": 15000}}, {"make": "HYUNDAI", "model": "SONATA", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3400, "2012": 3600, "2013": 3800, "2014": 4100, "2015": 4600, "2016": 5100, "2017": 5800, "2018": 6400.0, "2019": 7000, "2020": 8300, "2021": 9000, "2022": 10500, "2023": 13000, "2024": 15000}}, {"make": "HYUNDAI", "model": "SONATA", "fuel": "гібрид", "currency": "USD", "prices": {"2013": 4100, "2014": 4600, "2015": 5100, "2016": 5600.0, "2017": 6500, "2018": 8500, "2019": 11000, "2020": 13000, "2021": 14500, "2022": 16000, "2023": 18000, "2024": 20000}}, {"make": "HYUNDAI", "model": "TUCSON", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3600, "2012": 3800, "2013": 4600, "2014": 5500, "2015": 6000.0, "2016": 6500, "2017": 7500, "2018": 8900.0, "2019": 10000, "2020": 10500.0, "2021": 11500.0, "2022": 13000.0, "2023": 16500, "2024": 18000}}, {"make": "HYUNDAI", "model": "TUCSON", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3600, "2012": 3800, "2013": 4600, "2014": 5500, "2015": 6000.0, "2016": 6500, "2017": 7500, "2018": 8900.0, "2019": 10000, "2020": 10500.0, "2021": 11500.0, "2022": 13000.0, "2023": 16500, "2024": 18000}}, {"make": "KIA", "model": "CADENZA", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3400, "2012": 3500, "2013": 3800, "2014": 4200, "2015": 4600, "2016": 5200, "2017": 6000, "2018": 7000, "2019": 9000, "2020": 10000, "2021": 12000, "2022": 13000, "2023": 16000}}, {"make": "KIA", "model": "CADENZA", "fuel": "дизель", "currency": "USD", "prices": {"2017": 6000, "2018": 7000, "2019": 9000, "2020": 10500, "2021": 14000, "2022": 15000}}, {"make": "KIA", "model": "CARENS", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3500, "2012": 3600, "2013": 3800, "2014": 4200, "2015": 5000, "2016": 5600.0, "2017": 7400, "2018": 8500.0, "2019": 9500.0, "2020": 11500.0}}, {"make": "KIA", "model": "CARENS", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3500, "2012": 3600, "2013": 3800, "2014": 4200, "2015": 5000, "2016": 5600.0, "2017": 7400, "2018": 8500.0, "2019": 9500.0, "2020": 11500.0}}, {"make": "KIA", "model": "CARNIVAL", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3700, "2012": 4000, "2013": 4500, "2014": 5000, "2015": 5500, "2016": 7000, "2017": 8000, "2018": 8500, "2019": 9500, "2020": 11000, "2021": 13000, "2022": 15500, "2023": 19000, "2024": 21000}}, {"make": "KIA", "model": "CARNIVAL", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3200, "2012": 3500, "2013": 3700, "2014": 4000, "2015": 5300, "2016": 6500.0, "2017": 7000, "2018": 7500, "2019": 8500, "2020": 10000, "2021": 12000, "2022": 14500, "2023": 18000, "2024": 20000}}, {"make": "KIA", "model": "CEED", "fuel": "бензин", "currency": "USD", "prices": {"2015": 3800, "2016": 4000.0, "2017": 5600, "2018": 6400, "2019": 6800, "2020": 7300.0, "2021": 8200, "2022": 9300.0, "2023": 11600, "2024": 13000}}, {"make": "KIA", "model": "CEED", "fuel": "дизель", "currency": "USD", "prices": {"2015": 3800, "2016": 4000.0, "2017": 5600, "2018": 6400, "2019": 6800, "2020": 7300.0, "2021": 8200, "2022": 9300.0, "2023": 11600, "2024": 13000}}, {"make": "KIA", "model": "K3", "fuel": "бензин", "currency": "USD", "prices": {"2015": 3800, "2016": 4000.0, "2017": 5600, "2018": 6400, "2019": 6800, "2020": 7300.0, "2021": 8200, "2022": 9000, "2023": 10000, "2024": 12000}}, {"make": "KIA", "model": "K3", "fuel": "дизель", "currency": "USD", "prices": {"2015": 3800, "2016": 4000.0, "2017": 5600, "2018": 6400, "2019": 6800, "2020": 7300.0, "2021": 8200, "2022": 9000, "2023": 10000, "2024": 12000}}, {"make": "KIA", "model": "K5", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3300, "2012": 3500, "2013": 3700, "2014": 4000, "2015": 4300, "2016": 4500, "2017": 5100.0, "2018": 5800.0, "2019": 6600.0, "2020": 7500, "2021": 8500, "2022": 10000, "2023": 12600.0, "2024": 14000}}, {"make": "KIA", "model": "K5", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3300, "2012": 3500, "2013": 3700, "2014": 4000, "2015": 4300, "2016": 4600, "2017": 5100.0, "2018": 5800.0, "2019": 6600.0, "2020": 7500, "2021": 8500, "2022": 10000, "2023": 12600.0, "2024": 14000}}, {"make": "KIA", "model": "K5", "fuel": "гібрид", "currency": "USD", "prices": {"2013": 4000, "2014": 4600, "2015": 5000.0, "2016": 5700.0, "2017": 6600, "2018": 9000, "2019": 11000, "2020": 13000, "2021": 14500, "2022": 16000, "2023": 19000, "2024": 21000}}, {"make": "KIA", "model": "K7", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3400, "2012": 3500, "2013": 3800, "2014": 4200, "2015": 4600, "2016": 5200, "2017": 6000, "2018": 7000, "2019": 9000, "2020": 10000, "2021": 12000, "2022": 13000, "2023": 16000}}, {"make": "KIA", "model": "K7", "fuel": "дизель", "currency": "USD", "prices": {"2017": 6000, "2018": 7000, "2019": 9000, "2020": 10500, "2021": 14000, "2022": 15000}}, {"make": "KIA", "model": "K9 / QUORIS", "fuel": "бензин", "currency": "USD", "prices": {"2014": 6400, "2015": 7000, "2016": 7600, "2017": 9000, "2018": 11000, "2019": 12000, "2020": 13500, "2021": 16500, "2022": 19000, "2023": 23000, "2024": 30000}}, {"make": "KIA", "model": "K9 / QUORIS", "fuel": "дизель", "currency": "USD", "prices": {"2014": 6400, "2015": 7000, "2016": 7600, "2017": 9000, "2018": 11000, "2019": 12000, "2020": 13500, "2021": 16500, "2022": 19000, "2023": 23000, "2024": 30000}}, {"make": "KIA", "model": "MOHAVE", "fuel": "бензин", "currency": "USD", "prices": {"2011": 4500, "2012": 4600, "2013": 6000.0, "2014": 7000.0, "2015": 8000, "2016": 9000, "2017": 10000, "2018": 11000, "2019": 13000, "2020": 16000, "2021": 19000, "2022": 22000, "2023": 27000, "2024": 30000}}, {"make": "KIA", "model": "MOHAVE", "fuel": "дизель", "currency": "USD", "prices": {"2011": 4500, "2012": 4600, "2013": 6000.0, "2014": 7000.0, "2015": 8000, "2016": 9000, "2017": 10000, "2018": 11000, "2019": 13000, "2020": 16000, "2021": 19000, "2022": 22000, "2023": 27000, "2024": 30000}}, {"make": "KIA", "model": "MORNING", "fuel": "бензин", "currency": "USD", "prices": {"2011": 2500, "2012": 2800, "2013": 3000, "2014": 3100, "2015": 3300, "2016": 4100, "2017": 4400.0, "2018": 4800.0, "2019": 5100.0, "2020": 5500, "2021": 6500, "2022": 7000, "2023": 8500, "2024": 9500}}, {"make": "KIA", "model": "MORNING", "fuel": "дизель", "currency": "USD", "prices": {"2011": 2500, "2012": 2800, "2013": 3000, "2014": 3100, "2015": 3300, "2016": 4100, "2017": 4400.0, "2018": 4800.0, "2019": 5100.0, "2020": 5500, "2021": 6500, "2022": 7000, "2023": 8500, "2024": 9500}}, {"make": "KIA", "model": "NIRO", "fuel": "бензин", "currency": "USD", "prices": {"2018": 8000, "2019": 9100, "2020": 12000, "2021": 14000, "2022": 16000, "2023": 18000, "2024": 21000}}, {"make": "KIA", "model": "NIRO", "fuel": "гібрид", "currency": "USD", "prices": {"2019": 9500, "2020": 12000, "2021": 14000, "2022": 16000, "2023": 18000, "2024": 21000}}, {"make": "KIA", "model": "OPTIMA", "fuel": "бензин", "currency": "USD", "prices": {"2016": 4500, "2017": 5100.0, "2018": 5800.0, "2019": 6600.0, "2020": 7500, "2021": 8500, "2022": 10000, "2023": 12600.0, "2024": 14000}}, {"make": "KIA", "model": "OPTIMA", "fuel": "дизель", "currency": "USD", "prices": {"2016": 4500, "2017": 5100.0, "2018": 5800.0, "2019": 6600.0, "2020": 7500, "2021": 8500, "2022": 10000, "2023": 12600.0, "2024": 14000}}, {"make": "KIA", "model": "OPTIMA", "fuel": "гібрид", "currency": "USD", "prices": {"2014": 4500, "2015": 5000.0, "2016": 5700.0, "2017": 6600, "2018": 9000, "2019": 11000, "2020": 13000, "2021": 14500, "2022": 16000, "2023": 19000, "2024": 21000}}, {"make": "KIA", "model": "SORENTO", "fuel": "бензин", "currency": "USD", "prices": {"2012": 4500, "2013": 5000.0, "2014": 6000, "2015": 7000.0, "2016": 8000, "2017": 8500, "2018": 10000, "2019": 10500, "2020": 12000, "2021": 13500, "2022": 16500, "2023": 19000, "2024": 21000}}, {"make": "KIA", "model": "SORENTO", "fuel": "дизель", "currency": "USD", "prices": {"2012": 4500, "2013": 5000.0, "2014": 6000, "2015": 7000.0, "2016": 8000, "2017": 8500, "2018": 10000, "2019": 10500, "2020": 12000, "2021": 13500, "2022": 16500, "2023": 19000, "2024": 21000}}, {"make": "KIA", "model": "SOUL", "fuel": "бензин", "currency": "USD", "prices": {"2011": 3500, "2012": 3600, "2013": 4100, "2014": 4400, "2015": 4900.0, "2016": 6500.0, "2017": 7800, "2018": 8800.0, "2019": 9100, "2020": 10600.0, "2021": 11600, "2022": 14000, "2023": 17500}}, {"make": "KIA", "model": "SOUL", "fuel": "дизель", "currency": "USD", "prices": {"2011": 3500, "2012": 3600, "2013": 4100, "2014": 4400, "2015": 4900.0, "2016": 6500.0, "2017": 7800, "2018": 8800.0, "2019": 9100, "2020": 10600.0, "2021": 11600, "2022": 14000, "2023": 17500}}, {"make": "KIA", "model": "SPORTAGE", "fuel": "бензин", "currency": "USD", "prices": {"2012": 4200, "2013": 4300, "2014": 5000, "2015": 6500.0, "2016": 7000.0, "2017": 7800, "2018": 8800, "2019": 9100.0, "2020": 10000, "2021": 11000, "2022": 12000, "2023": 15000, "2024": 17000}}, {"make": "KIA", "model": "SPORTAGE", "fuel": "дизель", "currency": "USD", "prices": {"2012": 4200, "2013": 4300, "2014": 5000, "2015": 6500.0, "2016": 7000.0, "2017": 7800, "2018": 8800, "2019": 9100.0, "2020": 10000, "2021": 11000, "2022": 12000, "2023": 15000, "2024": 17000}}, {"make": "KIA", "model": "STONIC", "fuel": "бензин", "currency": "USD", "prices": {"2020": 7500, "2021": 9000, "2022": 10000, "2023": 12500}}, {"make": "KIA", "model": "STONIC", "fuel": "дизель", "currency": "USD", "prices": {"2020": 7500, "2021": 9000, "2022": 10000, "2023": 12500}}, {"make": "SAMSUNG / RENAULT", "model": "SM5", "fuel": "бензин", "currency": "USD", "prices": {"2011": 2800, "2012": 3100, "2013": 3400, "2014": 3600, "2015": 3800, "2016": 4100.0, "2017": 4400, "2018": 4900.0, "2019": 5600.0, "2020": 6100.0, "2021": 8500.0}}, {"make": "SAMSUNG / RENAULT", "model": "SM5", "fuel": "дизель", "currency": "USD", "prices": {"2011": 2800, "2012": 3100, "2013": 3400, "2014": 3600, "2015": 3800, "2016": 4100.0, "2017": 4400, "2018": 4900.0, "2019": 5600.0, "2020": 6100.0, "2021": 8500.0}}, {"make": "SAMSUNG / RENAULT", "model": "SM6", "fuel": "бензин", "currency": "USD", "prices": {"2017": 5100, "2018": 5700, "2019": 6200, "2020": 6800, "2021": 7600, "2022": 8800, "2023": 11000, "2024": 13000}}, {"make": "SAMSUNG / RENAULT", "model": "SM6", "fuel": "дизель", "currency": "USD", "prices": {"2017": 5100, "2018": 5700, "2019": 6200, "2020": 6800, "2021": 7600, "2022": 8800, "2023": 11000, "2024": 13000}}, {"make": "SAMSUNG / RENAULT", "model": "QM6", "fuel": "бензин", "currency": "USD", "prices": {"2018": 7600, "2019": 8000, "2020": 8600, "2021": 9400, "2022": 10200, "2023": 12000, "2024": 15000}}, {"make": "SAMSUNG / RENAULT", "model": "QM6", "fuel": "дизель", "currency": "USD", "prices": {"2018": 7600, "2019": 8000, "2020": 8600, "2021": 9400, "2022": 10200, "2023": 12000, "2024": 15000}}, {"make": "VOLKSWAGEN", "model": "E-GOLF", "fuel": "електро", "currency": "USD", "prices": {"2015": 8000, "2016": 8500, "2017": 9000, "2018": 10000, "2019": 10500, "2020": 12000, "2021": 13000, "2022": 16000}}, {"make": "VOLKSWAGEN", "model": "E-UP", "fuel": "електро", "currency": "USD", "prices": {"2014": 6500, "2015": 7000, "2016": 7600, "2017": 8200, "2018": 9000, "2019": 9500, "2020": 10000, "2021": 11000, "2022": 12000, "2023": 14000, "2024": 17000, "2025": 20000}}, {"make": "VOLKSWAGEN", "model": "ID.3", "fuel": "електро", "currency": "USD", "prices": {"2021": 13000, "2022": 14000, "2023": 15000, "2024": 16000, "2025": 17000, "2026": 19000}}, {"make": "VOLKSWAGEN", "model": "ID.4", "fuel": "електро", "currency": "USD", "prices": {"2021": 14500, "2022": 15500, "2023": 16500, "2024": 18000, "2025": 23500, "2026": 25000}}, {"make": "VOLKSWAGEN", "model": "ID.5", "fuel": "електро", "currency": "USD", "prices": {"2023": 21000, "2024": 23500, "2025": 26000, "2026": 28000}}, {"make": "VOLKSWAGEN", "model": "ID.6", "fuel": "електро", "currency": "USD", "prices": {"2022": 21000, "2023": 22000, "2024": 24500, "2025": 26500, "2026": 28500}}, {"make": "VOLKSWAGEN", "model": "ID.7", "fuel": "електро", "currency": "USD", "prices": {"2024": 28000, "2025": 30000, "2026": 32000}}, {"make": "VOLKSWAGEN", "model": "ID.UNYX", "fuel": "електро", "currency": "USD", "prices": {"2025": 24500, "2026": 26500}}, {"make": "BYD", "model": "ID.UNYX", "fuel": "електро", "currency": "USD", "prices": {"2024": 11500, "2025": 12000, "2026": 13500}}, {"make": "BYD", "model": "E2", "fuel": "електро", "currency": "USD", "prices": {"2022": 8000, "2023": 10000, "2024": 11500, "2025": 13000, "2026": 15000}}, {"make": "BYD", "model": "SEA LION 05", "fuel": "електро", "currency": "USD", "prices": {"2026": 18000}}, {"make": "BYD", "model": "SEA LION 06", "fuel": "електро", "currency": "USD", "prices": {"2025": 21500, "2026": 22500}}, {"make": "BYD", "model": "SEA LION 07", "fuel": "електро", "currency": "USD", "prices": {"2025": 25500, "2026": 26500}}, {"make": "BYD", "model": "SEAL 06 GT", "fuel": "електро", "currency": "USD", "prices": {"2025": 22500, "2026": 25000}}, {"make": "BYD", "model": "Song L", "fuel": "електро", "currency": "USD", "prices": {"2024": 22500, "2025": 25500, "2026": 28000}}, {"make": "BYD", "model": "SONG PLUS", "fuel": "електро", "currency": "USD", "prices": {"2022": 15000, "2023": 16000, "2024": 18000, "2025": 21500, "2026": 23000}}, {"make": "BYD", "model": "TANG", "fuel": "електро", "currency": "USD", "prices": {"2020": 15000, "2021": 18000, "2022": 20000, "2023": 22000, "2024": 26000, "2025": 31000, "2026": 33000}}, {"make": "BYD", "model": "TANG L", "fuel": "електро", "currency": "USD", "prices": {"2026": 37500}}, {"make": "BYD", "model": "Yuan", "fuel": "електро", "currency": "USD", "prices": {"2022": 10000, "2023": 13000, "2024": 16000, "2025": 18500, "2026": 20500}}, {"make": "BYD", "model": "Yuan UP / ATTO 2", "fuel": "електро", "currency": "USD", "prices": {"2025": 17000, "2026": 19000}}, {"make": "NISSAN", "model": "ARIYA", "fuel": "електро", "currency": "USD", "prices": {"2023": 18000, "2024": 20000, "2025": 25000, "2026": 33000}}, {"make": "NISSAN", "model": "E-NV200", "fuel": "електро", "currency": "USD", "prices": {"2015": 9000, "2016": 10000, "2017": 11000, "2018": 12000, "2019": 13000, "2020": 15500, "2021": 17000, "2022": 18500}}, {"make": "NISSAN", "model": "LEAF", "fuel": "електро", "currency": "USD", "prices": {"2011": 3000, "2012": 3500, "2013": 4000, "2014": 4500, "2015": 5000, "2016": 5500, "2017": 6000, "2018": 7000, "2019": 8000, "2020": 9000, "2021": 10000, "2022": 11000, "2023": 13000, "2024": 15000, "2025": 17000, "2026": 25000}}, {"make": "KIA", "model": "E-NIRO", "fuel": "електро", "currency": "USD", "prices": {"2019": 12000, "2020": 13500, "2021": 15500, "2022": 16500, "2023": 18000, "2024": 21500, "2025": 25000, "2026": 32500}}, {"make": "KIA", "model": "E-SOUL", "fuel": "електро", "currency": "USD", "prices": {"2015": 8000, "2016": 8500, "2017": 9000, "2018": 10000, "2019": 11000, "2020": 13000, "2021": 15000, "2022": 16000, "2023": 17500, "2024": 21000, "2025": 23500, "2026": 27500}}, {"make": "KIA", "model": "EV5", "fuel": "електро", "currency": "USD", "prices": {"2024": 20000, "2025": 25000, "2026": 27000}}, {"make": "KIA", "model": "EV6", "fuel": "електро", "currency": "USD", "prices": {"2022": 23000, "2023": 25000, "2024": 27000, "2025": 30000, "2026": 35000}}, {"make": "HYUNDAI", "model": "IONIQ", "fuel": "електро", "currency": "USD", "prices": {"2017": 11000, "2018": 12000, "2019": 13000, "2020": 15000, "2021": 16000}}, {"make": "HYUNDAI", "model": "IONIQ 5", "fuel": "електро", "currency": "USD", "prices": {"2022": 17000, "2023": 18000, "2024": 24000, "2025": 28000, "2026": 35000}}, {"make": "HYUNDAI", "model": "IONIQ 6", "fuel": "електро", "currency": "USD", "prices": {"2023": 23000, "2024": 26000, "2025": 30000, "2026": 36000}}, {"make": "HYUNDAI", "model": "KONA", "fuel": "електро", "currency": "USD", "prices": {"2019": 13000, "2020": 14000, "2021": 15000, "2022": 16000, "2023": 17000, "2024": 23000, "2025": 27000, "2026": 33000}}, {"make": "AUDI", "model": "E-TRON 50", "fuel": "електро", "currency": "USD", "prices": {"2020": 19500, "2021": 21000, "2022": 22000, "2023": 25000, "2024": 35000}}, {"make": "AUDI", "model": "E-TRON 55", "fuel": "електро", "currency": "USD", "prices": {"2019": 21000, "2020": 23000, "2021": 26000, "2022": 28000, "2023": 30000, "2024": 35000, "2025": 49000, "2026": 69000}}, {"make": "AUDI", "model": "E-TRON GT", "fuel": "електро", "currency": "USD", "prices": {"2022": 39000, "2023": 45000, "2024": 51500, "2025": 57000, "2026": 80000}}, {"make": "AUDI", "model": "Q2 E-TRON", "fuel": "електро", "currency": "USD", "prices": {"2020": 11500, "2021": 12000, "2022": 13000, "2023": 15000}}, {"make": "AUDI", "model": "Q4 E-TRON", "fuel": "електро", "currency": "USD", "prices": {"2022": 20000, "2023": 23000, "2024": 26000, "2025": 30000, "2026": 33000}}, {"make": "AUDI", "model": "Q5 E-TRON", "fuel": "електро", "currency": "USD", "prices": {"2022": 24500, "2023": 27000, "2024": 30500, "2025": 33000, "2026": 38000}}, {"make": "AUDI", "model": "Q6 E-TRON", "fuel": "електро", "currency": "USD", "prices": {"2025": 45000, "2026": 52000}}, {"make": "AUDI", "model": "Q8", "fuel": "електро", "currency": "USD", "prices": {"2024": 45000, "2025": 55000, "2026": 65000}}, {"make": "AUDI", "model": "RS E-TRON GT", "fuel": "електро", "currency": "USD", "prices": {"2022": 51500, "2023": 55000, "2024": 66500, "2025": 75000, "2026": 110000}}, {"make": "AUDI", "model": "S6 e-tron", "fuel": "електро", "currency": "USD", "prices": {"2026": 80000}}, {"make": "AUDI", "model": "SQ6 e-tron", "fuel": "електро", "currency": "USD", "prices": {"2025": 72000, "2026": 82000}}, {"make": "AUDI", "model": "SQ8 E-TRON", "fuel": "електро", "currency": "USD", "prices": {"2024": 68000, "2025": 75000, "2026": 90000}}, {"make": "RENAULT", "model": "ZOE", "fuel": "електро", "currency": "USD", "prices": {"2014": 3000, "2015": 3500, "2016": 4000, "2017": 4500, "2018": 5000, "2019": 6000, "2020": 6500, "2021": 7500, "2022": 9000, "2023": 14000, "2024": 17000, "2025": 22500, "2026": 25000}}, {"make": "ZEEKR", "model": "001", "fuel": "електро", "currency": "USD", "prices": {"2022": 30000, "2023": 32000, "2024": 35000, "2025": 40000, "2026": 43500}}, {"make": "ZEEKR", "model": "007", "fuel": "електро", "currency": "USD", "prices": {"2024": 31000, "2025": 34500, "2026": 38000}}, {"make": "ZEEKR", "model": "009", "fuel": "електро", "currency": "USD", "prices": {"2025": 57000, "2026": 70000}}, {"make": "ZEEKR", "model": "7X", "fuel": "електро", "currency": "USD", "prices": {"2025": 36000, "2026": 38000}}, {"make": "ZEEKR", "model": "MIX", "fuel": "електро", "currency": "USD", "prices": {"2025": 39500, "2026": 42000}}, {"make": "ZEEKR", "model": "X", "fuel": "електро", "currency": "USD", "prices": {"2024": 25000, "2025": 27000, "2026": 32000}}, {"make": "ZEEKR", "model": "9X", "fuel": "електро", "currency": "USD", "prices": {"2026": 70000}}, {"make": "HONDA", "model": "E:NS1", "fuel": "електро", "currency": "USD", "prices": {"2023": 19000, "2024": 21000, "2025": 23000, "2026": 24000}}, {"make": "BMW", "model": "I3", "fuel": "електро", "currency": "USD", "prices": {"2014": 7000, "2015": 8000, "2016": 9000, "2017": 10000, "2018": 11000, "2019": 12000, "2020": 14000, "2021": 16000, "2022": 19000, "2023": 21000, "2024": 34000, "2025": 37000, "2026": 41000}}, {"make": "BMW", "model": "IX1", "fuel": "електро", "currency": "USD", "prices": {"2023": 24000, "2024": 29000, "2025": 31000, "2026": 33500}}, {"make": "BMW", "model": "iX3", "fuel": "електро", "currency": "USD", "prices": {"2021": 21000, "2022": 24000, "2023": 27000, "2024": 31500, "2025": 36500, "2026": 45000}}, {"make": "JAGUAR", "model": "I-PACE", "fuel": "електро", "currency": "USD", "prices": {"2019": 15500, "2020": 17500, "2021": 22000, "2022": 25000, "2023": 29000, "2024": 33000, "2025": 43000, "2026": 58000}}, {"make": "DENZA", "model": "D9", "fuel": "електро", "currency": "USD", "prices": {"2025": 40000, "2026": 47000}}, {"make": "DENZA", "model": "N7", "fuel": "електро", "currency": "USD", "prices": {"2024": 25000, "2025": 30000, "2026": 35500}}, {"make": "DENZA", "model": "Z9", "fuel": "електро", "currency": "USD", "prices": {"2025": 41000, "2026": 46000}}, {"make": "DENZA", "model": "Z9GT", "fuel": "електро", "currency": "USD", "prices": {"2025": 48000, "2026": 50000}}, {"make": "MERCEDES-BENZ", "model": "B250 e", "fuel": "електро", "currency": "USD", "prices": {"2015": 11000, "2016": 12000, "2017": 13000, "2018": 16000}}, {"make": "MERCEDES-BENZ", "model": "EQB 250", "fuel": "електро", "currency": "USD", "prices": {"2023": 25000, "2024": 30000, "2025": 40000, "2026": 45000}}, {"make": "OPEL", "model": "AMPERA-E", "fuel": "електро", "currency": "USD", "prices": {"2018": 11000, "2019": 12000, "2020": 13000, "2021": 14000}}];
 const MANUAL_KEY = "__MANUAL__";
-
 
 // Engine and battery capacity database by Model and Year
 const ENGINE_SPECS = {
@@ -1250,7 +2480,95 @@ const ENGINE_SPECS = {
   }
 };
 
+// Theme management (auto / light / dark)
+const THEME_KEY = 'ua_customs_theme';
+const btnThemeToggle = document.getElementById('btnThemeToggle');
+const themeToggleIcon = document.getElementById('themeToggleIcon');
+const metaThemeColor = document.getElementById('metaThemeColor');
+const metaAppleBar = document.getElementById('metaAppleBar');
+const themeOptionBtns = document.querySelectorAll('[data-theme-opt]');
+const darkMediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
+const THEME_ICONS = {
+  auto: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>',
+  light: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>',
+  dark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+};
+
+const THEME_LABELS = {
+  auto: 'Системна',
+  light: 'Світла',
+  dark: 'Темна'
+};
+
+function getThemePref() {
+  try {
+    const v = localStorage.getItem(THEME_KEY);
+    return (v === 'light' || v === 'dark' || v === 'auto') ? v : 'auto';
+  } catch (e) {
+    return 'auto';
+  }
+}
+
+function applyTheme(pref, persist = false) {
+  const validPref = (pref === 'light' || pref === 'dark' || pref === 'auto') ? pref : 'auto';
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, validPref); } catch (e) {}
+  }
+  const resolved = validPref === 'auto'
+    ? ((darkMediaQuery && darkMediaQuery.matches) ? 'dark' : 'light')
+    : validPref;
+
+  document.documentElement.setAttribute('data-theme', resolved);
+  document.documentElement.setAttribute('data-theme-pref', validPref);
+
+  if (metaThemeColor) {
+    metaThemeColor.setAttribute('content', resolved === 'dark' ? '#080d18' : '#f1f5f9');
+  }
+  if (metaAppleBar) {
+    metaAppleBar.setAttribute('content', resolved === 'dark' ? 'black-translucent' : 'default');
+  }
+  if (themeToggleIcon) {
+    themeToggleIcon.innerHTML = THEME_ICONS[validPref];
+  }
+  if (btnThemeToggle) {
+    btnThemeToggle.title = `Тема: ${THEME_LABELS[validPref]}`;
+    btnThemeToggle.setAttribute('aria-label', `Тема: ${THEME_LABELS[validPref]}. Натисніть, щоб змінити`);
+  }
+  themeOptionBtns.forEach(btn => {
+    const active = btn.getAttribute('data-theme-opt') === validPref;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
+applyTheme(getThemePref(), false);
+
+if (darkMediaQuery) {
+  const onSysThemeChange = () => {
+    if (getThemePref() === 'auto') applyTheme('auto', false);
+  };
+  if (darkMediaQuery.addEventListener) darkMediaQuery.addEventListener('change', onSysThemeChange);
+  else if (darkMediaQuery.addListener) darkMediaQuery.addListener(onSysThemeChange);
+}
+
+if (btnThemeToggle) {
+  btnThemeToggle.addEventListener('click', () => {
+    const cur = getThemePref();
+    const next = cur === 'auto' ? 'dark' : (cur === 'dark' ? 'light' : 'auto');
+    applyTheme(next, true);
+    showToast(`Тема: ${THEME_LABELS[next]}`);
+  });
+}
+
+themeOptionBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const opt = btn.getAttribute('data-theme-opt');
+    applyTheme(opt, true);
+  });
+});
+
+// DOM Elements
 const elMake = document.getElementById('carMake');
 const elModel = document.getElementById('carModel');
 const elFuel = document.getElementById('carFuel');
@@ -1264,6 +2582,8 @@ const elCur = document.getElementById('carCur');
 const elRoad = document.getElementById('roadToggle');
 const elCross = document.getElementById('crossRate');
 const elDot = document.getElementById('liveDot');
+const elAgeBadge = document.getElementById('ageBadge');
+const elChfPill = document.getElementById('chfRatePill');
 
 const elBadgeBroker = document.getElementById('badgeBroker');
 const elLblRoad = document.getElementById('lblRoad');
@@ -1277,22 +2597,38 @@ const elCfgBroker = document.getElementById('cfgBroker');
 const elCfgRoad = document.getElementById('cfgRoad');
 const elCfgHybridType = document.getElementById('cfgHybridType');
 const elCfgChfEur = document.getElementById('cfgChfEur');
+const btnResetChf = document.getElementById('btnResetChf');
 const elCfgAuto1StdFees = document.getElementById('cfgAuto1StdFees');
 const elCfgVatRate = document.getElementById('cfgVatRate');
 
-// New elements (Actual Cost)
+// Actual Cost elements
 const elActualToggle = document.getElementById('actualToggle');
 const elActualVal = document.getElementById('carActualVal');
 const elActualCur = document.getElementById('carActualCur');
 const elTransferToggle = document.getElementById('transferToggle');
 const elAuto1Toggle = document.getElementById('auto1Toggle');
 const elCopartToggle = document.getElementById('copartToggle');
+const elRowTransfer = document.getElementById('rowTransfer');
+const elRowAuto1 = document.getElementById('rowAuto1');
+const elRowCopart = document.getElementById('rowCopart');
 
 // VAT (Netto / Brutto) & Breakdown elements
 let taxMode = 'net';
 const elBtnTaxNet = document.getElementById('btnTaxNet');
 const elBtnTaxGross = document.getElementById('btnTaxGross');
 const elBreakdownList = document.getElementById('breakdownList');
+const elHeroPills = document.getElementById('heroPills');
+const elHeroCard = document.getElementById('heroTotalCard');
+const elFloatBar = document.getElementById('mobileFloatBar');
+const elFloatVal = document.getElementById('floatTotalVal');
+const elTotalEurEquiv = document.getElementById('totalEurEquiv');
+
+// Tax breakdown tiles
+const elLblDutyTile = document.getElementById('lblDutyTile');
+const elLblExciseTile = document.getElementById('lblExciseTile');
+const elValDutyEur = document.getElementById('valDutyEur');
+const elValExciseEur = document.getElementById('valExciseEur');
+const elValVatEur = document.getElementById('valVatEur');
 
 // Стандартні збори AUTO1 за замовчуванням (без разового купона Gutschein -150€):
 // Handling Fahrzeugdokumente (159€) + Fahrzeug Handling (299€) + Auktionsgebühr (1681€) + Handling 2nd Radsatz (29€) = 2168€
@@ -1327,7 +2663,7 @@ function readRate(el, fallback) {
   return (n >= 0.05 && n <= 10) ? n : fallback;
 }
 
-// Persistent Settings & Rates
+// Persistent Settings & Rates (keeps v8 keys so saved settings & garage stay intact!)
 const RATE_CACHE_KEY = 'ua_customs_minfin_lviv_rate';
 const RATE_CHF_CACHE_KEY = 'ua_customs_chf_eur_rate';
 const RATE_SRC_KEY = 'ua_customs_rate_source';
@@ -1407,14 +2743,37 @@ try {
   }
 } catch (e) {}
 
-// Modal helpers (including Escape key)
-function openModal(el) { if (el) el.classList.add('open'); }
-function closeModal(el) { if (el) el.classList.remove('open'); }
+// Modal helpers (including Escape key & body scroll lock)
+function syncBodyModalLock() {
+  const anyOpen = document.querySelectorAll('.modal-backdrop.open').length > 0;
+  document.body.classList.toggle('modal-open', anyOpen);
+  if (anyOpen && elFloatBar) elFloatBar.classList.remove('visible');
+  else if (!anyOpen) updateFloatBarVisibility();
+}
+
+function openModal(el) {
+  if (!el) return;
+  el.classList.add('open');
+  syncBodyModalLock();
+}
+
+function closeModal(el) {
+  if (!el) return;
+  el.classList.remove('open');
+  syncBodyModalLock();
+}
 
 const modalShare = document.getElementById('modalShare');
 const btnCloseShare = document.getElementById('btnCloseShare');
 
 if (btnOpenSettings) btnOpenSettings.addEventListener('click', () => openModal(modalSettings));
+if (elBadgeBroker) elBadgeBroker.addEventListener('click', () => openModal(modalSettings));
+if (elChfPill) {
+  elChfPill.addEventListener('click', () => {
+    openModal(modalSettings);
+    if (elCfgChfEur) setTimeout(() => elCfgChfEur.focus(), 220);
+  });
+}
 if (btnCloseSettings) btnCloseSettings.addEventListener('click', () => closeModal(modalSettings));
 if (modalSettings) {
   modalSettings.addEventListener('click', (e) => {
@@ -1443,6 +2802,15 @@ if (elCfgChfEur) {
   });
 }
 
+if (btnResetChf) {
+  btnResetChf.addEventListener('click', () => {
+    chfManuallyEdited = false;
+    saveSettings();
+    fetchOnlineCrossRate(true);
+    showToast('Курс CHF → EUR повернуто в авторежим');
+  });
+}
+
 elCross.addEventListener('input', () => {
   rateManuallyEdited = true;
   elDot.classList.remove('online');
@@ -1452,7 +2820,7 @@ elCross.addEventListener('input', () => {
 });
 
 function setAutoChfRate(chfToEur) {
-  if (rateManuallyEdited || chfManuallyEdited || !elCfgChfEur) return;
+  if (chfManuallyEdited || !elCfgChfEur) return;
   if (!Number.isFinite(chfToEur) || chfToEur < 0.5 || chfToEur > 2.0) return;
   const rounded = Math.round(chfToEur * 1000) / 1000;
   elCfgChfEur.value = rounded.toFixed(3);
@@ -1481,7 +2849,6 @@ async function fetchMinfinLvivRate() {
     'https://corsproxy.io/?' + encodeURIComponent(targetUrl)
   ];
 
-  // Try proxies sequentially with short timeout so it doesn't stall for 13+ seconds
   for (const pUrl of proxies) {
     try {
       const res = await fetchWithTimeout(pUrl, 2500);
@@ -1558,7 +2925,6 @@ async function fetchMarketEurUsdRate(allowChfUpdate = true) {
   return null;
 }
 
-// Fetch cross rate according to selected source without blocking on slow CORS proxies
 async function fetchOnlineCrossRate(force = false) {
   const seq = ++rateFetchSeq;
   if (force) {
@@ -1569,6 +2935,8 @@ async function fetchOnlineCrossRate(force = false) {
   }
   const elStatus = document.getElementById('rateStatusText');
   const mode = (elRateSource && elRateSource.value) || 'auto';
+
+  if (btnRefreshRate) btnRefreshRate.classList.add('spinning');
 
   try {
     const cached = JSON.parse(localStorage.getItem(RATE_CACHE_KEY));
@@ -1581,67 +2949,79 @@ async function fetchOnlineCrossRate(force = false) {
     elStatus.textContent = 'оновлення курсу...';
   }
 
+  const finishSpin = () => {
+    if (seq === rateFetchSeq && btnRefreshRate) btnRefreshRate.classList.remove('spinning');
+  };
+
   let found = null;
-  if (mode === 'minfin_lviv') {
-    found = await fetchMinfinLvivRate();
-    if (!found) found = await fetchNbuCrossRate(!force || !chfManuallyEdited);
-    if (!found) found = await fetchMarketEurUsdRate(!force || !chfManuallyEdited);
-  } else if (mode === 'nbu') {
-    found = await fetchNbuCrossRate(!force || !chfManuallyEdited);
-    if (!found) found = await fetchMarketEurUsdRate(!force || !chfManuallyEdited);
-  } else if (mode === 'ecb') {
-    found = await fetchMarketEurUsdRate(!force || !chfManuallyEdited);
-    if (!found) found = await fetchNbuCrossRate(!force || !chfManuallyEdited);
-  } else {
-    // 'auto': show fast API (NBU / ER-API) immediately, upgrade to Minfin Lviv if it arrives
-    const nbuPromise = fetchNbuCrossRate(true);
-    const mktPromise = fetchMarketEurUsdRate(true);
-    const mfPromise = fetchMinfinLvivRate();
+  try {
+    if (mode === 'minfin_lviv') {
+      found = await fetchMinfinLvivRate();
+      if (!found) found = await fetchNbuCrossRate(!force || !chfManuallyEdited);
+      if (!found) found = await fetchMarketEurUsdRate(!force || !chfManuallyEdited);
+    } else if (mode === 'nbu') {
+      found = await fetchNbuCrossRate(!force || !chfManuallyEdited);
+      if (!found) found = await fetchMarketEurUsdRate(!force || !chfManuallyEdited);
+    } else if (mode === 'ecb') {
+      found = await fetchMarketEurUsdRate(!force || !chfManuallyEdited);
+      if (!found) found = await fetchNbuCrossRate(!force || !chfManuallyEdited);
+    } else {
+      const nbuPromise = fetchNbuCrossRate(true);
+      const mktPromise = fetchMarketEurUsdRate(true);
+      const mfPromise = fetchMinfinLvivRate();
 
-    let gotAny = false;
-    let gotMinfin = false;
+      let gotAny = false;
+      let gotMinfin = false;
 
-    const handleResult = (res, isMinfin) => {
-      if (seq !== rateFetchSeq || rateManuallyEdited || !res || !(res.rate > 0)) return;
-      if (isMinfin) {
-        gotMinfin = true;
-        gotAny = true;
-        setOnlineRate(res.rate, res.label, true);
-      } else if (!gotMinfin && !gotAny) {
-        gotAny = true;
-        setOnlineRate(res.rate, res.label, true);
+      const handleResult = (res, isMinfin) => {
+        if (seq !== rateFetchSeq || rateManuallyEdited || !res || !(res.rate > 0)) return;
+        if (isMinfin) {
+          gotMinfin = true;
+          gotAny = true;
+          setOnlineRate(res.rate, res.label, true);
+        } else if (!gotMinfin && !gotAny) {
+          gotAny = true;
+          setOnlineRate(res.rate, res.label, true);
+        }
+      };
+
+      nbuPromise.then(r => handleResult(r, false));
+      mktPromise.then(r => handleResult(r, false));
+      mfPromise.then(r => handleResult(r, true));
+
+      await Promise.allSettled([nbuPromise, mktPromise]);
+      if (gotAny || seq !== rateFetchSeq) {
+        finishSpin();
+        return;
       }
-    };
-
-    nbuPromise.then(r => handleResult(r, false));
-    mktPromise.then(r => handleResult(r, false));
-    mfPromise.then(r => handleResult(r, true));
-
-    await Promise.allSettled([nbuPromise, mktPromise]);
-    if (gotAny || seq !== rateFetchSeq) return;
-    const mfFinal = await mfPromise;
-    if (mfFinal && seq === rateFetchSeq && !rateManuallyEdited) {
-      setOnlineRate(mfFinal.rate, mfFinal.label, true);
+      const mfFinal = await mfPromise;
+      if (mfFinal && seq === rateFetchSeq && !rateManuallyEdited) {
+        setOnlineRate(mfFinal.rate, mfFinal.label, true);
+        finishSpin();
+        return;
+      }
+      if (seq === rateFetchSeq && !rateManuallyEdited) {
+        elDot.classList.remove('online');
+        elDot.title = 'Не вдалося отримати онлайн-курс (можна ввести вручну)';
+        if (elStatus) elStatus.textContent = 'не вдалося · введіть вручну';
+      }
+      finishSpin();
       return;
     }
-    if (seq === rateFetchSeq && !rateManuallyEdited) {
-      elDot.classList.remove('online');
-      elDot.title = 'Не вдалося отримати онлайн-курс (можна ввести вручну)';
-      if (elStatus) elStatus.textContent = 'не вдалося · введіть вручну';
+
+    if (seq !== rateFetchSeq) return;
+    if (found && found.rate > 0) {
+      setOnlineRate(found.rate, found.label, true);
+      return;
     }
-    return;
-  }
 
-  if (seq !== rateFetchSeq) return;
-  if (found && found.rate > 0) {
-    setOnlineRate(found.rate, found.label, true);
-    return;
-  }
-
-  elDot.classList.remove('online');
-  elDot.title = 'Не вдалося отримати онлайн-курс (можна ввести вручну)';
-  if (elStatus && !rateManuallyEdited) {
-    elStatus.textContent = 'не вдалося · введіть вручну';
+    elDot.classList.remove('online');
+    elDot.title = 'Не вдалося отримати онлайн-курс (можна ввести вручну)';
+    if (elStatus && !rateManuallyEdited) {
+      elStatus.textContent = 'не вдалося · введіть вручну';
+    }
+  } finally {
+    finishSpin();
   }
 }
 
@@ -1717,7 +3097,6 @@ uniqueMakes.forEach(m => {
   elMake.appendChild(opt);
 });
 
-// Add manual option at the very end
 const manualOpt = document.createElement('option');
 manualOpt.value = MANUAL_KEY;
 manualOpt.textContent = "➕ Ввести авто вручну";
@@ -1766,12 +3145,11 @@ function syncCarDetails() {
 
   const isCopartActive = !!(elActualToggle && elActualToggle.checked && elCopartToggle && elCopartToggle.checked);
   if (!isCopartActive) {
-    elCur.value = item.currency; // EV is USD ($), Korean is USD ($), European ICE is EUR (€)
+    elCur.value = item.currency;
   } else {
     copartCarChanged = true;
   }
 
-  // Populate years
   const years = Object.keys(item.prices).map(Number).sort((a, b) => b - a);
   populateYears(years, null);
 
@@ -1779,7 +3157,6 @@ function syncCarDetails() {
   syncPrice();
 }
 
-// Populate the popup select for Engine Capacity / Battery Capacity
 function updateCapacityOptions() {
   const selMake = elMake.value;
   const selModel = elModel.value;
@@ -1804,7 +3181,6 @@ function updateCapacityOptions() {
     }
   }
 
-  // Fallbacks if not explicitly listed in ENGINE_SPECS
   if (!options || options.length === 0) {
     if (selFuel === 'електро') {
       options = [
@@ -1839,7 +3215,6 @@ function updateCapacityOptions() {
     elCapSelect.appendChild(opt);
   });
 
-  // Manual custom entry option
   const customOpt = document.createElement('option');
   customOpt.value = "custom";
   customOpt.textContent = "✏️ Ввести інше число вручну...";
@@ -1919,8 +3294,6 @@ function recalc() {
   if (!useCopart && copartWasActive) {
     elVal.readOnly = false;
     elCur.disabled = false;
-    elVal.style.background = '#fff';
-    elCur.style.background = '#fff';
     if (copartCarChanged && elMake.value !== MANUAL_KEY) {
       const restoredItem = findCarItem(elMake.value, elModel.value, elFuel.value);
       const yr = parseInt(elYear.value);
@@ -1940,20 +3313,16 @@ function recalc() {
   }
   copartWasActive = useCopart;
 
-  // Якщо активовано Copart.de — митна вартість береться від фактичної вартості (лише з Copart)
+  // Rely on CSS :disabled / [readonly] instead of inline background colors so dark theme works seamlessly
   if (useCopart) {
     elVal.value = rawActualInput;
     elCur.value = curActualInput;
     elVal.readOnly = true;
     elCur.disabled = true;
-    elVal.style.background = '#f1f5f9';
-    elCur.style.background = '#f1f5f9';
     if (elCustomsLbl) elCustomsLbl.textContent = 'Митна вартість (= фактична Copart.de)';
   } else {
     elVal.readOnly = false;
     elCur.disabled = false;
-    elVal.style.background = '#fff';
-    elCur.style.background = '#fff';
     if (elCustomsLbl) elCustomsLbl.textContent = 'Митна вартість';
   }
 
@@ -1963,6 +3332,13 @@ function recalc() {
   const cap = getSelectedCapacity();
   const rawVal = readNonNeg(elVal, 0);
   const cur = elCur.value;
+
+  // Highlight CHF pill when CHF is selected in either currency selector
+  if (elChfPill) {
+    elChfPill.textContent = `CHF/€ ${chfToEur.toFixed(3)}`;
+    const chfUsed = cur === 'CHF' || (useActual && curActualInput === 'CHF');
+    elChfPill.classList.toggle('active', chfUsed);
+  }
 
   // Dynamic broker and road values
   const customBroker = readNonNeg(elCfgBroker, 0);
@@ -1976,32 +3352,39 @@ function recalc() {
   let dutyEur = 0;
   let exciseEur = 0;
   let vatEur = 0;
+  let dutyPctLabel = 'Мито 10%';
+  let exciseLabel = 'Акциз';
   // пп. 215.3.5-1 ПКУ: кількість повних календарних років із року, наступного за роком виробництва (від 1 до 15)
   const kAge = Math.max(1, Math.min(15, currentYear - year - 1));
 
-  // --- ТОЧНИЙ РОЗРАХУНОК ЗА ТИПАМИ ДВИГУНІВ ---
   if (fuel === 'електро') {
     dutyEur = 0;
     exciseEur = 1.0 * cap;
     vatEur = 0.20 * (valEur + dutyEur + exciseEur);
+    dutyPctLabel = 'Мито 0%';
+    exciseLabel = '1€/кВт·год';
   } else if (fuel === 'гібрид') {
-    const hybridType = elCfgHybridType.value; // 'hev' або 'series'
+    const hybridType = elCfgHybridType.value;
     dutyEur = 0.10 * valEur;
     if (hybridType === 'series') {
       exciseEur = 100.0;
+      exciseLabel = 'Акциз (посл.)';
     } else {
       const rate = cap <= 3000 ? 50 : 100;
       exciseEur = rate * (cap / 1000) * kAge;
+      exciseLabel = `Акциз (×${kAge})`;
     }
     vatEur = 0.20 * (valEur + dutyEur + exciseEur);
   } else if (fuel === 'дизель/електро') {
-    const hybridType = elCfgHybridType.value; // 'hev' або 'series'
+    const hybridType = elCfgHybridType.value;
     dutyEur = 0.10 * valEur;
     if (hybridType === 'series') {
       exciseEur = 100.0;
+      exciseLabel = 'Акциз (посл.)';
     } else {
       const rate = cap <= 3500 ? 75 : 150;
       exciseEur = rate * (cap / 1000) * kAge;
+      exciseLabel = `Акциз (×${kAge})`;
     }
     vatEur = 0.20 * (valEur + dutyEur + exciseEur);
   } else if (fuel === 'бензин') {
@@ -2009,12 +3392,33 @@ function recalc() {
     const rate = cap <= 3000 ? 50 : 100;
     exciseEur = rate * (cap / 1000) * kAge;
     vatEur = 0.20 * (valEur + dutyEur + exciseEur);
+    exciseLabel = `Акциз (×${kAge})`;
   } else if (fuel === 'дизель') {
     dutyEur = 0.10 * valEur;
     const rate = cap <= 3500 ? 75 : 150;
     exciseEur = rate * (cap / 1000) * kAge;
     vatEur = 0.20 * (valEur + dutyEur + exciseEur);
+    exciseLabel = `Акциз (×${kAge})`;
   }
+
+  if (elAgeBadge) {
+    if (fuel === 'електро') {
+      elAgeBadge.textContent = 'Електро · 0% мито';
+      elAgeBadge.classList.add('ev');
+    } else if ((fuel === 'гібрид' || fuel === 'дизель/електро') && elCfgHybridType.value === 'series') {
+      elAgeBadge.textContent = 'Посл. гібрид · 100€';
+      elAgeBadge.classList.remove('ev');
+    } else {
+      elAgeBadge.textContent = `${year} р. · k = ${kAge}`;
+      elAgeBadge.classList.remove('ev');
+    }
+  }
+
+  if (elLblDutyTile) elLblDutyTile.textContent = dutyPctLabel;
+  if (elLblExciseTile) elLblExciseTile.textContent = exciseLabel;
+  if (elValDutyEur) elValDutyEur.textContent = Math.round(dutyEur).toLocaleString('uk-UA') + ' €';
+  if (elValExciseEur) elValExciseEur.textContent = Math.round(exciseEur).toLocaleString('uk-UA') + ' €';
+  if (elValVatEur) elValVatEur.textContent = Math.round(vatEur).toLocaleString('uk-UA') + ' €';
 
   const customsTaxEur = dutyEur + exciseEur + vatEur;
   const customsTaxUsd = customsTaxEur * eurToUsd;
@@ -2035,6 +3439,10 @@ function recalc() {
   let copartFeesEur = 0;
   let copartTotalUsd = 0;
 
+  if (elRowTransfer) elRowTransfer.classList.toggle('is-active', useTransfer);
+  if (elRowAuto1) elRowAuto1.classList.toggle('is-active', useAuto1);
+  if (elRowCopart) elRowCopart.classList.toggle('is-active', useCopart);
+
   if (useActual) {
     if (elActualWrapper) elActualWrapper.style.display = 'block';
     if (elActualLbl) {
@@ -2048,7 +3456,6 @@ function recalc() {
     const actualEur = curActual === 'EUR' ? rawActual : (curActual === 'CHF' ? rawActual * chfToEur : rawActual / eurToUsd);
     actualCostUsd = curActual === 'USD' ? rawActual : (curActual === 'CHF' ? rawActual * chfToEur * eurToUsd : rawActual * eurToUsd);
 
-    // 2% комісія за переказ коштів від фактичної ціни (лише якщо увімкнено тумблер)
     const transferFeeOrig = useTransfer ? (rawActual * 0.02) : 0;
     transferFeeUsd = useTransfer ? (actualCostUsd * 0.02) : 0;
     const curSymbol = curActual === 'EUR' ? '€' : (curActual === 'CHF' ? 'CHF' : '$');
@@ -2057,10 +3464,7 @@ function recalc() {
       elTransferFeeVal.textContent = Math.round(transferFeeOrig).toLocaleString('uk-UA') + ' ' + curSymbol;
     }
 
-    // Логіка Auto1 (нараховується лише при фактичній ставці > 0):
-    // Фактична вартість = фінальна ставка на AUTO1 (аукціонний збір уже в ставці).
-    // Поверх фінальної ставки додаються збори за обробку з проформи (159€ документи + 299€ авто = 458€)
-    // та додаткові витрати (1% + 100$ + 350$).
+    // AUTO1 logic (applied only when bid > 0):
     const hasAuto1Amount = useAuto1 && actualEur > 0;
     auto1HandlingEur = hasAuto1Amount ? (159 + 299) : 0;
     const auto1HandlingUsd = auto1HandlingEur * eurToUsd;
@@ -2069,14 +3473,14 @@ function recalc() {
     if (elAuto1Sub) {
       if (!useAuto1) elAuto1Sub.textContent = 'Вимкнено — логіка аукціону не застосовується';
       else if (actualEur <= 0) elAuto1Sub.textContent = 'Введіть фінальну ставку AUTO1 для розрахунку комісії';
-      else elAuto1Sub.textContent = `Ставка вже з аукціоном + збори ${auto1HandlingEur}€ (159€+299€) + 1% + 100$ + 350$`;
+      else elAuto1Sub.textContent = `Збори ${auto1HandlingEur}€ (159€+299€) + 1% + 100$ + 350$`;
     }
     if (elAuto1FeeVal) {
       elAuto1FeeVal.style.display = useAuto1 ? 'inline' : 'none';
       elAuto1FeeVal.textContent = Math.round(auto1TotalUsd).toLocaleString('uk-UA') + ' $';
     }
 
-    // Логіка Copart.de (Käufergebühr + 45€ видача + 25€ док. + онлайн-ставка):
+    // Copart.de logic (Käufergebühr + 45€ retrieval + 25€ docs + virtual bid):
     if (useCopart && actualEur > 0) {
       let buyerFeeEur = 0;
       if (actualEur < 100) buyerFeeEur = 1;
@@ -2158,8 +3562,10 @@ function recalc() {
   }
 
   const elHeroSub = document.getElementById('heroSub');
+  const elHeroTitle = document.getElementById('heroTitle');
+  if (elHeroTitle) elHeroTitle.textContent = useActual ? 'Разом під ключ' : 'Фінальна вартість';
   if (elHeroSub) {
-    elHeroSub.textContent = useActual ? 'Разом під ключ (у Доларах США)' : 'Розмитнення + витрати (у Доларах США)';
+    elHeroSub.textContent = useActual ? 'Авто + розмитнення + витрати (USD)' : 'Розмитнення + витрати (USD)';
   }
 
   const currentTaxMode = (elBtnTaxGross && elBtnTaxGross.classList.contains('active')) ? 'gross' : taxMode;
@@ -2183,6 +3589,9 @@ function recalc() {
     hasAuto1: useAuto1,
     hasCopart: useCopart,
     customsTotalUsd: Math.round(customsTaxUsd),
+    dutyEur: Math.round(dutyEur),
+    exciseEur: Math.round(exciseEur),
+    vatEur: Math.round(vatEur),
     brokerUsd: Math.round(brokerUsd),
     roadUsd: Math.round(roadUsd),
     totalUsd: Math.round(totalFinalUsd),
@@ -2214,7 +3623,6 @@ elFuel.addEventListener('change', () => {
       return;
     }
   }
-  // If manual car or fuel not present in CARS_DB (e.g., BMW X5 бензин, KIA NIRO електро), keep current year & price
   updateCapacityOptions();
   recalc();
 });
@@ -2245,17 +3653,42 @@ if (elCopartToggle) elCopartToggle.addEventListener('change', () => {
   recalc();
 });
 
-// Share calculation text & cross-platform share (iPhone / macOS Safari WebApp / Desktop)
+// Mobile floating bar visibility via IntersectionObserver
+let heroIsVisible = true;
+function updateFloatBarVisibility() {
+  if (!elFloatBar) return;
+  const anyModal = document.querySelectorAll('.modal-backdrop.open').length > 0;
+  const isMobile = window.innerWidth < 768;
+  elFloatBar.classList.toggle('visible', isMobile && !heroIsVisible && !anyModal);
+}
+
+if (elHeroCard && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    heroIsVisible = entries[0] ? entries[0].isIntersecting : true;
+    updateFloatBarVisibility();
+  }, { threshold: 0.25 });
+  observer.observe(elHeroCard);
+}
+window.addEventListener('resize', updateFloatBarVisibility);
+if (elFloatBar && elHeroCard) {
+  elFloatBar.addEventListener('click', () => {
+    elHeroCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
+// Toast & Clipboard
+let toastTimer = null;
 function showToast(msg) {
   const toast = document.getElementById('toastNotify');
   if (!toast) return;
   toast.textContent = msg;
   toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2200);
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
 function copyTextFallback(text, silent = false) {
-  const done = () => { if (!silent) showToast('📋 Розрахунок скопійовано!'); };
+  const done = () => { if (!silent) showToast('Розрахунок скопійовано!'); };
   const fb = () => {
     const ta = document.createElement('textarea');
     ta.value = text;
@@ -2284,6 +3717,7 @@ function formatCarTitle(make, model) {
   return make === MANUAL_KEY ? 'Своє авто' : `${make} ${model}`.trim();
 }
 
+// Share handler
 const btnShare = document.getElementById('btnShare');
 if (btnShare) {
   btnShare.addEventListener('click', async () => {
@@ -2300,7 +3734,7 @@ if (btnShare) {
     if (d.hasActual && d.actualCostUsd > 0) {
       text += `🏷 Фактична ціна (${modeLabel}): ${d.actualCostUsd.toLocaleString('uk-UA')} $\n`;
       if (d.transferFeeUsd > 0) text += `💳 Переказ коштів (2%): ${d.transferFeeUsd.toLocaleString('uk-UA')} $\n`;
-      if (d.hasAuto1 && d.auto1TotalUsd > 0) text += `🏢 Комісія Auto1 (${d.auto1HandlingEur}€ збори + 1% + 100$ + 350$): ${d.auto1TotalUsd.toLocaleString('uk-UA')} $\n`;
+      if (d.hasAuto1 && d.auto1TotalUsd > 0) text += `🏢 Комісія AUTO1 (${d.auto1HandlingEur}€ збори + 1% + 100$ + 350$): ${d.auto1TotalUsd.toLocaleString('uk-UA')} $\n`;
       if (d.hasCopart && d.copartTotalUsd > 0) text += `🔨 Комісія Copart.de (~${d.copartFeesEur}€ збори + 1% + 100$ + 350$): ${d.copartTotalUsd.toLocaleString('uk-UA')} $\n`;
       if (d.vatRefundUsd > 0) text += `💶 Повернення ПДВ (${d.vatRefundEur.toLocaleString('uk-UA')}€): −${d.vatRefundUsd.toLocaleString('uk-UA')} $\n`;
     }
@@ -2309,7 +3743,7 @@ if (btnShare) {
     if (d.roadUsd > 0) text += `🛣 Доставка: ${d.roadUsd.toLocaleString('uk-UA')} $\n`;
     text += `─────────────\n`;
     text += `🔥 ${d.hasActual ? 'РАЗОМ ПІД КЛЮЧ' : 'ФІНАЛЬНА ВАРТІСТЬ'}: ${d.totalUsd.toLocaleString('uk-UA')} $\n`;
-    text += `(Курс EUR/USD: ${d.rate})`;
+    text += `(Курс EUR/USD: ${Number(d.rate).toFixed(3)})`;
 
     if (navigator.share) {
       try {
@@ -2320,7 +3754,6 @@ if (btnShare) {
       }
     }
 
-    // Fallback modal sheet (works in Safari WebApp / Desktop without blocking prompt())
     if (modalShare) {
       const q = encodeURIComponent(text);
       const shPreview = document.getElementById('sharePreviewText');
@@ -2379,26 +3812,41 @@ function renderGarage() {
 
   if (list.length === 0) {
     const empty = document.createElement('div');
-    empty.style.color = 'var(--muted)';
-    empty.style.fontSize = '0.85rem';
-    empty.style.textAlign = 'center';
-    empty.style.padding = '10px 0';
+    empty.className = 'garage-empty';
     empty.textContent = 'Немає збережених розрахунків';
     container.appendChild(empty);
     return;
   }
 
+  const minTotal = list.length >= 2
+    ? Math.min(...list.map(i => Number(i.totalUsd)).filter(n => Number.isFinite(n) && n > 0))
+    : null;
+
   list.forEach((item, index) => {
+    const itemTotal = Number(item.totalUsd);
+    const isBest = minTotal !== null && itemTotal === minTotal;
+
     const div = document.createElement('div');
-    div.className = 'garage-item';
+    div.className = isBest ? 'garage-item best' : 'garage-item';
 
     const info = document.createElement('div');
     info.className = 'garage-item-info';
+
+    const titleRow = document.createElement('div');
+    titleRow.className = 'garage-title-row';
 
     const titleEl = document.createElement('strong');
     const titleStr = formatCarTitle(String(item.make ?? ''), String(item.model ?? ''));
     const yearStr = item.year ? ` (${item.year})` : '';
     titleEl.textContent = `${titleStr}${yearStr}`;
+    titleRow.appendChild(titleEl);
+
+    if (isBest) {
+      const tag = document.createElement('span');
+      tag.className = 'best-tag';
+      tag.textContent = 'Найвигідніше';
+      titleRow.appendChild(tag);
+    }
 
     const metaEl = document.createElement('span');
     const fuelStr = String(item.fuel ?? '');
@@ -2409,26 +3857,27 @@ function renderGarage() {
     const priceStr = Number.isFinite(priceNum) ? priceNum.toLocaleString('uk-UA') : String(item.priceVal ?? 0);
     const curStr = String(item.priceCur ?? 'EUR');
     const modeSuffix = item.hasActual ? ` · ${item.taxMode === 'gross' ? 'брутто' : 'нетто'}` : '';
+    const dateSuffix = item.date ? ` · ${String(item.date)}` : '';
     const headParts = [fuelStr, capStr].filter(Boolean).join(', ');
-    metaEl.textContent = `${headParts}${headParts ? ' | ' : ''}${item.hasActual ? 'Факт/митн.' : 'Вартість'}: ${priceStr} ${curStr}${modeSuffix}`;
+    metaEl.textContent = `${headParts}${headParts ? ' | ' : ''}${item.hasActual ? 'Факт/митн.' : 'Вартість'}: ${priceStr} ${curStr}${modeSuffix}${dateSuffix}`;
 
-    info.appendChild(titleEl);
+    info.appendChild(titleRow);
     info.appendChild(metaEl);
 
     const right = document.createElement('div');
-    right.style.display = 'flex';
-    right.style.alignItems = 'center';
+    right.className = 'garage-right';
 
     const priceBox = document.createElement('div');
     priceBox.className = 'garage-item-price';
     const totalEl = document.createElement('strong');
-    totalEl.textContent = `${Math.round(Number(item.totalUsd)).toLocaleString('uk-UA')} $`;
+    totalEl.textContent = `${Math.round(itemTotal).toLocaleString('uk-UA')} $`;
     priceBox.appendChild(totalEl);
 
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
     delBtn.className = 'btn-del-item';
     delBtn.title = 'Видалити';
+    delBtn.setAttribute('aria-label', `Видалити ${titleStr}`);
     delBtn.textContent = '✕';
     delBtn.addEventListener('click', () => {
       const curList = loadGarage();
@@ -2470,17 +3919,17 @@ if (btnSaveGarage) {
       totalUsd: d.totalUsd,
       date: new Date().toLocaleDateString('uk-UA')
     });
-    // keep max 20 cars
     if (list.length > 20) list.pop();
     saveGarage(list);
     renderGarage();
-    showToast('🚗 Додано в гараж порівнянь!');
+    showToast('Додано в гараж порівнянь!');
   });
 }
 
 const btnClearGarage = document.getElementById('btnClearGarage');
 if (btnClearGarage) {
   btnClearGarage.addEventListener('click', () => {
+    if (loadGarage().length === 0) return;
     if (confirm('Очистити весь збережений список авто?')) {
       saveGarage([]);
       renderGarage();
@@ -2492,8 +3941,14 @@ if (btnClearGarage) {
 // === VAT (Netto / Brutto) & Breakdown Enhancement (2027) ===
 function setTaxMode(mode) {
   taxMode = mode;
-  if (elBtnTaxNet) elBtnTaxNet.classList.toggle('active', mode === 'net');
-  if (elBtnTaxGross) elBtnTaxGross.classList.toggle('active', mode === 'gross');
+  if (elBtnTaxNet) {
+    elBtnTaxNet.classList.toggle('active', mode === 'net');
+    elBtnTaxNet.setAttribute('aria-pressed', String(mode === 'net'));
+  }
+  if (elBtnTaxGross) {
+    elBtnTaxGross.classList.toggle('active', mode === 'gross');
+    elBtnTaxGross.setAttribute('aria-pressed', String(mode === 'gross'));
+  }
   recalc();
 }
 if (elBtnTaxNet) elBtnTaxNet.addEventListener('click', () => setTaxMode('net'));
@@ -2505,12 +3960,12 @@ function updateBreakdownAndTotal() {
   if (!d) return;
   const eurToUsd = d.rate || 1.08;
   const chfToEur = d.chfToEur || readRate(elCfgChfEur, 1.06);
-  const vatRate = (readPositive(elCfgVatRate, 19)) / 100;
+  const vatRatePct = readPositive(elCfgVatRate, 19);
+  const vatRate = vatRatePct / 100;
   const auto1StdFeesEur = readNonNeg(elCfgAuto1StdFees, DEFAULT_AUTO1_STD_FEES_EUR);
   const useActual = !!d.hasActual;
   const useAuto1 = !!d.hasAuto1;
 
-  // Єдине джерело правди для режиму Нетто/Брутто
   const currentTaxMode = (elBtnTaxGross && elBtnTaxGross.classList.contains('active')) ? 'gross' : taxMode;
   d.taxMode = currentTaxMode;
 
@@ -2520,7 +3975,6 @@ function updateBreakdownAndTotal() {
     const curActual = (elActualCur && elActualCur.value) || 'EUR';
     const actualEur = curActual === 'EUR' ? rawActual : (curActual === 'CHF' ? rawActual * chfToEur : rawActual / eurToUsd);
     if (useAuto1) {
-      // Внутрішній авторозрахунок ціни лота без комісій (купон -150€ не враховується)
       const internalLotGrossEur = Math.max(0, actualEur - auto1StdFeesEur);
       vatRefundEur = internalLotGrossEur - (internalLotGrossEur / (1 + vatRate));
     } else {
@@ -2536,14 +3990,37 @@ function updateBreakdownAndTotal() {
     if (d.transferFeeUsd > 0) rows.push({ label: 'Переказ коштів (2%)', val: d.transferFeeUsd });
     if (d.hasAuto1 && d.auto1TotalUsd > 0) rows.push({ label: 'Комісія AUTO1', val: d.auto1TotalUsd });
     if (d.hasCopart && d.copartTotalUsd > 0) rows.push({ label: 'Комісія Copart.de', val: d.copartTotalUsd });
-    if (vatRefundUsdRounded > 0) rows.push({ label: `Повернення ПДВ (${Math.round(vatRate * 100)}%)`, val: -vatRefundUsdRounded, refund: true });
+    if (vatRefundUsdRounded > 0) rows.push({ label: `Повернення ПДВ (${Math.round(vatRatePct)}%)`, val: -vatRefundUsdRounded, refund: true });
   }
   rows.push({ label: 'Розмитнення з брокером', val: d.customsTotalUsd + d.brokerUsd });
   if (d.roadUsd > 0) rows.push({ label: 'Доставка (дорога)', val: d.roadUsd });
 
   const exactSumUsd = Math.max(0, rows.reduce((sum, r) => sum + r.val, 0));
+  const totalFormatted = exactSumUsd.toLocaleString('uk-UA') + ' $';
   const elTotal = document.getElementById('totalUsdVal');
-  if (elTotal) elTotal.textContent = exactSumUsd.toLocaleString('uk-UA') + ' $';
+  if (elTotal) elTotal.textContent = totalFormatted;
+  if (elFloatVal) elFloatVal.textContent = totalFormatted;
+
+  if (elTotalEurEquiv) {
+    const approxEur = Math.round(exactSumUsd / eurToUsd);
+    elTotalEurEquiv.textContent = `≈ ${approxEur.toLocaleString('uk-UA')} €`;
+  }
+
+  if (elHeroPills) {
+    elHeroPills.textContent = '';
+    const addPill = (txt, cls) => {
+      const s = document.createElement('span');
+      s.className = cls ? `hero-chip ${cls}` : 'hero-chip';
+      s.textContent = txt;
+      elHeroPills.appendChild(s);
+    };
+    if (useActual) {
+      addPill(currentTaxMode === 'gross' ? `Брутто −${Math.round(vatRatePct)}%` : 'Нетто', currentTaxMode === 'gross' ? 'vat' : '');
+      if (d.hasAuto1) addPill('AUTO1');
+      if (d.hasCopart) addPill('Copart.de');
+    }
+  }
+
   d.vatRefundEur = Math.round(vatRefundEur * 100) / 100;
   d.vatRefundUsd = vatRefundUsdRounded;
   d.totalUsd = exactSumUsd;

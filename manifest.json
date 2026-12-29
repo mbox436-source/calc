@@ -1,9 +1,9 @@
 {
-  "name": "Калькулятор розмитнення",
+  "name": "Калькулятор розмитнення · 2027",
   "short_name": "Розмитнення",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f8fafc",
+  "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "icons": [
     {
