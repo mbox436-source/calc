@@ -1888,16 +1888,16 @@ elFuel.addEventListener('change', () => {
 });
 
 elCapSelect.addEventListener('change', onCapSelectChange);
-elCapCustom.addEventListener('input', recalc);
-elVal.addEventListener('input', recalc);
-elCur.addEventListener('change', recalc);
-elRoad.addEventListener('change', recalc);
-elCross.addEventListener('input', recalc);
+elCapCustom.addEventListener('input', () => recalc());
+elVal.addEventListener('input', () => recalc());
+elCur.addEventListener('change', () => recalc());
+elRoad.addEventListener('change', () => recalc());
+elCross.addEventListener('input', () => recalc());
 
 // Config modal inputs
-elCfgBroker.addEventListener('input', recalc);
-elCfgRoad.addEventListener('input', recalc);
-elCfgHybridType.addEventListener('change', recalc);
+elCfgBroker.addEventListener('input', () => recalc());
+elCfgRoad.addEventListener('input', () => recalc());
+elCfgHybridType.addEventListener('change', () => recalc());
 
 // New elements (Actual Cost)
 const elActualToggle = document.getElementById('actualToggle');
@@ -1907,10 +1907,10 @@ const elActualCur = document.getElementById('carActualCur');
 const elTransferToggle = document.getElementById('transferToggle');
 const elAuto1Toggle = document.getElementById('auto1Toggle');
 const elCopartToggle = document.getElementById('copartToggle');
-if (elActualToggle) elActualToggle.addEventListener('change', recalc);
-if (elActualVal) elActualVal.addEventListener('input', recalc);
-if (elActualCur) elActualCur.addEventListener('change', recalc);
-if (elTransferToggle) elTransferToggle.addEventListener('change', recalc);
+if (elActualToggle) elActualToggle.addEventListener('change', () => recalc());
+if (elActualVal) elActualVal.addEventListener('input', () => recalc());
+if (elActualCur) elActualCur.addEventListener('change', () => recalc());
+if (elTransferToggle) elTransferToggle.addEventListener('change', () => recalc());
 if (elAuto1Toggle) elAuto1Toggle.addEventListener('change', () => {
   if (elAuto1Toggle.checked && elCopartToggle) elCopartToggle.checked = false;
   recalc();
@@ -2151,7 +2151,7 @@ function setTaxMode(mode) {
 }
 if (elBtnTaxNet) elBtnTaxNet.addEventListener('click', () => setTaxMode('net'));
 if (elBtnTaxGross) elBtnTaxGross.addEventListener('click', () => setTaxMode('gross'));
-if (elCfgVatRate) elCfgVatRate.addEventListener('change', recalc);
+if (elCfgVatRate) elCfgVatRate.addEventListener('change', () => recalc());
 
 const _origRecalc = recalc;
 recalc = function() {
@@ -2178,29 +2178,30 @@ recalc = function() {
   }
   const vatRefundUsd = vatRefundEur * eurToUsd;
 
-  const finalAdjTotalUsd = Math.max(0, d.totalUsd - vatRefundUsd);
+  const vatRefundUsdRounded = Math.round(vatRefundUsd);
+  const rows = [];
+  if (useActual && d.actualCostUsd > 0) {
+    rows.push({ label: `Авто (${taxMode === 'gross' ? 'брутто' : 'нетто'})`, val: d.actualCostUsd });
+    if (d.transferFeeUsd > 0) rows.push({ label: 'Переказ коштів (2%)', val: d.transferFeeUsd });
+    if (d.hasAuto1 && d.auto1TotalUsd > 0) rows.push({ label: 'Комісія AUTO1', val: d.auto1TotalUsd });
+    if (d.hasCopart && d.copartTotalUsd > 0) rows.push({ label: 'Комісія Copart.de', val: d.copartTotalUsd });
+    if (vatRefundUsdRounded > 0) rows.push({ label: `Повернення ПДВ (${Math.round(vatRate * 100)}%)`, val: -vatRefundUsdRounded, refund: true });
+  }
+  rows.push({ label: 'Розмитнення з брокером', val: d.customsTotalUsd + d.brokerUsd });
+  if (d.roadUsd > 0) rows.push({ label: 'Доставка (дорога)', val: d.roadUsd });
+
+  const exactSumUsd = Math.max(0, rows.reduce((sum, r) => sum + r.val, 0));
   const elTotal = document.getElementById('totalUsdVal');
-  if (elTotal) elTotal.textContent = Math.round(finalAdjTotalUsd).toLocaleString('uk-UA') + ' $';
+  if (elTotal) elTotal.textContent = exactSumUsd.toLocaleString('uk-UA') + ' $';
   d.vatRefundEur = Math.round(vatRefundEur * 100) / 100;
-  d.vatRefundUsd = Math.round(vatRefundUsd);
-  d.totalUsd = Math.round(finalAdjTotalUsd);
+  d.vatRefundUsd = vatRefundUsdRounded;
+  d.totalUsd = exactSumUsd;
 
   if (elBreakdownList) {
-    const rows = [];
-    if (useActual && d.actualCostUsd > 0) {
-      rows.push({ label: `Авто (${taxMode === 'gross' ? 'брутто' : 'нетто'})`, val: d.actualCostUsd });
-      if (d.transferFeeUsd > 0) rows.push({ label: 'Переказ коштів (2%)', val: d.transferFeeUsd });
-      if (d.hasAuto1 && d.auto1TotalUsd > 0) rows.push({ label: 'Комісія AUTO1', val: d.auto1TotalUsd });
-      if (d.hasCopart && d.copartTotalUsd > 0) rows.push({ label: 'Комісія Copart.de', val: d.copartTotalUsd });
-      if (vatRefundUsd > 0) rows.push({ label: `Повернення ПДВ (${Math.round(vatRate * 100)}%)`, val: -vatRefundUsd, refund: true });
-    }
-    rows.push({ label: 'Розмитнення з брокером', val: d.customsTotalUsd + d.brokerUsd });
-    if (d.roadUsd > 0) rows.push({ label: 'Доставка (дорога)', val: d.roadUsd });
-
     elBreakdownList.innerHTML = rows.map(r => {
       const sign = r.val < 0 ? '−' : '';
       const cls = r.refund ? 'breakdown-row refund' : 'breakdown-row';
-      return `<div class="${cls}"><span>${r.label}</span><strong>${sign}${Math.round(Math.abs(r.val)).toLocaleString('uk-UA')} $</strong></div>`;
+      return `<div class="${cls}"><span>${r.label}</span><strong>${sign}${Math.abs(r.val).toLocaleString('uk-UA')} $</strong></div>`;
     }).join('');
   }
 };
